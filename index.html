@@ -262,7 +262,7 @@ body.fbmode .xfer,body.fbmode .xferC{display:none}body:not(.fbmode) .wgl{display
 @keyframes splitL{40%{opacity:1}70%,to{opacity:0}to{transform:translateX(-8px) rotate(-16deg)}}@keyframes splitR{40%{opacity:1}70%,to{opacity:0}to{transform:translateX(8px) rotate(16deg)}}
 .rv .sh{position:absolute;left:calc(50% - 2.5px);top:calc(50% - 2.5px);width:5px;height:5px;clip-path:polygon(0 0,100% 30%,40% 100%);background:currentColor;opacity:0;animation:shard .24s ease-out;animation-delay:calc(var(--pre,0s) + var(--i)*.38s + .34s)}
 @keyframes shard{0%{opacity:1;transform:translate(0,0)}40%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(60deg)}}
-.rv small{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}.rv small b{color:var(--ink)}
+.rv small{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}.rv small b{color:var(--ink)}.rv small .rvo{display:block;font-style:normal;font-size:12px;font-weight:800;line-height:1.2;margin-top:1px;opacity:0;animation:rvoin .2s ease-out forwards;animation-delay:calc(var(--pre,0s) + var(--i)*.38s + .57s)}.rv small .rvo.got{color:var(--k)}@keyframes rvoin{to{opacity:1}}@media (prefers-reduced-motion:reduce){.rv small .rvo{animation:none;opacity:1}}
 .rvcards.spec .rv small .wbp{font-size:16px;gap:4px}.rvcards.spec .rv small .wbp b{font-weight:800;color:var(--ink)}.rvcards.spec .rv small .wbp b:not(.on){animation:rvdim .3s both;animation-delay:calc(var(--pre,0s) + var(--i)*.38s + .42s)}@keyframes rvdim{to{color:var(--mute);font-weight:600}}.rvcards.spec .rv small .wbp .mini{width:12px;height:12px}
 @keyframes rvon{from{transform:translateY(8px);opacity:0}}
 #turnres.top{bottom:auto;top:10px}
@@ -284,7 +284,7 @@ body.fbmode .xfer,body.fbmode .xferC{display:none}body:not(.fbmode) .wgl{display
 .wait{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:800;font-size:15px}
 .wait .dots{display:inline-flex;gap:4px}.wait .dots i{width:6px;height:6px;border-radius:50%;background:var(--jadeink);animation:dt 1.2s infinite}.wait .dots i:nth-child(2){animation-delay:.2s}.wait .dots i:nth-child(3){animation-delay:.4s}
 @keyframes dt{0%,60%,100%{opacity:.25}30%{opacity:1}}
-.strip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:800;white-space:nowrap;margin-top:10px;overflow:hidden}
+.strip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:800;white-space:nowrap;margin-top:10px;overflow:hidden}.pzshare{margin-top:10px}.rwtmr{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:12px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:700;color:var(--mute)}.rwtmr b{color:var(--jade);white-space:nowrap}.rwtmr span{white-space:nowrap}.strip.pl{margin:0 0 6px;padding:4px 10px;font-size:12px;min-height:25px;box-sizing:border-box;justify-content:space-between}.strip.pl .mini{width:11px;height:11px}body.big .strip.pl{font-size:14px;min-height:30px}.wleft{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
 .strip .tn{color:var(--mute);font-weight:700}
 .strip span{display:inline-flex;align-items:center;gap:4px}
 .strip .lab{width:20px;height:20px;font-size:11px;border-radius:6px;display:inline-grid;place-items:center;gap:0}
@@ -310,7 +310,7 @@ body.big .bfoot .qchip{font-size:17px}
 .bbtn{display:grid;grid-template-columns:1fr 1fr;gap:4px}.bbtn button{min-height:42px;border:0;border-radius:10px;background:var(--raise);cursor:pointer;color:var(--ink);padding:0;display:grid;place-items:center}.bbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
 .bbtn button:active{transform:scale(.96)}
 .bwhy{color:var(--warn);font-size:13px;font-weight:800;margin:8px 0 0;text-align:center}.bwhy:empty{display:none}
-.bfoot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;margin-top:10px}.bfoot:has(.qchip){grid-template-columns:52px 52px 52px minmax(0,1fr)}.tutp .bfoot{grid-template-columns:52px minmax(0,1fr)}
+.bfoot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;margin-top:10px}.bfoot:has(.qchip){grid-template-columns:52px 52px 52px 52px minmax(0,1fr)}.bfoot .qchip.qall{font-size:14px;letter-spacing:-.02em}.tutp .bfoot{grid-template-columns:52px minmax(0,1fr)}
 .bfoot .ibtn{width:52px;height:50px;background:var(--raise);color:var(--ink);border-radius:14px}
 .aiseal{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--mute);font-weight:700}
 .aiseal b{font-family:ui-monospace,monospace;color:var(--ink);font-weight:600}
@@ -1987,7 +1987,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.107';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.108';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2442,7 +2442,7 @@ function qTip(){try{if(lget('bo-qtip')!=='1'||UI.mode==='tut')return;const b=doc
  o.addEventListener('click',()=>o.remove());document.body.appendChild(o);setTimeout(()=>{if(o.isConnected)o.remove()},8000)}catch(e){}}
 if(typeof document!=='undefined')setInterval(qTip,1500);
 // 관리자: 내 랭크 시작 점수·전적 초기화·옥돌 받기(내게 우편)
-function admMe(){if(!isAdmin()||!db||!SEAT)return;const cur=RK.sx&&Number.isInteger(RK.sx[SEAT])?RK.sx[SEAT]:ADMIN_START;
+function admMe(){if(!isAdmin()||!db||!SEAT)return;const cur=RK.sx&&Number.isInteger(RK.sx[SEAT])?RK.sx[SEAT]:1000;
  dialog(`<div class="admme"><b>내 정보 바꾸기</b><label>랭크 시작 점수<input type="number" id="amS" min="0" max="3000" step="10" value="${cur}" inputmode="numeric"></label><label class="ck"><input type="checkbox" id="amR"> 지금까지 전적 지우기</label><label>옥돌 받기(우편)<input type="number" id="amG" min="0" max="${MAIL_GMAX}" step="100" value="0" inputmode="numeric"></label><small>점수는 시즌 시작 점수예요 · 이후 판 결과가 더해져요</small></div>`,'바꾸기',admMeSave,'취소')}
 async function admMeSave(){const v=id=>{const e=document.getElementById(id);return e?e.value:''};const sc=Math.max(0,Math.min(3000,parseInt(v('amS'),10)||0)),rs=!!(document.getElementById('amR')||{}).checked,g=Math.max(0,Math.min(MAIL_GMAX,parseInt(v('amG'),10)||0));
  try{const x=await db.doc('cfg/start').get(),d=x.exists?x.data():{},S=Object.assign({},d.s||{},{[SEAT]:sc});if(rs)S['t:'+SEAT]=Math.floor(Date.now()/6e4);
@@ -3263,7 +3263,7 @@ function revealCards(vs){WAXD=document.documentElement.dataset.theme==='light'?W
  const h=vs.last,me=vs.me,mine=me&&h.bets[me],sp=!me&&vs.spect&&wBets(vs,h),pre=UI.rv&&UI.rv.t===h.t?(UI.rv.at-Date.now())/1000:0; /* 다시 그려도 연출이 이어지게(지난 시간만큼 앞당김) */
  const six=h.cells.some(([r,c])=>{const v=vs.board[r][c];return v&&DIRS.some(([dr,dc])=>aiRun(vs.board,r,c,dr,dc,v)>=6)});
  const who=u=>u===me?'나':(vs.names&&vs.names[u])||'상대';
- return `<div class="rvcards${sp?' spec':''}" style="--pre:${pre.toFixed(3)}s">${h.cells.map((c,i)=>`<div class="rv${me&&h.win[i]===me?' me':''}" style="--i:${i};--k:${HEX[i]};color:${WAXD[i]}"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span><span class="seal"><b class="sh" style="--dx:-16px;--dy:-9px;width:4px;height:5px"></b><b class="sh" style="--dx:15px;--dy:-11px;width:5px;height:3px;rotate:40deg"></b><b class="sh" style="--dx:3px;--dy:17px;width:3px;height:4px;rotate:-25deg"></b><span class="st ${h.win[i]===vs.A?'k':'w'}" role="img" aria-label="${LBL[i]} 칸 ${esc(who(h.win[i]))} 돌"></span><svg class="wx l" viewBox="-16 -16 32 32"><use href="#wax" x="-16" y="-16" width="32" height="32"/></svg><svg class="wx r" viewBox="-16 -16 32 32"><use href="#wax" x="-16" y="-16" width="32" height="32"/></svg></span><small>${mine?`내 <b>${h.bets[me][i]}</b>`:sp?wBetPair(vs,h,i):'&nbsp;'}</small></div>`).join('')}</div>${six?'<p class="note" style="text-align:center;margin:6px 0 0">6목 무효</p>':''}${me&&h.auto&&h.auto[me]?`<p class="note" style="text-align:center;margin:6px 0 0">${ptT('시간 초과 · 칸마다 1{P}씩 걸림')}</p>`:''}`;
+ return `<div class="rvcards${sp?' spec':''}" style="--pre:${pre.toFixed(3)}s">${h.cells.map((c,i)=>`<div class="rv${me&&h.win[i]===me?' me':''}" style="--i:${i};--k:${HEX[i]};color:${WAXD[i]}"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span><span class="seal"><b class="sh" style="--dx:-16px;--dy:-9px;width:4px;height:5px"></b><b class="sh" style="--dx:15px;--dy:-11px;width:5px;height:3px;rotate:40deg"></b><b class="sh" style="--dx:3px;--dy:17px;width:3px;height:4px;rotate:-25deg"></b><span class="st ${h.win[i]===vs.A?'k':'w'}" role="img" aria-label="${LBL[i]} 칸 ${esc(who(h.win[i]))} 돌"></span><svg class="wx l" viewBox="-16 -16 32 32"><use href="#wax" x="-16" y="-16" width="32" height="32"/></svg><svg class="wx r" viewBox="-16 -16 32 32"><use href="#wax" x="-16" y="-16" width="32" height="32"/></svg></span><small>${mine?`내 <b>${h.bets[me][i]}</b><em class="rvo${h.win[i]===me?' got':''}">${h.win[i]===me?'가져옴':'내줌'}</em>`:sp?wBetPair(vs,h,i):'&nbsp;'}</small></div>`).join('')}</div>${six?'<p class="note" style="text-align:center;margin:6px 0 0">6목 무효</p>':''}${me&&h.auto&&h.auto[me]?`<p class="note" style="text-align:center;margin:6px 0 0">${ptT('시간 초과 · 칸마다 1{P}씩 걸림')}</p>`:''}`;
 }
 function renderLast(){
  const vs=vstate(),box=$('#last');box.classList.toggle('hide',UI.mode==='tut'||!!UI.review||!vs||!vs.last||revealing());$('#logcard').classList.toggle('hide',UI.mode==='tut'||!vs||!vs.hist.length);
@@ -3297,7 +3297,7 @@ function betRows(cells,pts){
  UI.betPts=pts;
  return `<div class="brole" id="brole"></div><div class="bcols">`+cells.map((c,i)=>`<div class="bcol${i===(UI.bcol||0)?' sel':''}" data-act="bcol" data-i="${i}" style="--k:${LCOL[i]}"><div class="bhd"><span class="lab">${LBL[i]}</span><input type="number" inputmode="numeric" min="1" id="bi${i}" value="${UI.bet[i]}" aria-label="${LBL[i]} 칸(${coord(c[0],c[1])}) 베팅" class="num"></div><div class="bbtn"><button data-act="bm" data-i="${i}" tabindex="-1" aria-label="${LBL[i]} 빼기"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button data-act="bp" data-i="${i}" tabindex="-1" aria-label="${LBL[i]} 더하기"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></div></div>`).join('')+`</div><p class="bwhy" id="bwhy" aria-live="polite"></p>`;
 }
-const betFoot=(act,label)=>`<div class="bfoot"><button class="ibtn" data-act="breset" aria-label="${ptT('1{P}씩으로 되돌리기')}">${IC.reset}</button><button class="ibtn qchip" data-act="bq" data-v="5" aria-label="${ptT('고른 칸에 5{P} 더하기')}">+5</button><button class="ibtn qchip" data-act="bq" data-v="10" aria-label="${ptT('고른 칸에 10{P} 더하기')}">+10</button><button class="btn" id="bsub" data-act="${act}" data-t0="${Date.now()}">${IC.lock}${label}</button></div>`;
+const betFoot=(act,label)=>`<div class="bfoot"><button class="ibtn" data-act="breset" aria-label="${ptT('1{P}씩으로 되돌리기')}">${IC.reset}</button><button class="ibtn qchip" data-act="bq" data-v="5" aria-label="${ptT('고른 칸에 5{P} 더하기')}">+5</button><button class="ibtn qchip" data-act="bq" data-v="10" aria-label="${ptT('고른 칸에 10{P} 더하기')}">+10</button><button class="ibtn qchip qall" data-act="bq" data-v="all" aria-label="${ptT('고른 칸에 남은 {P} 전부')}">전부</button><button class="btn" id="bsub" data-act="${act}" data-t0="${Date.now()}">${IC.lock}${label}</button></div>`;
 function myRole(){const vs=vstate(),me=UI.mode==='online'?SEAT:UI.mode==='local'?(L.s&&!L.s.ai?L.actor():'A'):'A';return vs&&vs.sun?(vs.sun===me?'sun':'hu'):''}
 // 지금 입력 중인 줄(A·B·C)과 같은 판 위 칸에 같은 색 고리(반짝) · 다른 칸은 흐리게. 베팅 입력 줄이 보일 때만(봉인 뒤·상대 화면은 그대로)
 function betHi(){const on=!!document.querySelector('#panel .bcol'),j=UI.bcol||0;document.querySelectorAll('#bov .bchip').forEach(g=>{const i=+g.dataset.i;g.classList.toggle('bon',on&&i===j);g.classList.toggle('boff',on&&i!==j)})}
@@ -3311,6 +3311,9 @@ function updateBetSum(pts){
  {const c=document.querySelector('.bcol');if(c&&tg)c.classList.toggle('tgo',UI.bet[tg[0]]!==tg[1]);if(btn&&tg){const t=UI.bet[tg[0]]===tg[1]?'봉인':UI.bet[tg[0]]>tg[1]?'A는 정확히 3':'A에 3 걸기';if(btn.dataset.t!==t){btn.dataset.t=t;btn.innerHTML=(t==='봉인'?IC.lock:'')+t}}}
  const w=$('#bwhy');if(w)w.textContent=ok?'':tg&&validBets(UI.bet,pts)?'':s>pts?ptT(`${s-pts}{P} 초과`):ptT('칸마다 1{P} 이상');
 }
+// 폰(세로): 내가 고르기·베팅할 때도 지난 턴 한 줄(내 칩만). 판 크기를 줄이지 않고 들어갈 자리가 있는 화면에서만(UI.plRoom, fitBoard가 계산)
+const phLastOn=vs=>isPhone()&&!isLand()&&!UI.review&&!!UI.plRoom&&!!vs&&!!vs.last&&!!vs.me&&(UI.mode==='online'?!vs.spect:UI.mode==='local'&&!!(L.s&&L.s.ai));
+const phLast=vs=>phLastOn(vs)?lastLine(vs).replace('<div class="strip">','<div class="strip pl">'):'';
 function lastLine(vs){const h=vs&&vs.last;if(!h)return'';const me=vs.me,bt=me&&h.bets[me],two=!me&&wBets(vs,h);
  if(two)return `<div class="strip wbs"><span class="tn">${h.t}턴</span>${h.cells.map((c,i)=>`<span><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${wBetPair(vs,h,i)}</span>`).join('')}</div>`+wLog(vs);
  return `<div class="strip"><span class="tn">${h.t}턴</span>${h.cells.map((c,i)=>`<span><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span><span class="mini st ${h.win[i]===vs.A?'k':'w'}"></span>${bt?`<small>내 ${bt[i]}</small>`:me?'':`<small>${esc(vs.names[h.win[i]]||'')}</small>`}</span>`).join('')}</div>`}
@@ -3400,14 +3403,14 @@ function renderPanel2(){
  }else if(vs.spect){
   h=waitBox(`관전 중 · ${phaseName(vs.phase)}`,lastLine(vs));
  }else if(vs.phase==='designate'){
-  h=vs.sun===me?designPanel(vs,''):waitBox('상대가 고르는 중',lastLine(vs));
+  h=vs.sun===me?phLast(vs)+designPanel(vs,''):waitBox('상대가 고르는 중<span class="wleft" id="wleft"></span>',lastLine(vs));
  }else if(vs.phase==='bet'){
   if(vs.pending.includes(me)){
    const bk=G.gid+':'+vs.t+':'+vs.key;if(UI.betKey!==bk){UI.betKey=bk;UI.bet=[1,1,1];UI.bcol=0}
-   h=`${hint(betTip(vs.t,vs.board,vs.cells,me===vs.A?1:2))}${betRows(vs.cells,vs.pts[me])}${betFoot('bsubmit','봉인')}`;
+   h=`${phLast(vs)}${hint(betTip(vs.t,vs.board,vs.cells,me===vs.A?1:2))}${betRows(vs.cells,vs.pts[me])}${betFoot('bsubmit','봉인')}`;
   }else{
    const sec=(G.sec.t||{})[vs.t+'|'+vs.key];
-   h=vs.auto[me]?waitBox(ptT('시간 초과 · 칸마다 1{P}')):waitBox('상대 기다리는 중',sec?`<div class="sealed">${ecoMySeal()}${sec.b.map((v,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(v)}</span>`).join('')}</div>`:'');
+   h=vs.auto[me]?waitBox(ptT('시간 초과 · 칸마다 1{P}')):waitBox('상대 기다리는 중<span class="wleft" id="wleft"></span>',sec?`<div class="sealed">${ecoMySeal()}${sec.b.map((v,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(v)}</span>`).join('')}</div>`:'');
   }
  }else if(vs.phase==='reveal'){
   h=waitBox('',G.lostSecret?'<p class="note">베팅한 기기에서만 봉인을 열 수 있어요</p>':'');
@@ -3430,7 +3433,9 @@ function fitBoard(){
  const gg=$('.ggrid'),pad0=parseFloat(gg.style.paddingTop)||0,mb=($('#mebar')||{}).offsetHeight||0,p=$('#panel');let top=w.getBoundingClientRect().top+window.scrollY-pad0,size;gg.style.paddingTop='';
  if(isLand()){size=Math.floor(Math.max(200,window.innerHeight-top-14));p.style.minHeight='';gg.style.height=size+'px';if(p.dataset.k!==UI.panelKey){p.dataset.k=UI.panelKey;p.scrollTop=0}}
  else{gg.style.height='';// 패널 높이와 상관없이 판 크기는 고정(긴 시트는 판 아래쪽을 살짝 덮음), 남는 높이는 시트가 채움
-  const hn=hintOn()&&UI.mode!=='tut';const pz=parseFloat(getComputedStyle(p).zoom)||1;let R=Math.round(((document.body.classList.contains('big')?226:202)+(hn?42:0)+(UI.mode==='tut'?44:0))*pz+(pz>1?10:0));if(UI.review){UI.rvR=Math.max(UI.rvR||0,R,p.scrollHeight+8);R=UI.rvR}
+  const hn=hintOn()&&UI.mode!=='tut';const pz=parseFloat(getComputedStyle(p).zoom)||1;const plH=document.body.classList.contains('big')?36:31,R0=((document.body.classList.contains('big')?226:202)+(hn?42:0)+(UI.mode==='tut'?44:0));
+  {const gk=UI.mode==='online'?G.gid:L.s&&L.s.id;let room=!UI.review&&UI.mode!=='tut'&&window.innerHeight-top-Math.round((R0+plH)*pz+(pz>1?10:0))-mb-18>=w.parentElement.clientWidth;/* 한 판 안에서 한 번 자리가 없으면 그 판은 끝까지 숨김(보였다 안 보였다 하지 않게) */if(UI.plRoomK===gk&&UI.plRoom===false)room=false;UI.plRoomK=gk;if(room!==!!UI.plRoom){UI.plRoom=room;UI.panelKey='';requestAnimationFrame(()=>{if(UI.view==='game')renderPanel()})}}
+  const pl=phLastOn(vstate())?plH:0;let R=Math.round((R0+pl)*pz+(pz>1?10:0));if(UI.review){UI.rvR=Math.max(UI.rvR||0,R,p.scrollHeight+8);R=UI.rvR}
   size=Math.floor(Math.max(180,Math.min(w.parentElement.clientWidth,window.innerHeight-top-R-mb-18)));
   const pad=Math.min(24,Math.max(0,Math.floor((window.innerHeight-top-size-mb-18-R)/2)));if(pad>4){gg.style.paddingTop=pad+'px';top+=pad}
   if(p.classList.contains('sheet')){const mh=Math.max(0,Math.floor(window.innerHeight-(top+size+6+mb)-8));p.style.minHeight=Math.floor(mh/pz)+'px';const ph=Math.round(p.getBoundingClientRect().height),ov=!UI.review&&(vstate()||{}).phase==='over'&&ph-mh<=40;document.body.style.setProperty('--sheetH',(ov?mh:Math.max(mh,ph))+'px')}else p.style.minHeight=''}
@@ -3440,6 +3445,7 @@ function fitBoard(){
 }
 {let rz=0;window.addEventListener('resize',()=>{if(UI.view==='game'&&!rz)rz=requestAnimationFrame(()=>{rz=0;setSheet(false)})})}
 function dynPanel(vs){
+ {const e=$('#wleft');if(e){const ck=(vs.phase==='designate'||vs.phase==='bet')&&!revealing()?phaseClock(vs):null,t=ck&&ck.left>0?' · '+ck.left+'초':'';if(e.textContent!==t)e.textContent=t}}
  const o=$('#oppTag');
  if(o&&vs.phase==='bet'&&UI.mode==='online'&&!(G.watch&&G.watch.k!=='g')){const opp=vs.me===vs.A?vs.B:vs.A,pend=vs.pending.includes(opp),k=pend?'p':'s';
   if(o.dataset.k!==k){o.dataset.k=k;o.className='tag'+(pend?'':' j');o.innerHTML=pend?'고민 중':ecoSealIc(opp)+'봉인';o.classList.remove('hide')}}
@@ -3522,7 +3528,7 @@ function renderAiResume(){const c=$('#aiResume');if(!c)return;const s=loadLocal(
 function showMyTurn(vs,what){const e=$('#myturn');if(!e||UI.view!=='game'||UI.review)return;if(!$('#coin').classList.contains('hide')){setTimeout(()=>showMyTurn(vs,what),500);return}snd('turn');const v=vstate();if(!v||v.phase!==vs.phase||v.t!==vs.t)return;
  e.querySelector('.st').className='st '+(vs.me===vs.A?'k':'w');e.querySelector('small').textContent=what;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(showMyTurn.t);showMyTurn.t=setTimeout(()=>e.classList.remove('on'),1550);
  const mb=$('#mebar');if(mb){mb.classList.remove('turnpulse');void mb.offsetWidth;mb.classList.add('turnpulse')}
- try{if(navigator.vibrate)navigator.vibrate(25)}catch(e){}}
+ try{if(lget('bo-vib')!=='0'&&navigator.vibrate)navigator.vibrate(25)}catch(e){}}
 // Firebase 모드 계정: 게스트(익명)로 시작, 원하면 구글 계정 연결(기록 그대로 유지)
 // 관리자: 연결된 구글 계정이 관리자 이메일일 때만 관리자 버튼이 보임(실제 권한은 서버 규칙이 다시 확인)
 // 관리자 확인(11/29): 메일 주소를 코드에 두지 않고, 로그인한 구글 메일의 SHA-256 값('bo-adm:'+메일)만 비교. 서버 규칙(isAdmin)이 실제 권한을 막음
@@ -3911,13 +3917,13 @@ const RK={docs:[],bdocs:[],map:new Map(),list:[],loaded:false,snap:{},snapSt:{},
 const KST=324e5,SEASON1=Date.UTC(2026,10,25,15);
 const RESET=[1000,1000,1100,1250,1450,1700,1700,1700],SOFT0=1000,SNAP_WAIT=20*60e3,SNAP_MAX=14000; // RESET[지난 티어 0브론즈~5마스터, 6그랜드마스터, 7챌린저]
 const startOf=(SS,lt)=>SS.n===1?START:lt==null?SOFT0:RESET[lt];
-// 시즌 1 시작 점수 예외: 관리자가 cfg/start {s:{자리:점수}}에 적은 계정만(모든 폰이 같은 문서를 읽음). 관리자 계정은 1250에서 시작
-const ADMIN_START=1300,ADMIN_RT=29929465,ADMIN_WL=[16,1],ADMIN_WSX=14,ADMIN_WS_T=Date.UTC(2026,10,28,2,55); // ADMIN_WL: 1300점 시작을 1000점 시작처럼 보이게, 관리자 시즌 1 전적 표시에만 더하는 승·패 수(점수 계산에는 안 씀) // 11/27 관리자 전적 초기화: 이 시각(분) 전 판은 관리자 점수에 안 셈
+// 시즌 1 시작 점수 예외: 관리자가 cfg/start {s:{자리:점수}}에 적은 계정만(모든 폰이 같은 문서를 읽음).
+// cfg/start 의 s 칸(관리자만 씀): {자리:시즌 1 시작 점수, 't:자리':이 시각(분) 전 판은 안 셈, 'w:자리'·'l:자리':시즌 1 전적 표시에 더하는 승·패, 'x:자리'·'k:자리':연승 표시 보정과 기준 시각(분)} — 표시만 바꾸고 점수 계산에는 안 씀
 const stx=(SS,id,lt)=>SS.n===1&&RK.sx&&Number.isInteger(RK.sx[id])?RK.sx[id]:startOf(SS,lt);
 function startSub(){if(!db||RK.sxSub)return;RK.sxSub=1;
- db.doc('cfg/start').onSnapshot(x=>{const d=x.exists?x.data():null,o={},rt={};if(d&&d.s&&typeof d.s==='object')for(const [k,v] of Object.entries(d.s)){if(okSeat(k)&&Number.isInteger(v)&&v>=0&&v<=3000)o[k]=v;else if(k.startsWith('t:')&&okSeat(k.slice(2))&&Number.isInteger(v)&&v>0)rt[k.slice(2)]=v}
-  if(JSON.stringify([o,rt])!==JSON.stringify([RK.sx||{},RK.rt||{}])){RK.sx=o;RK.rt=rt;RK.ck=null;clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)}
-  if(isAdmin()&&SEAT&&o[SEAT]==null&&!RK.sxW){RK.sxW=1;db.doc('cfg/start').set({s:Object.assign({},d&&d.s||{},{[SEAT]:ADMIN_START,['t:'+SEAT]:ADMIN_RT}),at:Date.now()}).catch(e=>{RK.sxW=0;console.warn('cfg start',e&&e.code)})}},()=>{})}
+ db.doc('cfg/start').onSnapshot(x=>{const d=x.exists?x.data():null,o={},rt={},sa={};if(d&&d.s&&typeof d.s==='object')for(const [k,v] of Object.entries(d.s)){if(okSeat(k)&&Number.isInteger(v)&&v>=0&&v<=3000)o[k]=v;else if(k.startsWith('t:')&&okSeat(k.slice(2))&&Number.isInteger(v)&&v>0)rt[k.slice(2)]=v;else{const q='wlxk'.indexOf(k[0]);if(q>=0&&k[1]===':'&&okSeat(k.slice(2))&&Number.isInteger(v)&&v>=0){const a=sa[k.slice(2)]||(sa[k.slice(2)]=[0,0,0,0]);a[q]=v}}}
+  if(JSON.stringify([o,rt,sa])!==JSON.stringify([RK.sx||{},RK.rt||{},RK.sa||{}])){RK.sx=o;RK.rt=rt;RK.sa=sa;RK.ck=null;clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)}
+  if(isAdmin()&&SEAT&&o[SEAT]!=null&&!sa[SEAT]&&!RK.sxW){RK.sxW=1;db.doc('cfg/start').set({s:Object.assign({},d.s,{['w:'+SEAT]:16,['l:'+SEAT]:1,['x:'+SEAT]:14,['k:'+SEAT]:29930575}),at:Date.now()}).catch(e=>{RK.sxW=0;console.warn('cfg start',e&&e.code)})}},()=>{})}
 function seasonOf(now){const s2=Date.UTC(2027,2,1)-KST;if(now<s2)return{n:1,start:SEASON1,end:s2};
  const d=new Date(now+KST);let y=d.getUTCFullYear(),m=d.getUTCMonth(),sm=m>=2?m-((m-2)%3):11;if(m<2)y--;
  return{n:2+((y-2027)*12+sm-2)/3,start:Date.UTC(y,sm,1)-KST,end:Date.UTC(y,sm+3,1)-KST}}
@@ -3983,7 +3989,7 @@ function rankCalc(SS,LT,docs,bdocs,ck,at){
  for(;gi<games.length;gi++){if(!saved&&games[gi].t>=tc)save(gi);E.game(games[gi])}
  if(!saved&&tc<=upto)save(games.length);
  E.adv(upto+1);
- const M=E.M;if(SS.n===1&&RK.sx)for(const id in RK.sx){const p=M.get(id);if(p&&!p.bot&&!p.wlx){p.wlx=1;p.w+=ADMIN_WL[0];p.l+=ADMIN_WL[1];p.g+=ADMIN_WL[0]+ADMIN_WL[1];if(p.ws>0&&(p.bk||0)<ADMIN_WS_T)p.ws+=ADMIN_WSX}}
+ const M=E.M;if(SS.n===1&&RK.sa)for(const id in RK.sa){const p=M.get(id),a=RK.sa[id];if(p&&!p.bot&&!p.wlx){p.wlx=1;p.w+=a[0];p.l+=a[1];p.g+=a[0]+a[1];if(p.ws>0&&(p.bk||0)<a[3]*6e4)p.ws+=a[2]}}
  return {E,M,pairs:E.pairs,pend,list:[...M.values()].filter(p=>p.bot||p.g>=PLACE).sort((x,y)=>y.r-x.r||x.seat.localeCompare(y.seat))};
 }
 // 한 시즌 점수 엔진: 사람이 낀 판(game)을 시간순으로 넣으면, 그 사이의 AI끼리 판을 알아서 둠(adv). 시뮬레이션도 이 엔진을 그대로 씀
@@ -4602,9 +4608,9 @@ const L={
  panel(){const s=this.s,p=$('#panel'),nm=x=>esc((s.names||{})[x]||(x==='A'?'흑':'백'));
   if(s.ai){const key=['AI',s.phase,s.t,s.stage,JSON.stringify(UI.sel),s.cas&&s.cas.wait?1:0].join('|');if(key===UI.panelKey){if(s.phase==='bet')updateBetSum(s.pts.A);return}UI.panelKey=key;
    const v=this.vs();
-   if(s.phase==='designate')p.innerHTML=s.sun==='A'?designPanel(v,''):waitBox(s.bot?'상대가 고르는 중':'AI가 고르는 중',lastLine(v));
-   else if(s.phase==='bet'&&s.stage===4)p.innerHTML=waitBox('상대 봉인을 기다리는 중이에요');
-   else if(s.phase==='bet'){const bk='L:'+s.id+':'+s.t+':A';if(UI.betKey!==bk){UI.betKey=bk;UI.bet=[1,1,1];UI.bcol=0}p.innerHTML=`${hint(betTip(s.t,s.bd,s.cells,1))}${betRows(s.cells,s.pts.A)}${betFoot('lsubmit','봉인')}`;updateBetSum(s.pts.A)}
+   if(s.phase==='designate')p.innerHTML=s.sun==='A'?phLast(v)+designPanel(v,''):waitBox((s.bot?'상대가 고르는 중':'AI가 고르는 중')+(s.td?'<span class="wleft" id="wleft"></span>':''),lastLine(v));
+   else if(s.phase==='bet'&&s.stage===4)p.innerHTML=waitBox('상대 봉인을 기다리는 중이에요'+(s.td?'<span class="wleft" id="wleft"></span>':''));
+   else if(s.phase==='bet'){const bk='L:'+s.id+':'+s.t+':A';if(UI.betKey!==bk){UI.betKey=bk;UI.bet=[1,1,1];UI.bcol=0}p.innerHTML=`${phLast(v)}${hint(betTip(s.t,s.bd,s.cells,1))}${betRows(s.cells,s.pts.A)}${betFoot('lsubmit','봉인')}`;updateBetSum(s.pts.A)}
    else if(s.phase==='over'&&s.cas)p.innerHTML=s.cas.wait?waitBox('상대 기다리는 중'):overSheet(v,{vs:esc(s.bot.nick),primary:'<button class="btn wide" data-act="fkagain">한 판 더</button>'});
    else if(s.phase==='over'&&s.bot){const dl=botDelta(s),pw=s.rk&&s.rk.pw.n,took=s.hist.reduce((a,x)=>a+x.win.filter(w=>w==='A').length,0),cells=s.hist.reduce((a,x)=>a+x.cells.length,0);
     p.innerHTML=overSheet(v,{vs:'랭크 게임 · '+esc(s.bot.nick),stats:[[took,'가져간 칸'],[cells-took,'내준 칸'],[dl==null?'–':(dl>=0?'+':'')+dl,'랭크 점수',dl==null?'':dl>=0?'up':'dn']],
@@ -5702,7 +5708,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.i
 window.addEventListener('hashchange',()=>{const m=/^#g-(g[0-9a-f]{8})$/.exec(location.hash);if(m&&m[1]!==G.gid&&db)enterGame(m[1])});
 setInterval(()=>{if(UI.view==='game'&&UI.mode==='online'&&G.st){effects();renderTimer();const vs=vstate();if(vs&&!UI.review)dynPanel(vs);renderAbs(vs);if(vs&&vs.me){const op=vs.me===vs.A?vs.B:vs.A,o=oppOff(op);if(o!==UI.offShown){UI.offShown=o;renderPlayers()}}}},300);
 setInterval(()=>{if(MM.on)mmTick()},1000);
-setInterval(()=>{if(UI.mode==='local'&&L.s&&L.s.td&&UI.view==='game'){L.tick();renderTimer()}},300);
+setInterval(()=>{if(UI.mode==='local'&&L.s&&L.s.td&&UI.view==='game'){L.tick();renderTimer();wleftLocal()}},300);
+// AI 대국: 기다리는 쪽 남은 시간(상대 차례 고르기 = 고르기 시간, 내가 봉인한 뒤 = 베팅 시간. 단계 시작 시각 ph0 기준)
+function wleftLocal(){const e=$('#wleft'),s=L.s;if(!e||!s)return;let t='';if(s.td&&!revealing()&&!UI.review){const d=s.phase==='designate'&&s.sun!=='A'?s.td:s.phase==='bet'&&s.stage===4?s.tb:0;if(d){const l=Math.ceil(d-Math.max(0,(Date.now()-s.ph0)/1000));if(l>0)t=' · '+l+'초'}}if(e.textContent!==t)e.textContent=t}
 // 온라인 대국 중에는 화면이 꺼지지 않게(지원하는 기기만). 화면으로 돌아오면 바로 한 번 처리
 let wakeLock=null;
 async function keepAwake(){const need=UI.view==='game'&&UI.mode==='online'&&G.st&&['seed','designate','bet','reveal'].includes(G.st.phase);
@@ -5984,8 +5992,12 @@ function renderPz(){const box=$('#pzBody');if(!box)return;const day=fxDate(Date.
   inp+=`<button class="btn wide" data-act="fxpzgo" ${pz.type==='pick'&&PZ.pick<0?'disabled':''}>제출</button>`}
  else{const ok=st.ok,ex=pzExplain(pz),ans=pz.type==='pick'?`정답 ${pz.ans+1}번`:`정답 합 ${pz.best}${PTU} (예: ${pz.ex.join('·')})`;
   const mine=pz.type==='pick'?(Number.isInteger(st.a)?`내 답 ${st.a+1}번`:''):(Array.isArray(st.a)?`내 답 ${st.a.join('·')} (합 ${st.a.reduce((x,y)=>x+y,0)}${PTU})`:'');
-  inp=`<div class="pzres ${ok?'ok':'no'}" role="status"><b>${ok?'정답':'아쉬워요'}</b><span class="nw">${esc(mine)}</span><span class="nw">${esc(ans)}</span></div><ul class="pzex stgex">${ex.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note pznote">${sk.n?`${sk.n}일 연속 · `:''}최고 ${sk.best}일 · 내일 새 문제</p>`}
+  inp=`<div class="pzres ${ok?'ok':'no'}" role="status"><b>${ok?'정답':'아쉬워요'}</b><span class="nw">${esc(mine)}</span><span class="nw">${esc(ans)}</span></div><ul class="pzex stgex">${ex.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note pznote">${sk.n?`${sk.n}일 연속 · `:''}최고 ${sk.best}일 · 내일 새 문제</p><button class="btn ghost wide pzshare" data-act="fxpzshare">${IC.share}결과 공유</button>`}
  box.innerHTML=`<div class="pzhead"><span class="nw">${day.slice(5).replace('-','월 ')}일</span>${PZ_STARS(pz.diff)}<span class="nw">${['','쉬움','보통','어려움'][pz.diff]}</span>${sk.n?`<span class="tag j">${sk.n}일 연속</span>`:''}</div>${pzBoardSVG(pz)}${info}<p class="pzq">${q}</p>${inp}`}
+// 결과 공유(워들식): 날짜·난이도·정답 여부·연속 일수만. 답·내 베팅은 넣지 않음
+function pzShare(){const day=fxDate(Date.now()),pz=pzMake(day),st=pzState();if(!pz||!st)return;const sk=pzStreak(),[,m,d]=day.split('-');
+ const t=`베팅 오목 · 오늘의 묘수 풀이 ${+m}월 ${+d}일\n난이도 ${'★'.repeat(pz.diff)+'☆'.repeat(3-pz.diff)} ${['','쉬움','보통','어려움'][pz.diff]}\n${st.ok?'정답':'아쉬워요'}${sk.n?` · ${sk.n}일 연속`:''}`;
+ frShareLink(location.origin+location.pathname,t,'결과 공유')}
 function pzOpen(){PZ.bet=[1,1,1];PZ.pick=-1;lset('bo-pzseen',fxDate(Date.now()));renderPz();openSheet('puz');try{rwPaint()}catch(e){}}
 
 // ===== 3. 내 플레이 분석: 이 기기 지난 대국(최대 30판, 내가 둔 판만) + 랭크 결과. 숫자 위주, 짧게 =====
@@ -6190,6 +6202,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  else if(a==='fxpzb'){const pz=pzMake(fxDate(Date.now()));if(!pz||pzState())return;const others=PZ.bet.reduce((s,v,j)=>j===i?s:s+v,0);PZ.bet[i]=Math.max(1,Math.min(pz.P-others,PZ.bet[i]+(+b.dataset.v)));
   const v=$('#pzv'+i);if(v)v.textContent=PZ.bet[i];const sm=$('#pzsum'),sum=PZ.bet[0]+PZ.bet[1]+PZ.bet[2];if(sm){sm.textContent=`합 ${sum} / ${pz.P}${PTU}`;sm.classList.toggle('over',sum>pz.P)}}
  else if(a==='fxpzpick'){PZ.pick=i;renderPz();const f=$(`[data-act=fxpzpick][data-i="${i}"]`);if(f)f.focus({preventScroll:true})}
+ else if(a==='fxpzshare')pzShare();
  else if(a==='fxpzgo'){const pz=pzMake(fxDate(Date.now()));if(!pz||pzState())return;const ans=pz.type==='pick'?PZ.pick:PZ.bet.slice();if(pz.type==='pick'&&ans<0)return;
   const ok=pzJudge(pz,ans);pzRecord(ok,ans);snd(ok?'correct':'wrong');/* ECO */try{ecoEv('pz')}catch(e){}renderPz();renderPzTile();say(ok?'정답':'아쉬워요 · 풀이를 확인해 보세요');const r=$('.pzres');if(r){r.setAttribute('tabindex','-1');r.focus({preventScroll:false})}}
  else if(a==='fxemobtn')emoPick();
@@ -6263,6 +6276,7 @@ const ECO_CAT={t:'칭호',n:'닉네임 장식',f:'문양 테두리',s:'봉인 �
 const ECO_SEE={t:'랭킹·대국·프로필에 보여요',n:'랭킹·대국·프로필에 보여요',f:'랭킹·대국·프로필에 보여요',s:'봉인할 때 상대 화면에 보여요',w:'양쪽 화면 내 돌에 보여요',b:'양쪽 화면 판에 보여요',x:'이긴 판 양쪽 화면에 보여요'};
 // 상점 상품(첫 시즌). 가격은 규칙(firestore.rules)의 ecoPrice와 같아야 함. 뽑기·무작위 상품 없음, 티어 테두리는 팔지 않음
 const ECO_ITEMS=[
+ {id:'t5',c:'t',n:'첫 수',p:300,st:1},{id:'t6',c:'t',n:'수읽기 연습',p:300,st:1},{id:'t7',c:'t',n:'심리전 입문',p:500,st:1},
  {id:'t1',c:'t',n:'한 수 앞',p:800},{id:'t2',c:'t',n:'봉인 장인',p:800},{id:'t3',c:'t',n:'느긋한 고수',p:800},
  {id:'n1',c:'n',n:'물결 밑줄',p:1200},{id:'n2',c:'n',n:'꽃잎 장식',p:1200},{id:'n3',c:'n',n:'새벽빛 글씨',p:1200},
  {id:'f1',c:'f',n:'매듭 테두리',p:1500},{id:'f2',c:'f',n:'물결 테두리',p:1500},{id:'f3',c:'f',n:'팔각 테두리',p:1500},
@@ -6312,7 +6326,7 @@ function ecoBoot(){if(ECO.boot)return;ECO.boot=1;ecoDefs();ecoLoad().catch(()=>{
 function ecoAfterLoad(){ECO.at=Date.now();ecoLook();ecoPaint();ecoSyncPub();setTimeout(()=>{try{attAuto()}catch(e){}},1500);setTimeout(()=>{ecoAch();ecoSeasonCheck()},800)}
 function ecoTick(){if(!ECO.ok)return;try{attAuto()}catch(e){}try{ecoPromoCheck()}catch(e){}try{ecoSyncPub()}catch(e){}if(UI.view==='lobby'){try{ecoSeasonCheck()}catch(e){}const c=$('#rwdBody');if(c&&c.dataset.d!==String(ecoDay()))ecoPaint()}}
 // ----- 오늘의 과제: 날짜마다 고정 목록에서 3개(모든 기기 같음). 진행은 이 기기에 저장 -----
-const ECO_MIS=[{id:'g3',t:'대국 3판',n:3},{id:'aw',t:'AI 대국 1승',n:1},{id:'fr',t:'일반 게임 1판',n:1},{id:'rk',t:'랭크 게임 1판',n:1},{id:'pz',t:'오늘의 묘수 풀이',n:1},{id:'rv',t:'복기 1번 보기',n:1},{id:'w2',t:'아무 대국 2승',n:2},{id:'am',t:'AI 중수 이상 1판',n:1}];
+const ECO_MIS=[{id:'g3',t:'대국 3판',n:3},{id:'aw',t:'AI 대국 1승',n:1},{id:'fr',t:'일반 게임 1판',n:1},{id:'rk',t:'랭크 게임 1판',n:1},{id:'pz',t:'오늘의 묘수 풀이',n:1},{id:'rv',t:'복기 1번 보기',n:1},{id:'w2',t:'아무 대국 2승',n:2},{id:'am',t:'AI Normal 이상 1판',n:1}];
 function ecoMis(day){day=day||ecoDay();const pool=ECO_MIS.filter(m=>!(m.id==='rk'&&RANK_MAINT));let x=(Math.imul(day,2654435761)^0x5bd1e995)>>>0;const r=()=>{x=Math.imul(x^x>>>15,1|x)+0x6D2B79F5>>>0;return x/4294967296};
  const a=pool.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,3)}
 function ecoProgGet(){let v=null;try{v=JSON.parse(lget('bo-ecom')||'null')}catch(e){}if(!v||v.d!==ecoDay()||typeof v.p!=='object')v={d:ecoDay(),p:{},gd:0,f:{}};v.gd=v.gd|0;v.f=v.f&&typeof v.f==='object'?v.f:{};return v}
@@ -6418,7 +6432,9 @@ function ecoRk(){const n=(RK.docs||[]).length+(RK.bdocs||[]).length;if(n===ECO.r
 const BOT_STY=['','','','','','save','save','pick1','pick1','allin'];
 const botStyle=id=>{let x=7;for(const c of String(id))x=(Math.imul(x,31)+c.charCodeAt(0))>>>0;return BOT_STY[x%BOT_STY.length]};
 function styleBid(st,s,b){if(!st||!Array.isArray(b)||!s||!s.cells)return b;try{const sun=s.sun==='B',pts=s.pts.B,V=aiOutcomes2(s.bd.map(r=>r.slice()),s.cells,2,sun,!sun),crit=V.some(x=>Math.abs(x)>=AI_WIN);let o=b.slice();
- if(!crit){if(st==='save')o=o.map(x=>Math.max(1,Math.round(x*.5)));else if(st==='pick1'&&!sun)o=o.map(x=>x<=3?1:x)}
+ if(!crit){if(st==='save')o=o.map(x=>Math.max(1,Math.round(x*.5)));else if(st==='pick1'&&!sun)o=o.map(x=>x<=3?1:x)
+  // 쉬는 턴 금지(12/1): 선 플레이어 턴에 습관 때문에 1·1·1이 되면, 원래 가장 크게 걸려던 칸은 2칩 이상 남김(원래 수가 1·1·1이 아니었을 때만)
+  if(sun&&o.every(x=>x<=1)&&b.some(x=>x>1)){const k=b.indexOf(Math.max(...b));o[k]=Math.min(b[k],Math.max(2,o[k]))}}
  else if(st==='allin'){const neg=[],pos=[];for(let m=0;m<8;m++){if(V[m]<=-AI_WIN)neg.push(m);else if(V[m]>=AI_WIN)pos.push(m)}
   const one=[0,1,2].filter(i=>pos.includes(1<<i)&&neg.every(m=>!((m>>i)&1))),hh=[0,1,2].filter(i=>neg.length&&neg.every(m=>!((m>>i)&1))),pk=one.length?one:hh;
   if(pk.length&&pts>=3){o=[1,1,1];o[pk[s.t%pk.length]]=pts-2}}
@@ -6429,8 +6445,8 @@ const BOTCOS=new Map();
 function botCos(seat){const id=seat.slice(BOTPRE.length),b=BOTMAP.get(id);if(!b)return{};if(BOTCOS.has(id))return BOTCOS.get(id);
  const h=k=>{let x=2166136261;for(const c of id+'|'+k){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return (x>>>0)/4294967296},xm=xmasOn(),e={};
  if(h('own')<[.3,.45,.6,.75][b.k|0]){
-  for(const [c,pr] of [['t',.55],['f',.5],['n',.35],['s',.4]])if(h(c)<pr){const L=ECO_ITEMS.filter(x=>x.c===c&&(!x.xm||xm)),it=L[Math.floor(h(c+'i')*L.length)];if(it)e[c]=it.id}
-  if(!Object.keys(e).length){const L=ECO_ITEMS.filter(x=>x.c==='t'&&(!x.xm||xm));e.t=L[Math.floor(h('ti')*L.length)].id}}
+  for(const [c,pr] of [['t',.55],['f',.5],['n',.35],['s',.4]])if(h(c)<pr){const L=ECO_ITEMS.filter(x=>x.c===c&&!x.st&&(!x.xm||xm)),it=L[Math.floor(h(c+'i')*L.length)];if(it)e[c]=it.id}
+  if(!Object.keys(e).length){const L=ECO_ITEMS.filter(x=>x.c==='t'&&!x.st&&(!x.xm||xm));e.t=L[Math.floor(h('ti')*L.length)].id}}
  BOTCOS.set(id,e);return e}
 function cosOf(seat){try{if(!seat)return{};if(seat===SEAT)return ECO.w?ECO.w.eq:{};if(typeof seat!=='string')return{};if(seat.startsWith(BOTPRE))return botCos(seat);
  if(G.peq&&seat in G.peq)return ecoParse(G.peq[seat]);const f=FR.ons&&FR.ons.get(seat);if(f&&typeof f.eq==='string')return ecoParse(f.eq);return ecoParse(ecoRk().get(seat))}catch(e){return{}}}
@@ -6566,7 +6582,7 @@ function ecoPaint(){try{const c=$('#rwdBody');if(c){const w=ECO.w,ms=ecoMis(),v=
   let today,ach;
   if(!w){today=`<p class="sub">${ECO.err?'지갑을 불러오지 못했어요':'불러오는 중'}</p>`;ach=''}
   else{const ready=new Set(ecoRewards().map(r=>r.key));
-   today=attLine()+`<div class="eh rwqh"><h3>오늘의 과제</h3><span>오늘 받은 옥돌 <b class="num">${t}/${ECO_CAP}</b></span></div><div class="ebar" aria-hidden="true"><i style="width:${Math.min(100,t/ECO_CAP*100)}%"></i></div><div class="eqs">${ms.map((m,i)=>{const p=Math.min(m.n,v.p[m.id]|0);return row(dq.includes('m'+i)?'done':ready.has('m'+i)?'rdy':'',m.t,p+'/'+m.n,10)}).join('')}${row(dq.includes('w')?'done':'','하루 첫 승','0/1',20)}</div>`;
+   today=attLine()+`<div class="eh rwqh"><h3>오늘의 과제</h3><span>오늘 받은 옥돌 <b class="num">${t}/${ECO_CAP}</b></span></div><div class="ebar" aria-hidden="true"><i style="width:${Math.min(100,t/ECO_CAP*100)}%"></i></div><div class="eqs">${ms.map((m,i)=>{const p=Math.min(m.n,v.p[m.id]|0);return row(dq.includes('m'+i)?'done':ready.has('m'+i)?'rdy':'',m.t,p+'/'+m.n,10)}).join('')}${row(dq.includes('w')?'done':'','하루 첫 승',dq.includes('w')?'1/1':'0/1',20)}</div>${rwTomorrow(ms,dq,t)}`;
    ach=ECO_ACH.map(a=>row(w.cl.includes(a.k)?'done':ready.has(a.k)?'rdy':'',a.n,'',a.g)).join('')}
   const na=w?ECO_ACH.filter(a=>w.cl.includes(a.k)).length:0;
   c.innerHTML=`<section class="card rwc rwtoday"><div class="chead"><h2>오늘</h2></div>${szc}${today}</section>
@@ -6589,6 +6605,10 @@ const attNow=()=>{const t=new Date(Date.now()+KST);return{y:t.getUTCFullYear(),m
 const attMon=()=>{const t=attNow();return t.y*100+t.m};
 const attDays=()=>{const w=ECO.w;return w&&w.am===attMon()&&Array.isArray(w.ad)?w.ad:[]};
 const attDone=()=>attDays().includes(attNow().d);
+// 내일 받을 것: 출석 도장을 찍었고, 오늘 과제·하루 첫 승을 다 했거나 오늘 상한에 닿았을 때만
+function rwTomorrow(ms,dq,t){if(!ECO.w||!attDone())return'';const all=ms.every((m,i)=>dq.includes('m'+i))&&dq.includes('w');if(!all&&t<ECO_CAP)return'';
+ const T=attNow(),nd=new Date(Date.UTC(T.y,T.m-1,T.d+1)),k=nd.getUTCMonth()+1===T.m?attDays().length+1:1;
+ return `<p class="rwtmr"><b>내일</b><span>출석 옥돌 ${attAmt(k)}</span><span>새 과제 ${ms.length}개</span><span>새 묘수 풀이</span></p>`}
 function attLine(){if(!ECO.w)return'';const n=attDays().length,dn=attDone(),nx=ATT_MS.find(x=>x>n);
  return `<button class="eqline att" data-act="ecoatt" aria-label="이번 달 출석체크 ${n}일${dn?' · 오늘 완료':''}"><span class="lbl">출석체크</span><span class="qt">${dn?'오늘 완료':'오늘 도장 찍기'}${nx?` · ${nx}일째 옥돌 ${attAmt(nx)}`:''}</span><span class="num qn">${n}일</span></button>`}
 function attStamp(){if(!ECO.ok||!ECO.w||attDone()||ECO.attBusy)return Promise.resolve(false);ECO.attBusy=1;const T=attNow(),M=T.y*100+T.m;
