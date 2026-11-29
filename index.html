@@ -284,7 +284,7 @@ body.fbmode .xfer,body.fbmode .xferC{display:none}body:not(.fbmode) .wgl{display
 .wait{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:800;font-size:15px}
 .wait .dots{display:inline-flex;gap:4px}.wait .dots i{width:6px;height:6px;border-radius:50%;background:var(--jadeink);animation:dt 1.2s infinite}.wait .dots i:nth-child(2){animation-delay:.2s}.wait .dots i:nth-child(3){animation-delay:.4s}
 @keyframes dt{0%,60%,100%{opacity:.25}30%{opacity:1}}
-.strip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:800;white-space:nowrap;margin-top:10px;overflow:hidden}.pzshare{margin-top:10px}.ivver{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:700}.ivver span{min-width:0;white-space:nowrap}.ivver .btn{flex:none;white-space:nowrap}.rwtmr{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:12px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:700;color:var(--mute)}.rwtmr b{color:var(--jade);white-space:nowrap}.rwtmr span{white-space:nowrap}.strip.pl{margin:0 0 6px;padding:4px 10px;font-size:12px;min-height:25px;box-sizing:border-box;justify-content:space-between}.strip.pl .mini{width:11px;height:11px}body.big .strip.pl{font-size:14px;min-height:30px}.wleft{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.strip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:800;white-space:nowrap;margin-top:10px;overflow:hidden}.pzshare{margin-top:10px}.aud{text-align:left;max-height:70vh;overflow:auto}.aud small{display:block;color:var(--mute);font-size:12px;margin:4px 0}.aud h4{margin:12px 0 4px;font-size:14px}.aud ol{list-style:none;margin:0;padding:0}.audr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.2));font-size:13px}.audr b{min-width:0}.audr span{flex:1 1 100%;color:var(--mute)}.audr em{color:var(--warn);font-style:normal;font-weight:800;white-space:nowrap}.aud i{font-style:normal;white-space:nowrap}.ivver{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:700}.ivver span{min-width:0;white-space:nowrap}.ivver .btn{flex:none;white-space:nowrap}.rwtmr{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:12px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:700;color:var(--mute)}.rwtmr b{color:var(--jade);white-space:nowrap}.rwtmr span{white-space:nowrap}.strip.pl{margin:0 0 6px;padding:4px 10px;font-size:12px;min-height:25px;box-sizing:border-box;justify-content:space-between}.strip.pl .mini{width:11px;height:11px}body.big .strip.pl{font-size:14px;min-height:30px}.wleft{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
 .strip .tn{color:var(--mute);font-weight:700}
 .strip span{display:inline-flex;align-items:center;gap:4px}
 .strip .lab{width:20px;height:20px;font-size:11px;border-radius:6px;display:inline-grid;place-items:center;gap:0}
@@ -1922,7 +1922,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
    <label class="sw">상대 이모트 보기<input type="checkbox" id="setEmo"></label>
    <label class="sw">관전 허용<input type="checkbox" id="setSp"></label>
   </div>
-  <div class="acct hide" id="acct"></div><button class="btn ghost wide hide" id="admDl" data-act="admdl" style="margin-top:8px">관리자 · 모든 AI 대국 기록 받기</button><button class="btn ghost wide hide" id="admRep" data-act="fradmrep" style="margin-top:8px">관리자 · 신고 보기</button><button class="btn ghost wide hide" id="admUsers" data-act="admusers" style="margin-top:8px">관리자 · 사용자 목록</button><button class="btn ghost wide hide" id="admMe" data-act="admme" style="margin-top:8px">관리자 · 내 정보 바꾸기</button>
+  <div class="acct hide" id="acct"></div><button class="btn ghost wide hide" id="admDl" data-act="admdl" style="margin-top:8px">관리자 · 모든 AI 대국 기록 받기</button><button class="btn ghost wide hide" id="admRep" data-act="fradmrep" style="margin-top:8px">관리자 · 신고 보기</button><button class="btn ghost wide hide" id="admUsers" data-act="admusers" style="margin-top:8px">관리자 · 사용자 목록</button><button class="btn ghost wide hide" id="admMe" data-act="admme" style="margin-top:8px">관리자 · 내 정보 바꾸기</button><button class="btn ghost wide hide" id="admAudit" data-act="admaudit" style="margin-top:8px">관리자 · 랭크 감사</button>
   <div class="setfoot"><a href="privacy.html" target="_blank" rel="noopener" id="privLink">개인정보처리방침</a><button class="linkbtn" data-act="delacct">계정·기록 삭제</button><span id="appVer"></span></div>
  </div>
  <div class="lsheet hide" id="sh-friend" role="dialog" aria-label="일반 게임">
@@ -1987,7 +1987,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.109';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.110';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2446,6 +2446,30 @@ function qTip(){try{if(lget('bo-qtip')!=='1'||UI.mode==='tut')return;const b=doc
  o.addEventListener('click',()=>o.remove());document.body.appendChild(o);setTimeout(()=>{if(o.isConnected)o.remove()},8000)}catch(e){}}
 if(typeof document!=='undefined')setInterval(qTip,1500);
 // 관리자: 내 랭크 시작 점수·전적 초기화·옥돌 받기(내게 우편)
+// ===== 관리자 랭크 감사(v1.110): 결과 위조·담합을 '나중에라도' 바로잡는 도구(서버 함수 없이). 판정은 관리자가 함 =====
+//  AI 상대 승리(bres)를 그 판의 AI 대국 기록(aigames/{자리}_{판}, 랭크 판은 rk:true)과 맞춰 봄: 기록 없음·승자 다름·턴 수 다름 → 의심.
+//  (기록 업로드가 실패한 정상 판도 '기록 없음'이 될 수 있음 → 수가 많고 승률·하루 판 수까지 이상할 때만 무효 권장)
+//  사람끼리 판은 두 사람 기록이 맞아야만 반영되므로 위조 대신 담합(같은 두 사람이 계속 둠)을 봄. 무효는 cfg/void(모든 폰이 같은 목록)
+const AUD={k:new Map()};
+async function rkAudit(){if(!isAdmin()||!db)return;toast('감사 자료를 불러오는 중');const SS=RK.season||seasonOf(Date.now()),V=RK.void||new Set();
+ const AG=new Map();try{let from=SS.start;for(let k=0;k<60;k++){const qs=await db.collection('aigames').where('at','>=',from).orderBy('at').limit(500).get();let mx=from;
+   for(const x of qs.docs){const v=x.data();if(v&&v.rk)AG.set(x.id,v);if(v&&typeof v.at==='number'&&v.at>mx)mx=v.at}if(qs.docs.length<500||mx===from)break;from=mx}}catch(e){toast('AI 대국 기록을 읽지 못했어요');return}
+ const U=new Map(),nk=id=>{const p=RK.M&&RK.M.get(id);return p&&p.nick||''};
+ for(const d of RK.bdocs||[]){if(!d||typeof d.by!=='string'||typeof d.gid!=='string'||d.ended<SS.start)continue;const u=U.get(d.by)||{by:d.by,na:str12(d.na||nk(d.by)),n:0,win:0,short:0,days:new Map(),bad:[],vd:[]};U.set(d.by,u);
+  if(V.has(d.id)){u.vd.push(d.id);continue}u.n++;if(d.w==='me')u.win++;if((d.turns|0)<4)u.short++;const dk=Math.floor((d.ended+324e5)/864e5);u.days.set(dk,(u.days.get(dk)||0)+1);
+  if(d.w==='me'){const g=AG.get(d.by+'_'+d.gid.slice(1));let why='';if(!g)why='기록 없음';else if(g.winner!=='A')why='승자 다름';else{try{const h=JSON.parse(g.hj||'[]');if(Array.isArray(h)&&Math.abs(h.length-(d.turns|0))>2)why='턴 수 다름'}catch(e){why='기록 깨짐'}}if(why)u.bad.push({id:d.id,why})}}
+ const rows=[...U.values()].map(u=>{const md=Math.max(0,...u.days.values()),wr=u.n?u.win/u.n:0;u.md=md;u.wr=wr;u.sc=u.bad.length*3+(md>=35?4:0)+(u.n>=20&&wr>=.9?4:0)+(u.n?Math.round(5*u.short/u.n):0);return u}).filter(u=>u.sc>0||u.vd.length).sort((a,b)=>b.sc-a.sc).slice(0,30);
+ // 담합: 이번 시즌 같은 두 사람이 6판 이상
+ const P=new Map();for(const d of RK.docs||[]){if(!d||typeof d.gid!=='string'||d.ended<SS.start||!okSeat(d.A)||!okSeat(d.B))continue;const k=[d.A,d.B].sort().join('~'),q=P.get(k)||{k,a:d.A,b:d.B,na:str12(d.na),nb:str12(d.nb),g:new Set(),ids:[],vd:0};P.set(k,q);if(V.has(d.id))q.vd++;else{q.g.add(d.gid);q.ids.push(d.id)}}
+ const pairs=[...P.values()].filter(q=>q.g.size>=6||q.vd).sort((a,b)=>b.g.size-a.g.size).slice(0,15);
+ AUD.k=new Map();rows.forEach((u,i)=>{AUD.k.set('u'+i,{add:u.bad.map(x=>x.id),del:u.vd})});pairs.forEach((q,i)=>{AUD.k.set('p'+i,{add:q.ids,del:[...(RK.docs||[])].filter(d=>d&&V.has(d.id)&&[d.A,d.B].sort().join('~')===q.k).map(d=>d.id)})});
+ const pc=x=>Math.round(x*100)+'%',btn=(k,n,m)=>`${n?`<button class="btn small" data-act="admvoid" data-k="${k}">무효 ${n}</button>`:''}${m?`<button class="btn small ghost" data-act="admunvoid" data-k="${k}">되돌리기 ${m}</button>`:''}`;
+ const uh=rows.length?rows.map((u,i)=>`<li class="audr"><b>${esc(u.na||u.by.slice(0,6))}</b><span><i>${u.n}판</i> · <i>승률 ${pc(u.wr)}</i> · <i>하루 최다 ${u.md}</i> · <i>짧은 판 ${u.short}</i>${u.bad.length?` · <em>기록 안 맞음 ${u.bad.length}</em>`:''}</span>${btn('u'+i,u.bad.length,u.vd.length)}</li>`).join(''):'<li class="audr"><span>의심스러운 AI 판 없음</span></li>';
+ const ph=pairs.length?pairs.map((q,i)=>`<li class="audr"><b>${esc(q.na||'?')} · ${esc(q.nb||'?')}</b><span>같은 상대 ${q.g.size}판</span>${btn('p'+i,q.ids.length,AUD.k.get('p'+i).del.length)}</li>`).join(''):'<li class="audr"><span>같은 두 사람 6판 이상 없음</span></li>';
+ frDlg(`<div class="aud" id="dlgMsg"><b>랭크 감사 · 시즌 ${SS.n}</b><small>AI 대국 기록 ${AG.size}판과 대조</small><small>무효로 한 판은 모두의 점수에서 빠져요</small><h4>AI 상대 판</h4><ol>${uh}</ol><h4>사람끼리 같은 상대</h4><ol>${ph}</ol><small>무효 ${V.size}건</small></div><div class="gfoot" style="margin-top:12px"><button class="btn wide" data-act="dlgno">닫기</button></div>`,'[data-act=dlgno]')}
+async function rkVoid(k,add){const e=AUD.k.get(k);if(!e||!isAdmin())return;const V=new Set(RK.void||[]),ids=add?e.add:e.del;if(!ids.length)return;
+ if(add)ids.forEach(x=>V.add(x));else ids.forEach(x=>V.delete(x));const v=[...V].slice(-3000);
+ try{await db.doc('cfg/void').set({v,at:Date.now()});toast(add?`${ids.length}건 무효로 했어요`:`${ids.length}건 되돌렸어요`);RK.void=new Set(v);RK.ck=null;rankCompute();renderRank();setTimeout(rkAudit,400)}catch(e){toast('저장하지 못했어요')}}
 function admMe(){if(!isAdmin()||!db||!SEAT)return;const cur=RK.sx&&Number.isInteger(RK.sx[SEAT])?RK.sx[SEAT]:1000;
  dialog(`<div class="admme"><b>내 정보 바꾸기</b><label>랭크 시작 점수<input type="number" id="amS" min="0" max="3000" step="10" value="${cur}" inputmode="numeric"></label><label class="ck"><input type="checkbox" id="amR"> 지금까지 전적 지우기</label><label>옥돌 받기(우편)<input type="number" id="amG" min="0" max="${MAIL_GMAX}" step="100" value="0" inputmode="numeric"></label><small>점수는 시즌 시작 점수예요 · 이후 판 결과가 더해져요</small></div>`,'바꾸기',admMeSave,'취소')}
 async function admMeSave(){const v=id=>{const e=document.getElementById(id);return e?e.value:''};const sc=Math.max(0,Math.min(3000,parseInt(v('amS'),10)||0)),rs=!!(document.getElementById('amR')||{}).checked,g=Math.max(0,Math.min(MAIL_GMAX,parseInt(v('amG'),10)||0));
@@ -3565,7 +3589,7 @@ function adminClean(){return;if(!db||!isAdmin()||adminClean.done)return;adminCle
  (async()=>{let n=0;for(const lv of ['beginner','mid','pro']){try{const qs=await db.collection('aigames').where('level','==',lv).limit(100).get();
    for(const x of qs.docs){const d=x.data()||{};if(d.rk)continue;try{await db.doc('aigames/'+x.id).delete();n++}catch(e){}}}catch(e){}}
   lset(k,String(Date.now()));if(n)toast(`예전 연습판 기록 ${n}건 정리`)})()}
-function renderAcct(){try{adminClean()}catch(e){}try{nickCheck()}catch(e){}const ad=$('#admDl');if(ad)ad.classList.toggle('hide',!isAdmin());{const ar=$('#admRep');if(ar)ar.classList.toggle('hide',!isAdmin())}{const au=$('#admUsers');if(au)au.classList.toggle('hide',!isAdmin())}{const am=$('#admMe');if(am)am.classList.toggle('hide',!isAdmin())}try{seenBeat()}catch(e){}try{frStart();frRender()}catch(e){}const a=$('#acct');if(!a)return;if(!(user&&user.firebase)){a.classList.add('hide');return}a.classList.remove('hide');
+function renderAcct(){try{adminClean()}catch(e){}try{nickCheck()}catch(e){}const ad=$('#admDl');if(ad)ad.classList.toggle('hide',!isAdmin());{const ar=$('#admRep');if(ar)ar.classList.toggle('hide',!isAdmin())}{const au=$('#admUsers');if(au)au.classList.toggle('hide',!isAdmin())}{const am=$('#admMe');if(am)am.classList.toggle('hide',!isAdmin())}{const aa=$('#admAudit');if(aa)aa.classList.toggle('hide',!isAdmin())}try{seenBeat()}catch(e){}try{frStart();frRender()}catch(e){}const a=$('#acct');if(!a)return;if(!(user&&user.firebase)){a.classList.add('hide');return}a.classList.remove('hide');
  const g=user.google&&user.google(),pv=user.provider?user.provider():(g?'google':null);a.innerHTML=g?`<div class="at"><b>${pv==='email'?'이메일':'구글'} 계정 연결됨</b><span>${esc(g)}</span></div>`:`<div class="at"><b>게스트로 플레이 중</b><span>기록을 지키려면 계정을 연결해요</span></div><button class="btn small" data-act="acc">연결</button>`}
 // ===== 웹(Firebase): 앱을 지웠다 다시 깔아도 구글 계정으로 기록 복원. 닉네임·AI 전적은 본인만 읽는 prof/{uid}, 학습 집계는 ailearn/{uid} =====
 let profT=0;
@@ -3945,6 +3969,22 @@ const startOf=(SS,lt)=>SS.n===1?START:lt==null?SOFT0:RESET[lt];
 // 시즌 1 시작 점수 예외: 관리자가 cfg/start {s:{자리:점수}}에 적은 계정만(모든 폰이 같은 문서를 읽음).
 // cfg/start 의 s 칸(관리자만 씀): {자리:시즌 1 시작 점수, 't:자리':이 시각(분) 전 판은 안 셈, 'w:자리'·'l:자리':시즌 1 전적 표시에 더하는 승·패, 'x:자리'·'k:자리':연승 표시 보정과 기준 시각(분)} — 표시만 바꾸고 점수 계산에는 안 씀
 const stx=(SS,id,lt)=>SS.n===1&&RK.sx&&Number.isInteger(RK.sx[id])?RK.sx[id]:startOf(SS,lt);
+// 랭크 결과 받기(v1.110): 모든 폰이 '같은 기록 → 같은 점수'가 되도록 지난 시즌 시작부터의 결과를 빠짐없이 가짐(전엔 새 폰 1000건·폰 저장 3000건에서 잘려 폰마다 점수가 달라질 수 있었음).
+//  처음(또는 폰 저장이 빈 경우)엔 오래된 것부터 RK_PAGE건씩 끝까지 받고, 그 뒤엔 새로 생긴 결과만 실시간. 폰 저장은 지난 시즌 시작 전 것만 버림
+const RK_PAGE=500,rkKeep=()=>seasonOf(seasonOf(Date.now()).start-1).start;
+function rkSync(col,lsKey,put,live,fail){let c=[];try{c=JSON.parse(lget(lsKey)||'[]')}catch(e){}if(!Array.isArray(c))c=[];
+ const keep=rkKeep(),map=new Map(c.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&typeof x.ended==='number'&&x.ended>=keep).map(x=>[x.id,x]));
+ const save=()=>{const k=rkKeep(),all=[...map.values()].filter(x=>x.ended>=k).sort((a,b)=>a.ended-b.ended);put(all);try{lset(lsKey,JSON.stringify(all))}catch(e){}clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)};
+ const add=d=>{const v=d.data();if(v&&typeof v==='object'&&typeof v.ended==='number'){map.set(d.id,{...v,id:d.id});return v.ended}return 0};
+ if(map.size)save();
+ (async()=>{let from=map.size?Math.max(...[...map.values()].map(x=>x.ended))-120e3:keep;
+  try{for(let k=0;k<400;k++){const qs=await db.collection(col).where('ended','>=',from).orderBy('ended').limit(RK_PAGE).get();let mx=from;for(const d of qs.docs)mx=Math.max(mx,add(d));if(qs.docs.length<RK_PAGE||mx===from)break;from=mx}}catch(e){console.warn('rkSync',col,e&&e.code)}
+  save();
+  db.collection(col).where('ended','>',from-120e3).orderBy('ended','desc').limit(1000).onSnapshot(qs=>{if(!(qs.metadata&&qs.metadata.fromCache))live();qs.docs.forEach(add);save()},()=>fail())})()}
+// 무효 판(v1.110): 관리자가 감사 뒤 cfg/void {v:[결과 문서 id…]}에 적은 판은 모든 폰이 점수 계산에서 똑같이 뺌
+function voidSub(){if(!db||RK.vdSub)return;RK.vdSub=1;
+ db.doc('cfg/void').onSnapshot(x=>{const d=x.exists?x.data():null,v=new Set(d&&Array.isArray(d.v)?d.v.filter(z=>typeof z==='string'&&z.length<=80):[]);
+  const a=[...v].sort().join('|'),b=[...(RK.void||[])].sort().join('|');if(a!==b){RK.void=v;RK.ck=null;clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)}},()=>{})}
 function startSub(){if(!db||RK.sxSub)return;RK.sxSub=1;
  db.doc('cfg/start').onSnapshot(x=>{const d=x.exists?x.data():null,o={},rt={},sa={};if(d&&d.s&&typeof d.s==='object')for(const [k,v] of Object.entries(d.s)){if(okSeat(k)&&Number.isInteger(v)&&v>=0&&v<=3000)o[k]=v;else if(k.startsWith('t:')&&okSeat(k.slice(2))&&Number.isInteger(v)&&v>0)rt[k.slice(2)]=v;else{const q='wlxk'.indexOf(k[0]);if(q>=0&&k[1]===':'&&okSeat(k.slice(2))&&Number.isInteger(v)&&v>=0){const a=sa[k.slice(2)]||(sa[k.slice(2)]=[0,0,0,0]);a[q]=v}}}
   if(JSON.stringify([o,rt,sa])!==JSON.stringify([RK.sx||{},RK.rt||{},RK.sa||{}])){RK.sx=o;RK.rt=rt;RK.sa=sa;RK.ck=null;clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)}
@@ -3980,9 +4020,10 @@ function gameVerified(gid){if(!VER.m){try{VER.m=JSON.parse(lget('bo-gver')||'{}'
  return undefined}
 // 한 시즌 점수 계산(SS: 시즌, LT: 지난 시즌 마지막 티어 Map, docs·bdocs: 결과 문서). 지난 시즌 최종 점수표를 만들 때도 같은 함수를 씀
 function rankCalc(SS,LT,docs,bdocs,ck,at){
- const now=at||Date.now(),by=new Map(),upto=Math.min(now,SS.end-1);let pend=0;
+ const now=at||Date.now(),by=new Map(),upto=Math.min(now,SS.end-1),VD=RK.void&&RK.void.size?RK.void:null;let pend=0;
  for(const d of docs){
   if(!d||typeof d.gid!=='string'||!GIDRE.test(d.gid)||!okSeat(d.A)||!okSeat(d.B)||d.A===d.B)continue;
+  if(VD&&VD.has(d.id))continue;
   if(d.id!==d.gid+'-'+d.by||(d.by!==d.A&&d.by!==d.B))continue;
   if(!(d.w===d.A||d.w===d.B||d.w==='draw'||d.w==='void')||typeof d.ended!=='number'||d.ended>now+300e3||d.ended<SS.start||d.ended>=SS.end)continue;
   const gk=d.gid+'|'+d.A+'|'+d.B;if(!by.has(gk))by.set(gk,[]);by.get(gk).push(d)}
@@ -3998,6 +4039,7 @@ function rankCalc(SS,LT,docs,bdocs,ck,at){
  // AI 상대 판(bres): 한 사람당 1분 간격·하루 40판까지만 반영(같은 AI와 24시간 안에 다시 두면 아래 반복 감쇠도 적용)
  {const last=new Map(),day=new Map();
   for(const d of (bdocs||[]).slice().sort((a,b)=>a.ended-b.ended)){
+   if(VD&&d&&VD.has(d.id))continue;
    if(!d||!okSeat(d.by)||typeof d.gid!=='string'||!/^k[0-9a-f]{8}$/.test(d.gid)||d.id!==d.by+'_'+d.gid||!BOTMAP.has(d.bot)||!['me','bot','draw'].includes(d.w)||typeof d.ended!=='number'||d.ended>now+300e3||d.ended<SS.start||d.ended>=SS.end)continue;
    if(d.ended-(last.has(d.by)?last.get(d.by):-1e15)<60e3)continue;const dk=d.by+'|'+Math.floor((d.ended+324e5)/864e5),n=day.get(dk)||0;if(n>=40)continue;
    last.set(d.by,d.ended);day.set(dk,n+1);const b=BOTPRE+d.bot;
@@ -4068,7 +4110,7 @@ function rankEngine(SS,LT){BOT_LF=lfOf(SS);
   load:z=>{M=dup(z.M);pairs=dup(z.pairs);BS=BOTS.map(b=>M.get(BOTPRE+b.id));ord=z.ord.slice();ord.forEach((i,p)=>pos[i]=p);h=z.h;t=z.t;j=z.j;x=z.x;rs=!!z.rs;hc=!!z.hc}}}
 // 중간 저장을 폰에도 남김(앱을 새로 열어도 시즌 처음부터 다시 계산하지 않게. 저사양 폰에서 첫 계산 300ms대 → 수십 ms).
 // 시즌·지난 시즌 티어표가 같고, 저장한 지점 앞의 판 목록이 그대로일 때만 씀(rankCalc가 확인). 아니면 처음부터 계산해서 결과는 같음
-function ckKey(SS,LT){let h=0;if(LT)for(const [k,v] of LT){for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=(h*7+v)|0}return 'v12:'+SS.n+':'+JSON.stringify([RK.sx||{},RK.rt||{}])+':'+(LT?LT.size+':'+h:'-')}
+function ckKey(SS,LT){let h=0;if(LT)for(const [k,v] of LT){for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=(h*7+v)|0}let vh='';if(RK.void&&RK.void.size){let q=0;for(const k of [...RK.void].sort())for(let i=0;i<k.length;i++)q=(q*31+k.charCodeAt(i))|0;vh=':v'+RK.void.size+'.'+q}return 'v12:'+SS.n+':'+JSON.stringify([RK.sx||{},RK.rt||{}])+':'+(LT?LT.size+':'+h:'-')+vh}
 function ckLoad(ck,SS,LT){try{const v=JSON.parse(lget('bo-rkck')||'null');if(!v||v.k!==ckKey(SS,LT))return;const e=v.e;
  if(e.M.some(([id,p])=>p.bot&&!BOTMAP.has(p.bot)))return;const M=new Map(e.M.map(([id,p])=>[id,p.bot?{...p,bot:BOTMAP.get(p.bot),t:Infinity}:p]));
  ck.st={LT,tc:v.tc,gi:v.gi,sig:v.sig,e:{M,pairs:new Map(e.pairs),ord:e.ord,h:e.h,t:e.t,j:e.j,x:e.x,rs:!!e.rs,hc:!!e.hc}}}catch(e){}}
@@ -4076,7 +4118,7 @@ function ckSave(ck,SS,LT){try{const c=ck.st,e=c.e,old=c.tc-864e5;
  lset('bo-rkck',JSON.stringify({k:ckKey(SS,LT),tc:c.tc,gi:c.gi,sig:c.sig,e:{M:[...e.M].map(([id,p])=>[id,p.bot?{...p,bot:p.bot.id,t:0}:p]),
   pairs:[...e.pairs].map(([k,a])=>[k,a.filter(t=>t>old)]).filter(x=>x[1].length),ord:e.ord,h:e.h,t:e.t,j:e.j,x:e.x,rs:!!e.rs,hc:!!e.hc}}))}catch(e){}}
 function rankCompute(at){
- const SS=seasonOf(at||Date.now());RK.season=SS;try{seasonSub()}catch(e){}try{startSub()}catch(e){}
+ const SS=seasonOf(at||Date.now());RK.season=SS;try{seasonSub()}catch(e){}try{startSub()}catch(e){}try{voidSub()}catch(e){}
  const LT=seasonLT(SS);if(!RK.ck||RK.ck.n!==SS.n){RK.ck={n:SS.n};ckLoad(RK.ck,SS,LT)}const st0=RK.ck.st,R=rankCalc(SS,LT,RK.docs,RK.bdocs||[],RK.ck,at);
  if(RK.ck.st&&RK.ck.st!==st0)ckSave(RK.ck,SS,LT);
  RK.lt=LT;RK.pairs=R.pairs;RK.map=R.M;RK.list=R.list;RK.loaded=true;
@@ -4573,6 +4615,9 @@ let lobbyRooms=[];
 // 내가 들어갔던 방(이어하기·진행 중 표시용): 이 기기에 최근 8개 기억 → 문서별 구독
 const LOBBY={open:[],mine:new Map(),subs:new Map()};
 function myGames(){try{const a=JSON.parse(lget('bo-mygames')||'[]');return Array.isArray(a)?a.filter(x=>x&&GIDRE.test(x.g)&&Date.now()-x.at<864e5):[]}catch(e){return[]}}
+// 폰 저장 정리(v1.110): 온라인 판의 봉인 비밀(bo-sec-*)·단계 시각(bo-open-*)은 최근 판 8개(+지금 판) 밖이면 지움
+//  (끝난 판 것이 계속 쌓여 저장 한도(약 5MB)가 차면 새 판의 봉인을 저장하지 못해 지는 문제 예방)
+function lsTidy(){try{const keep=new Set(myGames().map(x=>x.g));if(G.gid)keep.add(G.gid);const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=/^bo-(sec|open)-(g[0-9a-f]{8})$/.exec(k||'');if(m&&!keep.has(m[2]))del.push(k)}del.forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function rememberGame(gid){const a=myGames().filter(x=>x.g!==gid);a.unshift({g:gid,at:Date.now()});lset('bo-mygames',JSON.stringify(a.slice(0,8)));subMine()}
 function lobbyMerge(){const m=new Map();for(const r of LOBBY.open)m.set(r.id,r);for(const [id,r] of LOBBY.mine)if(r)m.set(id,r);return [...m.values()].sort((a,b)=>(b.created||0)-(a.created||0))}
 function subMine(){if(!db||!(user&&user.firebase))return;const want=new Set(myGames().map(x=>x.g));
@@ -5614,6 +5659,8 @@ document.addEventListener('click',e=>{
  else if(a==='admdl'){aiGameDownload()}
  else if(a==='admusers')admUsers();
  else if(a==='admme')admMe();
+ else if(a==='admaudit')rkAudit();
+ else if(a==='admvoid'||a==='admunvoid')rkVoid(b.dataset.k,a==='admvoid');
  else if(a==='admflt'){ADM.flt=b.dataset.k;admRender()}
  else if(a==='reload'){location.reload()}
  else if(a==='delacct'){closeSheet();dialog('계정과 기록을 모두 삭제해요.<br>닉네임 · AI 전적 · 학습 통계<br>AI 대국 기록 · 친구 · 대화<br>이 기기 기록<br>랭크·일반 게임의 판 기록은<br>상대 기록이기도 해서 지워지지 않아요.<br>삭제하면 되돌릴 수 없어요.','삭제',()=>deleteMyData(),'취소')}
@@ -5794,20 +5841,13 @@ const use=n=>window.claude&&typeof window.claude.use==='function'?Promise.resolv
   (user&&user.firebase?db.collection('lob').where('created','>',Date.now()-6*3600e3).orderBy('created','desc').limit(40):db.collection('g').orderBy('created','desc').limit(40)).onSnapshot(qs=>{clearTimeout(t);LOBBY.open=qs.docs.map(x=>{if(user&&user.firebase){const d=x.data()||{};if(!okSeat(x.id)||typeof d.gid!=='string'||!GIDRE.test(d.gid))return null;const pr=okPreset(d.td,d.tb);return{id:d.gid,host:x.id,hostNick:str12(d.nick),guest:null,guestNick:'',created:Math.min(+d.created||0,Date.now()),td:pr?d.td:0,tb:pr?d.tb:0,status:'open',ranked:false,private:false}}if(!GIDRE.test(x.id))return null;const m=normMeta(x.data());return m?{id:x.id,...m}:null}).filter(Boolean);lobbyRooms=lobbyMerge();{const seen=new Set();lobbyRooms=lobbyRooms.filter(r=>r.status!=='open'||r.host===SEAT||(!seen.has(r.host)&&!!seen.add(r.host)))}lobbyState=qs.metadata&&qs.metadata.fromCache?'cache':'ok';DIAG.n=qs.docs.length;DIAG.ok=lobbyRooms.length;DIAG.cache=!!(qs.metadata&&qs.metadata.fromCache);DIAG.at=Date.now();DIAG.err='';renderRooms();renderRank()},e=>{clearTimeout(t);const c=(e&&e.code)||'';DIAG.err=c||'err';lobbyState='err';$('#rooms').innerHTML='<p class="sub">'+(c.includes('permission')?'서버 규칙 확인 필요 · 권한 거부':'방 목록을 불러오지 못했어요'+(c?' · '+esc(c):''))+'</p>'});
   try{subMine()}catch(e){}
   // 랭크 결과(최근 2000건 = 약 1000판)로 모든 폰이 같은 방식으로 점수를 계산
-  if(user&&user.firebase){let cache=[];try{cache=JSON.parse(lget('bo-res')||'[]')}catch(e){}if(!Array.isArray(cache))cache=[];cache=cache.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&typeof x.ended==='number');
-   const since=cache.length?Math.max(...cache.map(x=>x.ended))-120e3:0,map=new Map(cache.map(x=>[x.id,x]));RK.docs=[...map.values()].sort((a,b)=>a.ended-b.ended);if(RK.docs.length){rankCompute();renderRank()}
-   // 새로 생긴 결과만 읽음(앱을 열 때마다 300건씩 읽지 않게)
-   db.collection('res').where('ended','>',since).orderBy('ended','desc').limit(1000).onSnapshot(qs=>{if(!(qs.metadata&&qs.metadata.fromCache))RK.live.res=1;qs.docs.forEach(x=>{const v=x.data();if(v&&typeof v==='object'&&typeof v.ended==='number')map.set(x.id,{...v,id:x.id})});
-    const all=[...map.values()].sort((a,b)=>a.ended-b.ended).slice(-3000);RK.docs=all;try{lset('bo-res',JSON.stringify(all))}catch(e){}clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)},()=>{RK.loaded=true;renderRank()});
-   // AI 상대와 둔 랭크 게임 결과(bres)도 같은 방식으로(폰에 저장해 두고 새로 생긴 것만 읽음)
-   {let bc=[];try{bc=JSON.parse(lget('bo-bres')||'[]')}catch(e){}if(!Array.isArray(bc))bc=[];bc=bc.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&typeof x.ended==='number');
-    const bs=bc.length?Math.max(...bc.map(x=>x.ended))-120e3:0,bm=new Map(bc.map(x=>[x.id,x]));RK.bdocs=[...bm.values()];
-    db.collection('bres').where('ended','>',bs).orderBy('ended','desc').limit(1000).onSnapshot(qs=>{if(!(qs.metadata&&qs.metadata.fromCache))RK.live.bres=1;qs.docs.forEach(x=>{const v=x.data();if(v&&typeof v==='object'&&typeof v.ended==='number')bm.set(x.id,{...v,id:x.id})});
-     const all=[...bm.values()].sort((a,b)=>a.ended-b.ended).slice(-3000);RK.bdocs=all;try{lset('bo-bres',JSON.stringify(all))}catch(e){}clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)},()=>{})}
+  if(user&&user.firebase){
+   rkSync('res','bo-res',a=>{RK.docs=a},()=>{RK.live.res=1},()=>{RK.loaded=true;renderRank()});
+   rkSync('bres','bo-bres',a=>{RK.bdocs=a},()=>{RK.live.bres=1},()=>{});
    // 시즌 2부터: 지난 시즌 최종 기록(cfg/season{n-1}, 관리자만 씀)으로 모든 폰이 같은 시작 점수를 씀
    RK.snapOn=1;seasonSub();
    // (개발자 계정 1750점 시작(cfg/master)은 이번 개편으로 없앰: 다른 계정과 똑같이 1000점·소프트 초기화)
-   setTimeout(botFlush,1500)}
+   setTimeout(botFlush,1500);setTimeout(lsTidy,8000)}
   else db.collection('res').orderBy('ended','desc').limit(2000).onSnapshot(qs=>{RK.docs=qs.docs.map(x=>{const v=x.data();return v&&typeof v==='object'?{...v,id:x.id}:null}).filter(Boolean).reverse();clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)},()=>{RK.loaded=true;renderRank()});
   mmSub();
   const m=/^#g-(g[0-9a-f]{8})$/.exec(location.hash);if(m)enterGame(m[1]);
