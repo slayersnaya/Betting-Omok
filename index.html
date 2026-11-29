@@ -1607,7 +1607,7 @@ img,svg,a{-webkit-user-drag:none}
 #mvOv .mvrow .btn{min-height:44px;font-size:14px;white-space:nowrap;padding-left:6px;padding-right:6px}
 #mvOv .rkgoo svg{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
 #mvOv .mvgo{width:100%;min-height:52px;font-size:17px;margin-top:6px}
-#mvOv .mvwarn{margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--ink)}
+#mvOv .mvwarn{margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--ink)}.mvurl{width:100%;margin-top:8px;font-size:12px;user-select:text;-webkit-user-select:text}
 #mvOv .mvnote{margin:2px 0 0;font-size:12.5px;color:var(--mute);white-space:nowrap}
 .mvsm{font-size:13px;color:var(--mute)}
 #mvOv .mvtest{width:100%;margin-top:8px;display:flex;flex-direction:column;gap:6px}#mvOv .mvtest small{font-size:12px;color:var(--mute);white-space:nowrap}#mvOv .mvtest span{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}#mvOv .mvtest .btn{min-height:40px;padding:0}
@@ -1987,7 +1987,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.111';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.112';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2902,8 +2902,13 @@ function mvRender(){const ov=$('#mvOv');if(!ov)return;const fb=!!(user&&user.fir
  const acc=!fb?'':guest?`<div class="mvbox"><b>게스트로 하고 있어요</b><small>연결해야 옥돌·랭크 기록이 따라와요</small><span class="mvrow"><button class="btn rkgoo" data-mv="goo">${G_LOGO}구글로 연결</button><button class="btn ghost" data-mv="em">이메일로 연결</button></span></div>`
   :`<div class="mvbox ok"><b>✓ ${esc(String(g).slice(0,40))}</b><small>새 주소에서 같은 계정으로 로그인해요</small></div>`;
  const foot=MV.ask?`<p class="mvwarn">연결하지 않으면 옥돌·랭크 기록은<br>새 주소로 옮길 수 없어요</p><span class="mvrow"><button class="btn ghost" data-mv="back">돌아가기</button><button class="btn" data-mv="force">그래도 옮기기</button></span>`
-  :`<button class="btn mvgo" data-mv="go">새 버전 받기</button>${MV.sent?'<p class="mvwarn">화면 위에서 알림을 내려<br>\'베팅 오목 받기\'를 눌러 주세요</p>':MV.deny?'<p class="mvwarn">알림을 허용하지 않아 열 수 없어요<br>⋮ 메뉴 → \'Chrome에서 열기\'로 옮겨 주세요</p>':sa&&/Android/i.test(navigator.userAgent)?'<p class="mvnote">알림이 오면 눌러 새 앱을 여세요</p>':''}`;
+  :`<button class="btn mvgo" data-mv="go">새 버전 받기</button>${MV.sent?'<p class="mvwarn">화면 위에서 알림을 내려<br>\'베팅 오목 받기\'를 눌러 주세요</p>':MV.deny?'<p class="mvwarn"><span class="nw">알림이 꺼져 있어요</span><br><span class="nw">새 주소를 연 뒤 ⋮ → \'Chrome에서 열기\'</span></p><span class="mvrow"><button class="btn ghost" data-mv="open">새 주소 열기</button><button class="btn ghost" data-mv="copy">주소 복사</button></span>':sa&&/Android/i.test(navigator.userAgent)?'<p class="mvnote">알림이 오면 눌러 새 앱을 여세요</p>':''}`;
  ov.innerHTML=`<div class="mvcard" role="dialog" aria-modal="true" aria-labelledby="mvT"><img src="icons/icon-192.png" alt=""><h2 id="mvT">새 주소로 이사했어요</h2><small class="mvver">v${esc(String(window.BO_VER||""))}</small><p class="mvsub">새 버전에서 이어서 할 수 있어요</p>${acc}${foot}${sa?'<p class="mvnote">옮긴 뒤에는 이 아이콘을 지워 주세요</p>':''}${isAdmin()?'<div class="mvtest"><small>시험(관리자만): 크롬으로 따로 열리는 번호를 알려 주세요</small><span>'+[5,8].map(n=>`<button class="btn ghost" data-mvt="${n}">${n===8?'8 알림으로':n}</button>`).join('')+'</span></div>':''}</div>`}
+// 알림을 거절한 안드로이드 설치 앱: 알림 없이 열기(앱 안 크롬 창으로 열림 → 그 창의 ⋮ → 'Chrome에서 열기'로 설치) · 주소 복사(크롬 주소창에 붙여 넣기)
+function mvAlt(k){const lk=user&&user.firebase&&user.provider?user.provider()||'':'',v=MV_NEW+'?inst=2&mvq='+mvPack(lk,2500);try{localStorage.setItem('bo-movedout',String(Date.now()))}catch(e){}
+ if(k==='open'){const w=window.open(v,'_blank');if(!w)location.href=v;return}
+ const ok=()=>toast('주소를 복사했어요 · 크롬 주소창에 붙여 넣어 주세요'),bad=()=>dialog(`<b>주소 복사</b><br><small class="mvsm">길게 눌러 복사한 뒤 크롬에 붙여 넣어 주세요</small><input class="mvurl" readonly value="${esc(v)}" onfocus="this.select()">`,'닫기',()=>{},'');
+ try{navigator.clipboard.writeText(v).then(ok,bad)}catch(e){bad()}}
 function mvGo(){const lk=user&&user.firebase&&user.provider?user.provider()||'':'';let u=MV_NEW+'?inst=1#mv='+mvPack(lk);
  try{localStorage.setItem('bo-movedout',String(Date.now()))}catch(e){}MV.go=1;
  const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -2941,6 +2946,7 @@ function mvOld(){if(!MV_OLD||$('#mvOv'))return;
   else if(a==='em'){ov.classList.add('hide');openAcct(()=>{MV.ask=0;ov.classList.remove('hide');mvRender()})}
   else if(a==='go'){mvFresh().then(re=>{if(re)return;if(mvGuest()){MV.ask=1;mvRender()}else mvGo()})}
   else if(a==='back'){MV.ask=0;mvRender()}
+  else if(a==='open'||a==='copy')mvAlt(a)
   else if(a==='force')mvFresh().then(re=>{if(!re)mvGo()})});
  // 이메일 창을 그냥 닫으면 안내 창을 다시 보여 줌
  setInterval(()=>{if(ov.classList.contains('hide')&&!shOpen){ov.classList.remove('hide');mvRender()}},700)}
