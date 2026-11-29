@@ -284,7 +284,7 @@ body.fbmode .xfer,body.fbmode .xferC{display:none}body:not(.fbmode) .wgl{display
 .wait{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:800;font-size:15px}
 .wait .dots{display:inline-flex;gap:4px}.wait .dots i{width:6px;height:6px;border-radius:50%;background:var(--jadeink);animation:dt 1.2s infinite}.wait .dots i:nth-child(2){animation-delay:.2s}.wait .dots i:nth-child(3){animation-delay:.4s}
 @keyframes dt{0%,60%,100%{opacity:.25}30%{opacity:1}}
-.strip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:800;white-space:nowrap;margin-top:10px;overflow:hidden}.pzshare{margin-top:10px}.rwtmr{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:12px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:700;color:var(--mute)}.rwtmr b{color:var(--jade);white-space:nowrap}.rwtmr span{white-space:nowrap}.strip.pl{margin:0 0 6px;padding:4px 10px;font-size:12px;min-height:25px;box-sizing:border-box;justify-content:space-between}.strip.pl .mini{width:11px;height:11px}body.big .strip.pl{font-size:14px;min-height:30px}.wleft{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.strip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:800;white-space:nowrap;margin-top:10px;overflow:hidden}.pzshare{margin-top:10px}.ivver{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:700}.ivver span{min-width:0;white-space:nowrap}.ivver .btn{flex:none;white-space:nowrap}.rwtmr{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;margin:12px 0 0;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:13px;font-weight:700;color:var(--mute)}.rwtmr b{color:var(--jade);white-space:nowrap}.rwtmr span{white-space:nowrap}.strip.pl{margin:0 0 6px;padding:4px 10px;font-size:12px;min-height:25px;box-sizing:border-box;justify-content:space-between}.strip.pl .mini{width:11px;height:11px}body.big .strip.pl{font-size:14px;min-height:30px}.wleft{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
 .strip .tn{color:var(--mute);font-weight:700}
 .strip span{display:inline-flex;align-items:center;gap:4px}
 .strip .lab{width:20px;height:20px;font-size:11px;border-radius:6px;display:inline-grid;place-items:center;gap:0}
@@ -1987,14 +1987,14 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.108';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.109';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
 const cfg=window.BO_FIREBASE_CONFIG,FB=window.__BO_FB;
 try{
- const [{initializeApp},{getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,linkWithPopup,signInWithCredential,reauthenticateWithPopup,EmailAuthProvider,linkWithCredential,signInWithEmailAndPassword,sendPasswordResetEmail,reauthenticateWithCredential},{initializeFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,onSnapshot,query,orderBy,limit,where,serverTimestamp,documentId}]=
+ const [{initializeApp},{getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,linkWithPopup,signInWithCredential,reauthenticateWithPopup,EmailAuthProvider,linkWithCredential,signInWithEmailAndPassword,sendPasswordResetEmail,reauthenticateWithCredential,sendEmailVerification},{initializeFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,onSnapshot,query,orderBy,limit,where,serverTimestamp,documentId}]=
   await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
  const app=initializeApp(cfg);
  // App Check(11/29): Fraud Defense(reCAPTCHA Enterprise) 사이트 키. 진짜 우리 앱에서 온 요청인지 서버가 확인(콘솔에서 '적용'을 켜기 전까지는 확인만 함).
@@ -2077,6 +2077,10 @@ try{
    catch(e){if(e&&(e.code==='auth/email-already-in-use'||e.code==='auth/credential-already-in-use')){await signInWithEmailAndPassword(auth,email,pw);return 'switched'}throw e}},
   loginEmail:(email,pw)=>signInWithEmailAndPassword(auth,email,pw).then(()=>'switched'),
   resetEmail:email=>sendPasswordResetEmail(auth,email),
+  // 이메일 인증(12/1, 초대 보상 자격): 구글 계정은 처음부터 인증됨. verifyCheck는 인증 링크를 누른 뒤 상태·토큰을 새로 받음(규칙의 email_verified가 바로 반영되게)
+  verified:()=>{const u=auth.currentUser;return !!(u&&!u.isAnonymous&&u.emailVerified)},
+  sendVerify:()=>{const u=auth.currentUser;if(!u||u.isAnonymous)return Promise.reject(new Error('guest'));try{auth.languageCode='ko'}catch(e){}return sendEmailVerification(u)},
+  verifyCheck:async()=>{const u=auth.currentUser;if(!u||u.isAnonymous)return false;if(u.reload)await u.reload();const v=!!(auth.currentUser&&auth.currentUser.emailVerified);if(v&&auth.currentUser.getIdToken)await auth.currentUser.getIdToken(true);return v},
   linkGoogle:()=>linkWithPopup(auth.currentUser,prov).then(()=> 'linked').catch(e=>{
    if(e&&e.code==='auth/credential-already-in-use'){const cred=GoogleAuthProvider.credentialFromError(e);return signInWithCredential(auth,cred).then(()=>'switched')}
    if(e&&e.code==='auth/popup-blocked'){const x=new Error('popup');x.code='popup-blocked';throw x}
@@ -2235,19 +2239,19 @@ function replay(gid,meta,docs){
 // 받지 않는 것: 사람의 입찰액, 사람의 남은 점수. 입찰은 사람이 입력하기 전에 AI가 먼저 봉인함.
 const AI_LEVELS={
  // 난이도 회의(11/26, 실사용 '너무 쉽다' 반영): 한 단계씩 올림. AI끼리 다음 단계가 이기는 비율 초보→중수 약 88%, 중수→고수 약 85%, 고수→Ultimate 90%+
- beginner:{name:'Easy',rand:.15,noise:.25,infer:false,lamK:.06,top:2,see5:1},
+ beginner:{name:'Easy',nrBid:1,rand:.15,noise:.25,infer:false,lamK:.06,top:2,see5:1},
  // 처음 3판(AI 대국 Easy)만: 훨씬 느슨하게 둬서 첫 승을 빨리 맛보게
- starter:{name:'Easy',rand:.55,noise:.6,infer:false,lamK:.02,top:4,see5:0},
- mid:{name:'Normal',rand:.05,noise:.15,infer:false,eval2:true,lamK:.13,top:1,see5:1},
+ starter:{name:'Easy',nrBid:1,rand:.55,noise:.6,infer:false,lamK:.02,top:4,see5:0},
+ mid:{name:'Normal',nrBid:1,rand:.05,noise:.15,infer:false,eval2:true,lamK:.13,top:1,see5:1},
  // 고수: Ultimate 엔진을 약하게(표본·입자 적게, 흔들기, 보험·비축 끔, 점수 더 아낌, 최선 대응 베팅은 80%만)
- pro:{name:'Hard',rand:0,noise:1,jitter:.5,bidNoise:.3,res:.3,infer:true,eval2:true,lamK:.8,top:1,see5:1,crit3:1,types:[-2,-3],aib:[0,3000,1000,500],nsK:2,br:true,desp:.5,S:6,np:14,mixT:6,tempo:.45,force:1,brP:.7,
+ pro:{name:'Hard',noRest:1,nrTry:16,rand:0,noise:1,jitter:.5,bidNoise:.3,res:.3,infer:true,eval2:true,lamK:.8,top:1,see5:1,crit3:1,types:[-2,-3],aib:[0,3000,1000,500],nsK:2,br:true,desp:.5,S:6,np:14,mixT:6,tempo:.45,force:1,brP:.7,
   // 막아야 하는 턴(지면 상대 오목)은 항상 최선 대응(초보에게 점수가 더 많은데도 1,1,1로 지던 약점 보완), 대신 평소 최선 대응 비율 0.8→0.7로 낮춰 중수 상대 세기는 유지
   brCrit:1,
   // 지면 끝나는 판에서 상대가 낼 수 있는 최대치보다 많이 걸어 확실히 막을 수 있으면 막음(칩을 쥔 채 1,1,1로 지던 문제 수정)
   ins:1.1,insMax:true,
   // 사람이 칩을 모아 두면 추정이 낮게 나오므로, 상대가 쓸 수 있는 확실한 최대치로도 막을 수 있으면 막음(실제 랭크 기록 재현으로 확인)
   hardIns:1},
- ultimate:{name:'Ultimate',noRest:1,nrTry:8,rand:0,noise:0,jitter:.03,bidNoise:.15,res:.3,infer:true,eval2:true,lamK:.45,top:1,see5:1,crit3:1,types:[-2,-3,-4],aib:[0,3000,1000,500],nsK:2,learn:true,
+ ultimate:{name:'Ultimate',noRest:1,nrTry:16,nrSave:1,rand:0,noise:0,jitter:.03,bidNoise:.15,res:.3,infer:true,eval2:true,lamK:.45,top:1,see5:1,crit3:1,types:[-2,-3,-4],aib:[0,3000,1000,500],nsK:2,learn:true,
   // 2세대: 상대 점수 추적(입자 필터) + 최선 대응 + 질 수 있는 판의 보험·비축 + 비슷한 수 섞기
   br:true,desp:.5,ins:1.1,insAdd:0,insSmooth:true,resv:.6,insMax:true,mixT:3,
   // 4세대: 지정할 때 내 줄을 키우는 칸을 더 높이 치고(tempo), 다음 턴 상대의 한 턴 오목 위험을 줄이는 칸을 고름(dThreat)
@@ -2451,35 +2455,45 @@ async function admMeSave(){const v=id=>{const e=document.getElementById(id);retu
    await db.doc('mail/m'+until+'_'+r).set({to:SEAT,t:'관리자 지급',msg:'',g,it:'',from:now-60e3,until,by:SEAT,at:SRV_TS,nk:(myNick()||'').slice(0,12)});mailFetch(true)}
   toast(`바꿨어요 · 시작 ${sc}점${rs?' · 전적 초기화':''}${g?` · 우편함에 옥돌 ${ecoFmt(g)}`:''}`)}catch(e){toast('바꾸지 못했어요 · '+(e&&e.code||''))}}
 function aiLvKey(k){try{if(k==='beginner'&&typeof L!=='undefined'&&L.s&&L.s.ai&&!L.s.bot&&!L.s.cas&&gamesPlayed()<3)return 'starter'}catch(e){}return k}
-// 실험(ai111): noRest — 선일 때 1·1·1(쉬기)로 끝날 세 칸이면 그 세 칸을 빼고 다시 고름. 1=항상, 2=상대 위협(빈칸 2 이하 창)이 있을 때만
+// 쉬기 금지(noRest, 11/29 모든 단계): 선일 때 1·1·1(쉬기)로 끝날 세 칸이면 그 세 칸을 빼고 다음 후보로(nrTry번). 1=항상, 2=상대 위협(빈칸 2 이하 창)이 있을 때만
+// 꼭 아껴야 하는 턴(Ultimate nrSave): 상대에게 한 칸만 더 가지면 오목인 줄(4목)이 있어 다음 턴(상대 선)에 막아야 하는데,
+// 지금 1점이라도 더 쓰면 다음 턴 막을 점수가 상대 추정 점수(지금 추정 + 10 - 이번 턴 최소 3)보다 모자라는 경우.
+// 쉬기 금지의 유일한 예외: 이때만 1·1·1(지는 수를 피하려는 '어쩔 수 없는 비축'이지 기다리는 쉬기가 아님)
+function aiForcedSave(v,lv){if(aiThreat(v.bd,3-v.aiCol)>1)return false;
+ const Bo=(lv.infer&&lv.br?aiPFom(v.mem,lv).oppEst:aiOppModel(v,lv).oppEst)+7;return v.aiPts+6<Bo}
 function aiDesignate(v){const lv=AI_LEVELS[aiLvKey(v.level)]||AI_LEVELS.pro;if(!lv.noRest)return aiDesignate0(v);
+ if(lv.nrSave&&aiForcedSave(v,lv))return aiDesignate0(Object.assign({},v,{save:1}));
  if(lv.noRest===2){const oc=3-v.aiCol;if(!aiThrBase(v.bd,oc).some(w=>aiThrWin(v.bd,w[0],w[1],w[2],w[3],oc)<=2))return aiDesignate0(v)}
- const excl=new Set(),key=t=>t.map(x=>x.join(',')).join('|');let first=null;
- for(let k=0;k<(lv.nrTry||4);k++){const t=aiDesignate0(Object.assign({},v,{excl}));if(!first)first=t;
+ const excl=new Set(),key=t=>t.map(x=>x.join(',')).join('|'),dc={};let first=null;
+ for(let k=0;k<(lv.nrTry||4);k++){const t=aiDesignate0(Object.assign({},v,{excl,dc}));if(!first)first=t;
   const mem=JSON.parse(JSON.stringify(v.mem)),b=aiBid(Object.assign({},v,{mem,cells:t}));
   if(b[0]+b[1]+b[2]>3)return t;excl.add(key(t))}
  return first}
 function aiDesignate0(v){
  const lv=AI_LEVELS[aiLvKey(v.level)]||AI_LEVELS.pro,bd=v.bd.map(r=>r.slice()),rnd=()=>aiRng(v.mem),om=aiOppModel(v,lv);
+ // 쉬기 금지 재시도(v.dc)에서는 한 번 계산한 후보 점수를 다시 씀(뺀 세 칸만 제외) → 재시도해도 계산 시간이 거의 늘지 않음
+ let scored;const tk=t=>t.map(x=>x.join(',')).join('|');
+ if(v.dc&&v.dc.s){scored=v.dc.s.filter(x=>!(v.excl&&v.excl.has(tk(x.t))));if(!scored.length)scored=v.dc.s.slice()}else{
  const any=bd.some(r=>r.some(x=>x));
  let cand=legalTriples(bd).filter(t=>any?t.some(([r,c])=>aiNear(bd,r,c,2)):t.every(([r,c])=>Math.abs(r-9)<=1&&Math.abs(c-9)<=1));
  if(!cand.length)cand=legalTriples(bd);
  if(v.excl&&v.excl.size){const c2=cand.filter(t=>!v.excl.has(t.map(x=>x.join(',')).join('|')));if(c2.length)cand=c2}
  
  const useL=lv.learn&&AI_LRN.on,trust=useL?aiLrTrust(v.mem):0;AI_LRN.t=v.t;
- let dPts=v.aiPts;if(lv.resvD){const th=aiThreat(bd,3-v.aiCol);if(th<=3)dPts=Math.max(3,v.aiPts-aiReserve(th,om,aiPFom(v.mem,lv),lv))}
+ let dPts=v.save?3:v.aiPts;if(lv.resvD){const th=aiThreat(bd,3-v.aiCol);if(th<=3)dPts=Math.max(3,v.aiPts-aiReserve(th,om,aiPFom(v.mem,lv),lv))}
  const tbase=lv.dThreat?aiThrBase(bd,3-v.aiCol):null;
  // 내 '한 칸 오목' 자리: 지정에 넣으면 상대는 그 칸을 막느라 큰 점수를 써야 함(상대 점수 소모를 가치로 침)
  const myF=new Set();if(lv.force){for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!bd[r][c]){bd[r][c]=v.aiCol;if(aiIsFive(bd,r,c,v.aiCol))myF.add(r*N+c);bd[r][c]=0}}
  // 후보가 많으면 값싼 1차 평가(8결과 값의 폭 + 세 칸 다 가졌을 때 값, 오목 걸린 칸·내 한 칸 오목 자리는 무조건 포함)로 상위 dPre개만 정밀 평가
  if(lv.dPre&&cand.length>lv.dPre){const q=cand.map(t=>{const V=aiOutcomes2(bd,t,v.aiCol,true,false,lv);let s=0;for(const x of V)s+=Math.min(Math.abs(x),3e4);if(V.some(x=>Math.abs(x)>=AI_WIN))s+=1e9;if(myF.size&&t.some(([r,c])=>myF.has(r*N+c)))s+=1e9;return{t,s:s+Math.max(0,V[7])}});q.sort((a,b)=>b.s-a.s);cand=q.slice(0,lv.dPre).map(x=>x.t)}
- const scored=cand.map(t=>{let V=lv.eval2?aiOutcomes2(bd,t,v.aiCol,true,false,lv):aiOutcomes(bd,t,v.aiCol,false,lv.see5,rnd);if(tbase){let sp=3;if(lv.dtReal){const l0=aiLam(v,lv,om,V),b0=aiOptimize(V,dPts,true,om,l0,null,0,lv).b;sp=b0[0]+b0[1]+b0[2]}V=aiDesThreat(bd,t,V,v,lv,om,tbase,sp)}const lam=aiLam(v,lv,om,V);
+ scored=cand.map(t=>{let V=lv.eval2?aiOutcomes2(bd,t,v.aiCol,true,false,lv):aiOutcomes(bd,t,v.aiCol,false,lv.see5,rnd);if(tbase){let sp=3;if(lv.dtReal){const l0=aiLam(v,lv,om,V),b0=aiOptimize(V,dPts,true,om,l0,null,0,lv).b;sp=b0[0]+b0[1]+b0[2]}V=aiDesThreat(bd,t,V,v,lv,om,tbase,sp)}const lam=aiLam(v,lv,om,V);
    if(useL){const f=aiLrFeat(V),ph=aiLrPhase(v.t),pb=aiLrPB(om.oppEst);AI_LRN.ctx={trust,q:[0,1,2].map(i=>aiLrHist(f.rank[i],0,f.crit[i],ph,pb))}}
    let sc=aiOptimize(V,dPts,true,om,lam,null,0,lv).e;AI_LRN.ctx=null;if(lv.tempo&&Math.abs(V[7])<AI_WIN)sc+=lv.tempo*Math.max(0,V[7]);if(myF.size&&t.some(([r,c])=>myF.has(r*N+c)))sc+=lv.force*lam*Math.min(om.oppEst,v.aiPts);const raw=sc;if(lv.noise)sc+=Math.abs(sc)*(rnd()-.5)*lv.noise;return{t,sc,raw}}).sort((a,b)=>b.raw-a.raw);
+ if(v.dc)v.dc.s=scored.slice()}
  // 약한 단계도 말이 안 되는 세 칸은 안 고르게: 제대로 계산한 상위 몇 개 안에서만 흔들기
  if(lv.noise){scored.splice(Math.max(4,Math.ceil(scored.length*.12)));scored.sort((a,b)=>b.sc-a.sc)}
  if(lv.br&&lv.dk){AI_JOINT=!!lv.joint;const top=scored.slice(0,lv.dk),om2=aiPFom(v.mem,lv);
-  for(const x of top){const V=aiOutcomes2(bd,x.t,v.aiCol,true,false,lv),lam=aiLam(v,lv,om2,V),smp=aiOppSamples(v.mem,lv,V,true,v.aiPts,lv.dS||10,rnd);x.sc2=(lv.smooth?aiBRsmooth(V,smp,v.aiPts,true,lam,rnd,Object.assign({},lv,{temp:0})):aiBRsamples(V,smp,v.aiPts,true,lam,rnd,0)).e}
+  for(const x of top){if(x.sc2!==undefined)continue;const V=aiOutcomes2(bd,x.t,v.aiCol,true,false,lv),lam=aiLam(v,lv,om2,V),smp=aiOppSamples(v.mem,lv,V,true,v.aiPts,lv.dS||10,rnd);x.sc2=(lv.smooth?aiBRsmooth(V,smp,v.aiPts,true,lam,rnd,Object.assign({},lv,{temp:0})):aiBRsamples(V,smp,v.aiPts,true,lam,rnd,0)).e}
   top.sort((a,b)=>b.sc2-a.sc2);const best=top[0].sc2,near=top.filter(x=>x.sc2>=best-Math.abs(best)*(lv.jitter||0)-1).slice(0,3);return near[Math.floor(rnd()*near.length)].t}
  if(lv.jitter){const best=scored[0].sc,near=scored.filter(x=>x.sc>=best-Math.abs(best)*lv.jitter-1).slice(0,4);return near[Math.floor(rnd()*near.length)].t}
  const k=Math.min(lv.top,scored.length);return scored[k>1?Math.floor(rnd()*k):0].t;
@@ -2724,6 +2738,7 @@ function aiBid0(v){
   if(lv.cbF&&v.aiSun&&Math.max(...V)>=AI_WIN&&Math.min(...V)>-AI_WIN)for(let k=0;k<smp.length;k++)if(rnd()<lv.cbF)smp[k]=smp[k].map(x=>x>=6?Math.max(1,Math.round(x*(.15+.5*rnd()))):x);
   // 비축: 이번 턴에 승부가 안 걸렸고 다음 턴 상대가 선으로 한 턴 오목을 노릴 수 있으면, 다음 턴에 막을 점수를 남김
   if(lv.resv&&v.aiSun&&Math.max(...V)<AI_WIN&&Math.min(...V)>-AI_WIN){const th=aiThreat(bd,3-v.aiCol);
+   if(lv.nrSave&&aiForcedSave(v,lv))return [1,1,1];
    if(th<=3){const R=lv.resvU!=null?aiReserve(th,om,om2,lv):(()=>{const Bo=om2.oppEst+10,need=th===1?Bo:th===2?Bo-1:Math.ceil((Bo-3)/3);return Math.max(0,Math.round((need-10+2)*lv.resv))})();
     const cap=Math.max(3,v.aiPts-R);if(cap<v.aiPts){AI_MIX=lv.mixT||0;const r=aiBRsamples(V,smp,cap,v.aiSun,lam,rnd,0);AI_MIX=0;return r.b}}}
   // 확실한 상한 보험: 이번 턴에 지면 끝나는 판이면, 상대 점수의 '확실한 최대'(om.oppMax: 지난 턴 최소 지출로 계산)로도 못 뚫게 막을 수 있으면 막음.
@@ -2769,7 +2784,11 @@ function aiBid0(v){
 }
 // 4세대 보정: 지면 끝나는 판에서, 고른 베팅이 '상대가 필요한 칸에 고르게 다 거는' 가장 흔한 공격에 뚫리면
 // 한 칸에 몰아서 막는 쪽으로 바꿈(상대는 내가 어느 칸에 몰았는지 모름)
-function aiBid(v){const b=aiBid0(v),lv=AI_LEVELS[v.level]||{};if(!lv.critFix||!v.cells)return b;
+// 쉬기 금지(베팅 쪽, nrBid — Easy·Normal): 칸 고르기는 그대로 두고, 선일 때 베팅이 1·1·1이면 결과를 가장 크게 바꾸는 칸 하나만 2로
+//  (칸 고르기에서 1·1·1 세 칸을 빼면 Normal이 Easy 수준으로 약해짐: 11/29 진단 49%)
+function aiBid(v){const b=aiBidC(v),lv=AI_LEVELS[v.level]||{};if(!lv.nrBid||!v.aiSun||!Array.isArray(b)||!b.every(x=>x<=1)||v.aiPts<4||!v.cells)return b;
+ try{const V=aiOutcomes2(v.bd.map(r=>r.slice()),v.cells,v.aiCol,true,false,lv),sc=[0,1,2].map(i=>{let d=0;for(let m=0;m<8;m++)d+=Math.abs(V[m]-V[m^(1<<i)]);return d}),k=sc.indexOf(Math.max(...sc)),o=b.slice();o[k]=2;return o}catch(e){return b}}
+function aiBidC(v){const b=aiBid0(v),lv=AI_LEVELS[v.level]||{};if(!lv.critFix||!v.cells)return b;
  try{const V=aiOutcomes2(v.bd.map(r=>r.slice()),v.cells,v.aiCol,v.aiSun,!v.aiSun,lv);const neg=[];for(let m=0;m<8;m++)if(V[m]<=-AI_WIN)neg.push(m);if(!neg.length)return b;
   const H=[0,1,2].filter(i=>neg.every(m=>!((m>>i)&1)));if(!H.length)return b;
   const pc=m=>(m&1)+((m>>1)&1)+((m>>2)&1),mx=neg.slice().sort((a,c)=>pc(c)-pc(a))[0],R=[0,1,2].filter(i=>!((mx>>i)&1));
@@ -3410,7 +3429,7 @@ function renderPanel2(){
    h=`${phLast(vs)}${hint(betTip(vs.t,vs.board,vs.cells,me===vs.A?1:2))}${betRows(vs.cells,vs.pts[me])}${betFoot('bsubmit','봉인')}`;
   }else{
    const sec=(G.sec.t||{})[vs.t+'|'+vs.key];
-   h=vs.auto[me]?waitBox(ptT('시간 초과 · 칸마다 1{P}')):waitBox('상대 기다리는 중<span class="wleft" id="wleft"></span>',sec?`<div class="sealed">${ecoMySeal()}${sec.b.map((v,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(v)}</span>`).join('')}</div>`:'');
+   h=vs.auto[me]?waitBox(ptT('시간 초과 · 칸마다 1{P}')):waitBox('상대 기다리는 중<span class="wleft" id="wleft"></span><span class="wleft" id="wsend"></span>',sec?`<div class="sealed">${ecoMySeal()}${sec.b.map((v,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(v)}</span>`).join('')}</div>`:'');
   }
  }else if(vs.phase==='reveal'){
   h=waitBox('',G.lostSecret?'<p class="note">베팅한 기기에서만 봉인을 열 수 있어요</p>':'');
@@ -3445,6 +3464,7 @@ function fitBoard(){
 }
 {let rz=0;window.addEventListener('resize',()=>{if(UI.view==='game'&&!rz)rz=requestAnimationFrame(()=>{rz=0;setSheet(false)})})}
 function dynPanel(vs){
+ {const e=$('#wsend');if(e){const t=G.sending>0?' · 봉인 보내는 중…':'';if(e.textContent!==t)e.textContent=t}}
  {const e=$('#wleft');if(e){const ck=(vs.phase==='designate'||vs.phase==='bet')&&!revealing()?phaseClock(vs):null,t=ck&&ck.left>0?' · '+ck.left+'초':'';if(e.textContent!==t)e.textContent=t}}
  const o=$('#oppTag');
  if(o&&vs.phase==='bet'&&UI.mode==='online'&&!(G.watch&&G.watch.k!=='g')){const opp=vs.me===vs.A?vs.B:vs.A,pend=vs.pending.includes(opp),k=pend?'p':'s';
@@ -3463,10 +3483,14 @@ function absLeft(vs){
 let ABS_EL=null;
 function renderAbs(vs){const el=ABS_EL||(ABS_EL=$('#absBar'));if(!el)return;const L2=absLeft(vs),pn=$('#panel');
  let k='',h='';
- if(L2!=null&&L2<=ABS_S-60){if(L2>0){const s2=Math.ceil(L2);k='w'+s2;h=`<span>상대 응답 없음 · ${Math.floor(s2/60)}:${String(s2%60).padStart(2,'0')} 뒤 부재승 신청 가능</span>`}
+ if(UI.netOff&&UI.mode==='online'&&vs&&vs.me&&vs.phase!=='over'){k='n';h='<span>내 인터넷 연결이 끊겼어요 · 다시 연결 중</span>'}
+ else if(L2!=null&&L2<=ABS_S-60){if(L2>0){const s2=Math.ceil(L2);k='w'+s2;h=`<span>상대 응답 없음 · ${Math.floor(s2/60)}:${String(s2%60).padStart(2,'0')} 뒤 부재승 신청 가능</span>`}
   else{k='b';h=`<span>상대가 3분 넘게 응답하지 않아요</span><button class="btn small" data-act="abclaim">부재승 신청</button>`}}
  if(k&&pn&&el.parentElement!==pn)pn.prepend(el);else if(!k&&el.isConnected)el.remove();
  if(el.dataset.k===k)return;el.dataset.k=k;el.innerHTML=h;el.classList.toggle('hide',!k)}
+// 내 인터넷 끊김·다시 연결(브라우저 알림 기준. 와이파이 로그인 화면 같은 경우는 못 알아챌 수 있음)
+{const net=()=>{const off=!navigator.onLine;if(off===!!UI.netOff)return;UI.netOff=off;toast(off?'인터넷 연결이 끊겼어요':'다시 연결됐어요');try{if(UI.view==='game'&&UI.mode==='online')renderAbs(vstate())}catch(e){}};
+ window.addEventListener('offline',net);window.addEventListener('online',net)}
 function claimAbs(){if(!db||!G.gid||!G.st)return;const gid=G.gid;
  db.doc('g/'+gid).update({ab:{by:SEAT,t:G.st.t,at:SRV_TS}}).then(()=>toast('부재승 신청 완료')).catch(e=>toast(e&&e.code==='invalid_argument'?'아직 신청할 수 없어요 · 잠시 후 다시 시도해 주세요':'신청 실패 · 다시 시도해 주세요'))}
 // 웹 버전: 화면 아래 버전 표시, 새로 올라간 버전이 있으면 '새로고침' 알림
@@ -3636,13 +3660,14 @@ function renderAll(){document.body.classList.toggle('rvmode',!!UI.review);try{co
 function myRef(){return db.doc(`g/${G.gid}/p/${SEAT}`)}
 function wmine(key,patch){
  if(G.inflight.has(key))return;G.inflight.add(key);
+ G.sending=(G.sending||0)+1;
  G.q=G.q.then(async()=>{try{
   // 내 기록이 이미 있으면 절대 통째로 덮어쓰지 않음(재입장 때 기록이 지워지던 문제)
   if(!(G.created||G.docs[SEAT])){const s=await myRef().get();if(s.exists)G.created=true}
   if(G.created||G.docs[SEAT])await myRef().update(patch);
   else await myRef().set(deepMerge({seat:SEAT,nick:myNick(),joined:Date.now()},patch));
   G.created=true;
- }catch(e){G.inflight.delete(key);toast(e&&e.code==='invalid_argument'?'저장 권한 없음':'저장하지 못했어요 · 다시 시도 중')}});
+ }catch(e){G.inflight.delete(key);toast(e&&e.code==='invalid_argument'?'저장 권한 없음':'저장하지 못했어요 · 다시 시도 중')}finally{G.sending=Math.max(0,(G.sending||1)-1)}});
 }
 function saveSec(){lset('bo-sec-'+G.gid,JSON.stringify(G.sec))}
 function openAt(k,v){G.open[k]=v;if(G.gid)lset('bo-open-'+G.gid,JSON.stringify(G.open))}
@@ -3791,7 +3816,7 @@ function enterGame(gid,opt){
  UI.sel=null;UI.panelKey='';UI.animT=-1;
  if(location.hash!=='#g-'+gid)location.hash='g-'+gid;if(!wu)try{rememberGame(gid)}catch(e){}
  show('game');
- const slow=setTimeout(()=>{const s=$('#slow');if(s)s.textContent='연결이 지연돼요 · 새로고침해 주세요'},10000);
+ const slow=setTimeout(()=>{const s=$('#slow');if(s)s.innerHTML='연결이 지연돼요 <button class="btn small ghost" data-act="reload">새로고침</button>'},10000);
  G.unsubs.push(db.doc('g/'+gid).onSnapshot(s=>{clearTimeout(slow);const fresh=!(s.metadata&&s.metadata.fromCache);if(fresh)G.ready.m=true;G.meta=s.exists?normMeta(s.data()):null;if(G.meta)G.hadMeta=true;G.missing=!G.meta&&fresh;if(!G.meta)G.st=null;recompute()},()=>{G.missing=true;renderAll()}));
  G.unsubs.push(db.collection(`g/${gid}/p`).onSnapshot(qs=>{if(!(qs.metadata&&qs.metadata.fromCache))G.ready.p=true;const d=Object.create(null);qs.docs.forEach(x=>{const v=x.data();if(okSeat(x.id)&&v&&typeof v==='object'&&!Array.isArray(v))d[x.id]=v});G.docs=d;if(d[SEAT])G.created=true;
   // 상대가 마지막으로 무언가 쓴 시각(내 폰 기준) — 부재승 안내용
@@ -3923,7 +3948,7 @@ const stx=(SS,id,lt)=>SS.n===1&&RK.sx&&Number.isInteger(RK.sx[id])?RK.sx[id]:sta
 function startSub(){if(!db||RK.sxSub)return;RK.sxSub=1;
  db.doc('cfg/start').onSnapshot(x=>{const d=x.exists?x.data():null,o={},rt={},sa={};if(d&&d.s&&typeof d.s==='object')for(const [k,v] of Object.entries(d.s)){if(okSeat(k)&&Number.isInteger(v)&&v>=0&&v<=3000)o[k]=v;else if(k.startsWith('t:')&&okSeat(k.slice(2))&&Number.isInteger(v)&&v>0)rt[k.slice(2)]=v;else{const q='wlxk'.indexOf(k[0]);if(q>=0&&k[1]===':'&&okSeat(k.slice(2))&&Number.isInteger(v)&&v>=0){const a=sa[k.slice(2)]||(sa[k.slice(2)]=[0,0,0,0]);a[q]=v}}}
   if(JSON.stringify([o,rt,sa])!==JSON.stringify([RK.sx||{},RK.rt||{},RK.sa||{}])){RK.sx=o;RK.rt=rt;RK.sa=sa;RK.ck=null;clearTimeout(RK.tm);RK.tm=setTimeout(()=>{rankCompute();renderRank()},300)}
-  if(isAdmin()&&SEAT&&o[SEAT]!=null&&!sa[SEAT]&&!RK.sxW){RK.sxW=1;db.doc('cfg/start').set({s:Object.assign({},d.s,{['w:'+SEAT]:16,['l:'+SEAT]:1,['x:'+SEAT]:14,['k:'+SEAT]:29930575}),at:Date.now()}).catch(e=>{RK.sxW=0;console.warn('cfg start',e&&e.code)})}},()=>{})}
+  },()=>{})}
 function seasonOf(now){const s2=Date.UTC(2027,2,1)-KST;if(now<s2)return{n:1,start:SEASON1,end:s2};
  const d=new Date(now+KST);let y=d.getUTCFullYear(),m=d.getUTCMonth(),sm=m>=2?m-((m-2)%3):11;if(m<2)y--;
  return{n:2+((y-2027)*12+sm-2)/3,start:Date.UTC(y,sm,1)-KST,end:Date.UTC(y,sm+3,1)-KST}}
@@ -4609,7 +4634,7 @@ const L={
   if(s.ai){const key=['AI',s.phase,s.t,s.stage,JSON.stringify(UI.sel),s.cas&&s.cas.wait?1:0].join('|');if(key===UI.panelKey){if(s.phase==='bet')updateBetSum(s.pts.A);return}UI.panelKey=key;
    const v=this.vs();
    if(s.phase==='designate')p.innerHTML=s.sun==='A'?phLast(v)+designPanel(v,''):waitBox((s.bot?'상대가 고르는 중':'AI가 고르는 중')+(s.td?'<span class="wleft" id="wleft"></span>':''),lastLine(v));
-   else if(s.phase==='bet'&&s.stage===4)p.innerHTML=waitBox('상대 봉인을 기다리는 중이에요'+(s.td?'<span class="wleft" id="wleft"></span>':''));
+   else if(s.phase==='bet'&&s.stage===4)p.innerHTML=waitBox('상대 기다리는 중'+(s.td?'<span class="wleft" id="wleft"></span>':''),Array.isArray(s.bets.A)?`<div class="sealed">${ecoMySeal()}${s.bets.A.map((x,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(x)}</span>`).join('')}</div>`:''); // 사람과 두는 판과 같은 모양(문구·봉인한 내 칩)
    else if(s.phase==='bet'){const bk='L:'+s.id+':'+s.t+':A';if(UI.betKey!==bk){UI.betKey=bk;UI.bet=[1,1,1];UI.bcol=0}p.innerHTML=`${phLast(v)}${hint(betTip(s.t,s.bd,s.cells,1))}${betRows(s.cells,s.pts.A)}${betFoot('lsubmit','봉인')}`;updateBetSum(s.pts.A)}
    else if(s.phase==='over'&&s.cas)p.innerHTML=s.cas.wait?waitBox('상대 기다리는 중'):overSheet(v,{vs:esc(s.bot.nick),primary:'<button class="btn wide" data-act="fkagain">한 판 더</button>'});
    else if(s.phase==='over'&&s.bot){const dl=botDelta(s),pw=s.rk&&s.rk.pw.n,took=s.hist.reduce((a,x)=>a+x.win.filter(w=>w==='A').length,0),cells=s.hist.reduce((a,x)=>a+x.cells.length,0);
@@ -6639,7 +6664,9 @@ const INV_T=[[1,100,'ri1'],[3,300,'ri3'],[5,500,'ri5'],[10,1000,'ri10']],INV_IN=
 (function(){try{const f=new URL(location.href).searchParams.get('f');let c=f&&/^[A-Za-z0-9]{8}$/.test(f)?f.toUpperCase():'';
  if(!c){const x=JSON.parse(lget('bo-frlink')||'null');if(x&&typeof x.c==='string'&&Date.now()-(+x.at||0)<7*864e5)c=x.c.toUpperCase()}
  if(/^[A-HJ-NP-Z2-9]{8}$/.test(c))INV.c=c}catch(e){}})();
-const invG=()=>!!(ecoSrv()&&user.provider&&user.provider()==='google');
+const invG=()=>!!(ecoSrv()&&user.provider&&(user.provider()==='google'||(user.provider()==='email'&&!!user.verified&&user.verified())));
+// 이메일 계정인데 아직 인증 전(초대 보상을 받으려면 인증 필요)
+const invNeedVerify=()=>!!(ecoSrv()&&user.provider&&user.provider()==='email'&&user.verified&&!user.verified());
 const invN=()=>Math.min(INV_MAX,Math.max((INV.cred||[]).length,(INV.list||[]).filter(r=>r.st==='ok').length));
 // 새 지갑을 만들기 직전(ecoLoad)에 한 번: 초대 링크로 온 새 계정이면 기록. 실패해도 지갑 만들기는 그대로
 async function invRecord(){if(!INV.c||!ecoSrv())return;try{const x=await db.doc('fc/'+INV.c).get(),d=x.exists?x.data():null;if(!d||!okSeat(d.by)||d.by===SEAT)return;
@@ -6678,15 +6705,19 @@ function invCard(){if(!ecoSrv()||!ECO.w)return '';const w=ECO.w,n=invN(),pend=(I
  const fill=n<=1?0:n<=3?(n-1)/2/3:n<=5?1/3+(n-3)/2/3:2/3+(n-5)/5/3;
  const nodes=INV_T.map(([k,amt,key])=>{const got=w.cl.includes(key),on=n>=k;return `<li class="${on?'on':''}${got?' got':on?' rdy':''}"><i class="ivd num" aria-hidden="true">${got?IC.check:k}</i><b>${k}명</b><span><i class="gdot" aria-hidden="true"></i>${ecoFmt(amt)}</span></li>`}).join('');
  let me='';if(R&&R.st!=='done'&&!w.cl.includes('r_in')){const gk=invG(),gm=!!lget('bo-refg');
-  me=`<div class="ivme"><span class="ivt"><b>초대받은 보상</b>${R.n?`<small>${esc(R.n)}님 초대</small>`:''}</span><span class="ivck${gk?' ok':''}">${gk?IC.check:''}구글 연결</span><span class="ivck${gm?' ok':''}">${gm?IC.check:''}첫 판</span><em><i class="gdot" aria-hidden="true"></i>${INV_IN}</em></div>`}
+  me=`<div class="ivme"><span class="ivt"><b>초대받은 보상</b>${R.n?`<small>${esc(R.n)}님 초대</small>`:''}</span><span class="ivck${gk?' ok':''}">${gk?IC.check:''}계정 연결</span><span class="ivck${gm?' ok':''}">${gm?IC.check:''}첫 판</span><em><i class="gdot" aria-hidden="true"></i>${INV_IN}</em></div>`}
  return `<section class="card rwc rwinv" aria-labelledby="ivH"><div class="chead"><h2 id="ivH">친구 초대</h2><span>${pend?`<i class="ivp">확인 중 ${pend}명</i>`:''}<b class="num">${n}/${INV_MAX}명</b></span></div>${me}
   <ol class="ivtrack" style="--f:${(fill*100).toFixed(1)}%" aria-label="초대 ${n}명">${nodes}</ol>
-  <p class="note ivnote">처음 온 친구가 구글 연결 후 한 판 두면 인정돼요</p>
+  ${invNeedVerify()?`<div class="ivver"><span>이메일 인증이 필요해요</span>${INV.vsent?'<button class="btn small ghost" data-act="ivvchk">인증했어요</button>':'<button class="btn small" data-act="ivvsend">인증 메일 보내기</button>'}</div>`:''}
+  <p class="note ivnote">처음 온 친구가 계정 연결 후 한 판 두면 인정돼요</p>
   <button class="btn wide" data-act="frshare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>초대 링크 보내기</button></section>`}
 function invPaint(){const c=$('#rwdBody');if(c&&c.firstElementChild){const h=invCard(),o=c.querySelector('.rwinv');
   if(!h){if(o)o.remove()}else if(!o||o.dataset.h!==h){const t=document.createElement('div');t.innerHTML=h;const el=t.firstElementChild;el.dataset.h=h;if(o)o.replaceWith(el);else{const a=c.querySelector('.rwinfo');a?a.before(el):c.appendChild(el)}}}
  const f=$('#ivFr');if(f){const on=ecoSrv()&&ECO.ok&&!!ECO.w;f.classList.toggle('hide',!on);if(on){const t=`${invN()}/${INV_MAX}명`,b=f.querySelector('b');if(b&&b.textContent!==t)b.textContent=t}}}
 {const _ep2=ecoPaint;ecoPaint=function(){const r=_ep2.apply(this,arguments);try{invPaint()}catch(e){console.warn('invPaint',e)}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=ivvsend],[data-act=ivvchk]');if(!b||!user.sendVerify)return;b.disabled=true;
+ if(b.dataset.act==='ivvsend')user.sendVerify().then(()=>{INV.vsent=1;toast('인증 메일을 보냈어요 · 스팸함도 확인해 주세요')},e=>toast(e&&e.code==='auth/too-many-requests'?'잠시 뒤 다시 보내 주세요':'메일을 보내지 못했어요')).finally(()=>{b.disabled=false;invPaint()});
+ else user.verifyCheck().then(v=>{if(v){toast('인증됐어요');try{invPoll(true);invConfirm()}catch(_){}}else toast('아직 인증 전이에요 · 메일의 링크를 눌러 주세요')},()=>toast('확인하지 못했어요')).finally(()=>{b.disabled=false;invPaint()})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=ivgo]');if(!b)return;closeSheet();setTab('rwd');invPoll();setTimeout(()=>{const x=$('#rwdBody .rwinv');if(x)x.scrollIntoView({block:'center',behavior:fxReduce()?'auto':'smooth'})},120)});
 ECO.q.then(()=>invBoot()).catch(()=>{});
 // ===== INVITE END =====
