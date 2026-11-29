@@ -1987,7 +1987,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.106';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.107';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -1996,7 +1996,12 @@ const cfg=window.BO_FIREBASE_CONFIG,FB=window.__BO_FB;
 try{
  const [{initializeApp},{getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,linkWithPopup,signInWithCredential,reauthenticateWithPopup,EmailAuthProvider,linkWithCredential,signInWithEmailAndPassword,sendPasswordResetEmail,reauthenticateWithCredential},{initializeFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,onSnapshot,query,orderBy,limit,where,serverTimestamp,documentId}]=
   await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
- const app=initializeApp(cfg),auth=getAuth(app),fs=initializeFirestore(app,{experimentalForceLongPolling:true,ignoreUndefinedProperties:true});
+ const app=initializeApp(cfg);
+ // App Check(11/29): Fraud Defense(reCAPTCHA Enterprise) 사이트 키. 진짜 우리 앱에서 온 요청인지 서버가 확인(콘솔에서 '적용'을 켜기 전까지는 확인만 함).
+ //  불러오지 못해도(차단·오프라인·시험 환경) 앱은 그대로 동작. Firestore보다 먼저 켜야 첫 요청부터 토큰이 붙음
+ try{if(!window.__BO_NOAC){const {initializeAppCheck,ReCaptchaEnterpriseProvider}=await Promise.race([import(V+'firebase-app-check.js'),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),5000))]);
+  initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider('6LdqCjguAAAAAFt6zqF5XP3ZUKD0gmusJG_nuFhe'),isTokenAutoRefreshEnabled:true})}}catch(e){console.warn('appcheck',e&&e.message)}
+ const auth=getAuth(app),fs=initializeFirestore(app,{experimentalForceLongPolling:true,ignoreUndefinedProperties:true});
  // 로그인: 처음이면 익명(게스트)으로 바로 시작
  const uid=await new Promise((res,rej)=>{const off=onAuthStateChanged(auth,u=>{if(u){off();res(u.uid)}else signInAnonymously(auth).catch(rej)})});
 
