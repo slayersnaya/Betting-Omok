@@ -2048,7 +2048,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.117';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.118';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -3996,6 +3996,7 @@ function renderPlayers(){
    pp=cm!=null?`<div class="pp q cnt" role="button" tabindex="0" data-act="cnthelp" aria-label="상대 ${PTU} 예상 ${cm} · 설명 보기"><span class="coin"></span><small>예상</small>${cm}<span class="cntq" aria-hidden="true">?</span></div>`
     :`<div class="pp q" role="button" tabindex="0" data-act="qinfo" aria-label="${ptT('상대 {P} 비공개')}"><span class="coin"></span>?</div>`}
   if(!mine&&!over&&UI.mode==='local'&&L.s&&L.s.ai==='claude'&&vs.phase!=='review')pp=clWpPP(L.s);
+  else if(!over&&UI.mode==='online'&&G.watch&&G.watch.rl&&G.watch.rl.al==='claude'&&id==='B'&&vs.hist.some(h=>typeof h.wp==='number'))pp=clWpPP(vs);
   const ring=mine?`<div class="ring hide" id="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="var(--raise)" stroke-width="5" fill="none"/><circle id="ringArc" cx="24" cy="24" r="20" stroke="var(--jadeink)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="0"/></svg><b id="ringTxt"></b></div>`:'';
   return `<div class="pbar${!coining&&!rv&&actorOf(vs,id)?' turn':''}${tags?'':' notag'}">${ecoPbar(vs,id)}</div>${tags?`<div class="pt">${tags}</div>`:''}</div>${pp}${ring}</div>`};
  ob.innerHTML=bar(opId,false);mb.innerHTML=bar(meId,true);rollNums();
@@ -6200,7 +6201,8 @@ const lvAllow=()=>!!(frOk()&&FR.mineLoaded&&FR.mine&&FR.mine.sp!==false&&!FR.min
 function lvSnap(c){let o;
  if(c.src==='L'){const s=L.s;if(!s.t)return null;
   o={id:s.id,na:myNick(),nb:s.bot?str12(s.bot.nick):aiNm(s.ai),me:'A',al:s.bot?'':s.ai,t:s.t,ph:s.phase,sun:s.sun,cells:s.cells,
-   H:s.hist.map(h=>h.sun+h.cells.map(lvCell).join('')+h.win.join('')),Bt:s.hist.map(h=>lvBet(h.bets.A,h.bets.B)),w:s.winner,why:s.reason}}
+   H:s.hist.map(h=>h.sun+h.cells.map(lvCell).join('')+h.win.join('')),Bt:s.hist.map(h=>lvBet(h.bets.A,h.bets.B)),w:s.winner,why:s.reason};
+  if(s.ai==='claude')o.P=s.hist.map(h=>typeof h.wp==='number'?Math.max(0,Math.min(100,Math.round(h.wp*100))):'')}
  else{const m=G.meta,st=G.st,A=m.host,ab=u=>u===A?'A':'B';if(!st.t&&!c.over)return null;
   const nk=u=>str12((G.docs[u]||{}).nick)||str12(u===A?m.hostNick:m.guestNick)||'플레이어';
   o={id:sha256('lv|'+G.gid).slice(0,8),na:nk(A),nb:nk(m.guest),me:ab(SEAT),t:st.t,ph:st.phase,sun:st.sun?ab(st.sun):'',cells:st.cells,
@@ -6210,7 +6212,7 @@ function lvSnap(c){let o;
  else if(c.k==='r'){d.ph='live';H=H.slice(0,Math.max(0,H.length-LV_D))}
  else{d.ph=o.ph==='bet'?'bet':'designate';if(o.sun==='A'||o.sun==='B')d.sun=o.sun;if(o.ph==='bet'&&o.cells)d.c=o.cells.map(lvCell).join('')}
  const Bt=(o.Bt||[]).slice(0,H.length);
- if(c.k==='a')d.al=o.al||'';d.h=H.join(',');if(!LV.noB&&Bt.length===H.length&&Bt.every(Boolean))d.b=Bt.join(',');return d}
+ if(c.k==='a')d.al=o.al||'';d.h=H.join(',');if(c.k==='a'&&o.P&&!LV.noP){const P=o.P.slice(0,H.length);if(P.length===H.length)d.p=P.join(',')}if(!LV.noB&&Bt.length===H.length&&Bt.every(Boolean))d.b=Bt.join(',');return d}
 // 한 턴 베팅: '1.2.3-4.0.1'(A-B). 값이 이상하면 빈 글자(그 판은 베팅 표시 안 함)
 const lvBet=(a,b)=>{const ok=x=>Array.isArray(x)&&x.length===3&&x.every(v=>Number.isInteger(v)&&v>=0&&v<1000);return ok(a)&&ok(b)?a.join('.')+'-'+b.join('.'):''};
 // 두는 사람 쪽: 1초마다(frTick) 관전자 목록 구독·중계 쓰기·상대에게 관전 수 알림
@@ -6226,6 +6228,7 @@ function lvTick(){const c=lvCtx(),pub=!!(c&&c.k==='r'&&LX.gk&&LX.gk===lxKeyOf(c)
  if(c.k==='g'||!LV.n)return;
  const d=lvSnap(c);if(!d)return;const key=JSON.stringify(d);if(key===LV.key)return;LV.key=key;LV.wrote=true;lset('bo-lvw','1');
  db.doc('lv/'+SEAT).set(Object.assign(d,{at:SRV_TS})).catch(()=>{LV.key='';
+  if('p' in d&&!LV.noP){LV.noP=true;return}
   // 서버 규칙이 예전 것(칩 칸 b 모름)이면 칩 없이 다시 씀 → 관전은 계속 됨
   if('b' in d){LV.noB=true;const d2=Object.assign({},d);delete d2.b;db.doc('lv/'+SEAT).set(Object.assign(d2,{at:SRV_TS})).catch(()=>{})}})}
 function lvCount(){const now=Date.now(),ids=[...LV.docs].filter(([,at])=>now-at<LV_FRESH).map(([u])=>u).sort(),j=ids.join();
@@ -6260,12 +6263,13 @@ function wRelay(u,k,pub,rt){if(!db)return;leaveGame();UI.mode='online';UI.review
 function lvParse(d){if(!d||typeof d!=='object'||d.v!==1||!['a','r','c'].includes(d.k)||typeof d.h!=='string'||d.h.length>4400||!/^[0-9a-f]{8}$/.test(d.id||''))return null;
  const H=d.h?d.h.split(','):[];if(!H.every(x=>/^[AB][a-s]{6}[AB]{3}$/.test(x)))return null;
  return{id:d.id,k:d.k,at:+d.at||0,na:str12(d.na)||'흑',nb:str12(d.nb)||'백',me:d.me==='B'?'B':'A',t:int(d.t),ph:['designate','bet','live','over'].includes(d.ph)?d.ph:'live',sun:d.sun==='B'?'B':d.sun==='A'?'A':'',
-  c:typeof d.c==='string'&&/^[a-s]{6}$/.test(d.c)?d.c:'',H,Bt:lvBets(d.b,H.length),w:['A','B'].includes(d.w)?d.w:null,why:str12(String(d.why||'')),al:typeof d.al==='string'?d.al:''}}
+  c:typeof d.c==='string'&&/^[a-s]{6}$/.test(d.c)?d.c:'',H,Bt:lvBets(d.b,H.length),w:['A','B'].includes(d.w)?d.w:null,why:str12(String(d.why||'')),al:typeof d.al==='string'?d.al:'',
+  P:typeof d.p==='string'&&d.p.length<=1600&&/^[0-9,]*$/.test(d.p)?d.p.split(',').map(x=>x===''?null:Math.min(100,int(x))):null}}
 const lvXY=s=>[LVC.indexOf(s[0]),LVC.indexOf(s[1])];
 function lvBets(b,n){if(typeof b!=='string'||b.length>8000||!b)return null;const T=b.split(',');if(T.length!==n||!T.every(x=>/^\d{1,3}\.\d{1,3}\.\d{1,3}-\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(x)))return null;return T.map(x=>x.split('-').map(y=>y.split('.').map(Number)))}
 function lvState(d){const bd=emptyBoard(),hist=[];
  for(let i=0;i<d.H.length;i++){const x=d.H[i],sun=x[0],hu=sun==='A'?'B':'A',cells=[lvXY(x.slice(1,3)),lvXY(x.slice(3,5)),lvXY(x.slice(5,7))],win=[x[7],x[8],x[9]];
-  cells.forEach(([r,c],j)=>{bd[r][c]=win[j]==='A'?1:2});hist.push({t:i+1,sun,hu,cells,win,bets:d.Bt&&d.Bt[i]?{A:d.Bt[i][0],B:d.Bt[i][1]}:{},auto:{}})}
+  cells.forEach(([r,c],j)=>{bd[r][c]=win[j]==='A'?1:2});hist.push({t:i+1,sun,hu,cells,win,bets:d.Bt&&d.Bt[i]?{A:d.Bt[i][0],B:d.Bt[i][1]}:{},auto:{},wp:d.P&&typeof d.P[i]==='number'?d.P[i]/100:undefined})}
  const over=d.ph==='over',live=d.ph==='live',ph=over?'over':live?'live':d.ph,cells=ph==='bet'&&d.c?[lvXY(d.c.slice(0,2)),lvXY(d.c.slice(2,4)),lvXY(d.c.slice(4,6))]:null;
  const sun=!over&&!live?d.sun||null:null;
  let pts={};if(d.Bt&&d.Bt.length>=d.H.length){const n=d.H.length,sp=X=>hist.reduce((a,h)=>a+(h.bets[X]||[0,0,0]).reduce((x,y)=>x+y,0),0),add=over?n:n+1;pts={A:10*add-sp('A'),B:10*add-sp('B')}}
