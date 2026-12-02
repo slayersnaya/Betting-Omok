@@ -2048,7 +2048,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.116';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.117';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2905,7 +2905,7 @@ function aiSim(seed,lvA,lvB,maxT){const bd=emptyBoard(),lv={A:lvA,B:lvB},col={A:
 // ===== CLAUDE AI START (vs Claude · 2026-12-02 밤샘 자기 대국으로 만든 V9. 전용 일꾼(CLW)에서만 돌림) =====
 // 상대(사람)의 칩·베팅은 받지 않음. 입력은 판·지정 칸·턴·내 칩·내 베팅·칸별 승패(공개 정보)뿐.
 // 상대 예측: '그림자'(Ultimate형·V2~V8형 봇을 임의 씨앗으로 돌린 것)들이 결과와 맞는 정도로 살아남음(입자 필터)
-// 심안 v2.0 — 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
+// 심안 v2.1 — 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
 // 판단: 베팅 후보마다 '예측한 상대 베팅 → 결과 → 그 상태의 승률(학습한 승률 모델)' 평균이 가장 높은 것
 // 원본: eval/vsme/clbot.js · vnet.js · versions.js (tools/claude_port.js로 옮김)
 const CLAI=(()=>{
@@ -2952,7 +2952,21 @@ const LV=AI_LEVELS.ultimate;
 const BASE={model:'ult',np:24,ns:3,cand:12,lamK:1,eps:0.02,look:0.8,soft:2};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const pc=m=>(m&1)+((m>>1)&1)+((m>>2)&1);
-const VN={load:f=>NW[f],pre,boardFeat,out,chipFeat};const VSH=(()=>{
+const VN={load:f=>NW[f],pre,boardFeat,out,chipFeat};const HBMX=(()=>{const W=AI_WIN,NBK=6,HID=16;
+const bucket = (b, p) => b <= 1 ? 0 : b / p <= .1 ? 1 : b / p <= .25 ? 2 : b / p <= .5 ? 3 : b / p <= .75 ? 4 : 5;
+// 칸 특징(그 사람 눈으로): V = aiOutcomes2(판, 세 칸, 그 사람 색, 선?, 후?)
+function cellFeats(V, sun, pts, t) {
+  const cl = v => Math.max(-1e5, Math.min(1e5, v)), imp = [0, 1, 2].map(i => { let s = 0; for (let m = 0; m < 8; m++) if (!((m >> i) & 1)) s += cl(V[m | 1 << i]) - cl(V[m]); return Math.max(0, s) });
+  const tot = imp[0] + imp[1] + imp[2] || 1, ord = [0, 1, 2].sort((a, b) => imp[b] - imp[a]), rk = [0, 0, 0]; ord.forEach((c, r) => rk[c] = r);
+  const neg = [], pos = []; for (let m = 0; m < 8; m++) { if (V[m] <= -W) neg.push(m); else if (V[m] >= W) pos.push(m) }
+  const crit = neg.length || pos.length ? 1 : 0;
+  return [0, 1, 2].map(i => { const win1 = V[1 << i] >= W ? 1 : 0, inWin = pos.some(m => (m >> i) & 1) ? 1 : 0, block = neg.length && neg.every(m => !((m >> i) & 1)) ? 1 : 0, need = neg.some(m => !((m >> i) & 1)) ? 1 : 0;
+    return [1, sun ? 1 : 0, imp[i] / tot, rk[i] === 0 ? 1 : 0, rk[i] === 1 ? 1 : 0, win1, inWin, block, need, crit, Math.min(pts, 80) / 40, Math.min(t, 30) / 15, sun && crit ? 1 : 0, (sun ? 1 : 0) * imp[i] / tot] });
+}
+
+const prob = (n, x) => { const h = n.W1.map(w => Math.max(0, w.reduce((a, v, j) => a + v * x[j], 0))), z = n.W2.map(w => w[HID] + w.slice(0, HID).reduce((a, v, j) => a + v * h[j], 0)), mx = Math.max(...z), ex = z.map(v => Math.exp(v - mx)), Z = ex.reduce((a, b) => a + b, 0); return ex.map(v => v / Z) };
+
+return{cellFeats,prob}})();const HBM=()=>HBMX;const HBMW={"W1":[[-0.48329,-0.55347,0.39207,-0.49446,0.32697,0.14429,-1.1568,-0.15323,1.2619,-1.5803,2.2478,0.28691,0.17106,1.0902],[-0.146,0.68188,0.17743,0.27521,-0.26123,-0.40121,-0.53526,-0.097767,-0.036222,-0.9221,0.65152,-0.85357,-0.53149,0.91126],[-1.329,-1.3772,1.9353,-1.2496,0.23847,-0.19011,-0.61296,-0.0046592,0.32448,0.24758,1.5144,0.034006,-1.0311,-0.59663],[1.5508,0.61356,-2.8341,-0.25422,0.036101,-0.32301,-0.7663,0.67715,0.23861,0.5884,-1.6605,-0.25409,0.78979,-1.2999],[-0.59386,0.36943,-0.72078,0.048616,0.078313,-1.9046,-0.021482,-0.51225,0.35824,-1.0183,1.1755,0.63519,1.2656,0.88646],[1.9919,0.22154,-0.57111,0.077572,0.18792,-0.29725,0.88802,0.18515,-0.5225,0.58871,-1.3548,-3.6649,-0.46883,0.60836],[-0.87753,-0.99884,2.3565,0.25813,0.48839,0.99475,0.59066,-0.1198,0.54238,-0.37634,-2.2644,0.63791,-0.046745,2.5096],[0.33074,-0.82959,-1.6446,-0.52252,0.024294,-0.4552,-0.98016,-1.5092,-1.0027,1.1106,0.62425,0.89834,0.23001,-3.1109],[-1.5015,-0.54081,0.90321,0.64338,0.34703,-0.17155,0.23048,-1.4553,-1.6895,1.4756,1.06,0.39876,-0.2388,-4.5587],[1.4988,0.45733,1.089,0.011147,0.037306,-0.66292,-0.80405,0.52901,0.17328,0.030826,-3.8182,0.11104,-1.1545,-0.39613],[-0.14354,0.1203,0.013898,0.085073,-0.11066,0.13092,-0.059121,0.0033926,0.071119,-0.054084,-0.07905,-0.044535,-0.095165,-0.13329],[-0.054164,-0.13972,-0.042501,-0.13411,-0.071594,-0.1292,-0.11047,-0.067295,-0.050722,-0.071412,-0.046484,-0.040162,-0.082575,0.0061676],[-0.36692,-0.7254,0.98947,1.8628,0.96082,-1.9472,0.32417,-0.48572,-0.45285,0.18885,-3.2572,-1.0075,1.2022,1.3129],[0.54237,-0.61033,-2.0185,0.28834,-0.40167,-0.73945,-0.0021724,0.22876,0.4551,-0.71859,1.8005,0.36237,-0.78359,0.25657],[1.6201,0.6232,-2.6691,-0.45555,-0.36632,-0.89606,1.4029,0.29255,1.1248,-2.0482,0.74369,-0.10895,0.62667,-1.4927],[-0.11103,-0.0077166,-0.45402,0.24046,0.25206,-0.19693,-0.42344,-0.46682,0.23695,-1.0444,0.97258,0.22398,-0.45531,-0.41513]],"W2":[[0.39545,-0.37732,-0.44179,0.71789,-0.49678,0.28849,0.43628,0.53347,0.95975,0.64379,0.051201,-0.022106,0.095775,0.6079,0.86579,0.31937,0.72598],[0.38913,0.79516,0.98258,-0.36912,-0.02129,-1.4628,-0.83559,-0.23147,1.3763,-3.4573,-0.053663,0.029059,0.019754,0.71485,1.3852,0.16249,-1.8185],[0.49534,0.62169,-0.48943,0.1257,0.49263,1.0334,-0.51478,-0.65837,-0.37873,-0.32758,-0.029989,-0.053821,-1.1118,0.27133,0.12443,0.14348,1.0786],[-0.12573,0.40525,0.14144,-0.49655,0.42067,1.091,-0.39281,-0.1184,-0.64743,0.63513,-0.033258,0.04931,0.3944,-0.036874,-0.40223,-0.14765,1.3547],[0.28894,-0.21077,0.63565,-0.0065039,0.20438,-0.46358,0.19635,0.20519,-0.75566,1.1636,0.022623,0.069922,0.94738,-0.36019,-1.126,-0.48105,-0.45125],[-1.4111,-1.2508,-0.80507,0.15215,-0.65882,-0.50004,1.1548,0.15786,-0.54676,1.2979,-0.0060184,-0.052305,-0.48565,-1.1118,-0.81396,-0.059769,-0.78617]]};const hbmNet=()=>HBMW;const VSH=(()=>{
 // 돌 모양(그림)을 보는 승률 모델 — vnet.js 의 후속 실험
 // 상태 = 한 턴이 끝난 직후의 판 + 양쪽 남은 칩 + 다음 턴에 내가 선 플레이어인지. 정답 = 그 판의 최종 승패
 //
@@ -3568,8 +3582,11 @@ function mk(TOOL, seed, col, opt) {
     if (typeof global !== 'undefined' && global.__DBG) { const agg = {}; for (const x of smp) { const k = x.b.join('·') + (x.guard ? 'G' : '') + '/op' + x.op; agg[k] = (agg[k] || 0) + x.w / W } console.log('  표본', Object.entries(agg).sort((p, q) => q[1] - p[1]).slice(0, 14).map(([k, v]) => k + ' ' + (100 * v).toFixed(0) + '%').join(' | '));
       const ev = (a, b, c) => { let e = 0; for (const x of smp) { let m = 0; if (win(a, x.b[0])) m |= 1; if (win(b, x.b[1])) m |= 2; if (win(c, x.b[2])) m |= 4; e += x.w * val(m, pts - a - b - c, x.op - x.b[0] - x.b[1] - x.b[2]) } return e / W };
       console.log('  후보 칸값', JSON.stringify(cand), '고른', bb.join('·'), (100 * be).toFixed(1), '| 4·3·3', (100 * ev(4, 3, 3)).toFixed(1), '4·1·3', (100 * ev(4, 1, 3)).toFixed(1), '2·2·3', (100 * ev(2, 2, 3)).toFixed(1), '1·1·1', (100 * ev(1, 1, 1)).toFixed(1)) }
+    const evOf = (a, b, c) => { const cMe = pts - a - b - c; let e = 0; for (const x of smp) { let m = 0; if (win(a, x.b[0])) m |= 1; if (win(b, x.b[1])) m |= 2; if (win(c, x.b[2])) m |= 4; e += x.w * val(m, cMe, x.op - x.b[0] - x.b[1] - x.b[2]) } return e / W };
+    const cv = [0, 1, 2].map(i => { const cMe = pts - bb[0] - bb[1] - bb[2]; let d = 0; for (const x of smp) { let m = 0; if (win(bb[0], x.b[0])) m |= 1; if (win(bb[1], x.b[1])) m |= 2; if (win(bb[2], x.b[2])) m |= 4; const cOp = x.op - x.b[0] - x.b[1] - x.b[2]; d += x.w * (val(m | 1 << i, cMe, cOp) - val(m & ~(1 << i), cMe, cOp)) } return d / W });
+    if (O.cellv) { const nb = bb.map((v, i) => cv[i] < O.cellv ? 1 : v); if (nb.some((v, i) => v !== bb[i]) && (!SF || SF.ok(nb))) { const e2 = evOf(nb[0], nb[1], nb[2]); if (e2 >= be - (O.cellvTol || 0.003)) { bb = nb; be = e2 } } }
     let pF = 0, pFL = 0; { const [a, b, c] = bb; for (const x of smp) { let m = 0; if (win(a, x.b[0])) m |= 1; if (win(b, x.b[1])) m |= 2; if (win(c, x.b[2])) m |= 4; if (V[m] >= AI_WIN) pF += x.w; else if (V[m] <= -AI_WIN) pFL += x.w } }
-    return { b: bb, e: be, info: { wp: be, win5: pF / W, lose5: pFL / W, nextW: 0, nextL: 0 } };
+    return { b: bb, e: be, info: { wp: be, win5: pF / W, lose5: pFL / W, nextW: 0, nextL: 0 }, cv };
   }
   return {
     designate(g) {
@@ -3605,12 +3622,12 @@ function mk(TOOL, seed, col, opt) {
       const humS = P.map((p, i) => (p.type === 'hum' || p.type === 'hoard') && !p.dead ? [own[i]].concat(Array.from({ length: (O.humK || 6) - 1 }, () => stochBid(p, g, cells))) : null);
       pend = { own, sun: g.sun === col, humS };
       const r = best(g, cells, out);
-      pend.my = r.b;
+      pend.my = r.b; const cvp = r.cv ? r.cv.map(v => Math.round(v * 1000) / 10) : null;
       const OW = out.reduce((a, x) => a + x.w, 0) || 1, pb = [0, 1, 2].map(k => Math.round(10 * out.reduce((a, x) => a + x.w * x.b[k], 0) / OW) / 10);
       // 상대 칩 예측(그림자 입자 가중 평균·범위) — 기록용
       const LP = live(), W = LP.reduce((a, p) => a + p.w, 0), ops = LP.map(p => p.pts), share = {};
       for (const p of LP) share[p.type] = (share[p.type] || 0) + p.w / W;
-      (g._est || (g._est = {}))[col] = { cl: 1, pb, opMean: Math.round(LP.reduce((a, p) => a + p.w * p.pts, 0) / W), opMin: Math.min(...ops), opMax: Math.max(...ops), ...Object.fromEntries(Object.entries(r.info).map(([k, v]) => [k, Math.round(v * 100)])), ...(MIX ? { type: Object.fromEntries(Object.entries(share).map(([k, v]) => [k, Math.round(v * 100)])) } : {}) };
+      (g._est || (g._est = {}))[col] = { cl: 1, pb, cv: cvp, opMean: Math.round(LP.reduce((a, p) => a + p.w * p.pts, 0) / W), opMin: Math.min(...ops), opMax: Math.max(...ops), ...Object.fromEntries(Object.entries(r.info).map(([k, v]) => [k, Math.round(v * 100)])), ...(MIX ? { type: Object.fromEntries(Object.entries(share).map(([k, v]) => [k, Math.round(v * 100)])) } : {}) };
       return r.b;
     },
     observe(g, bids, won) {
@@ -3680,7 +3697,7 @@ function mk(TOOL, seed, col, opt) {
   };
 }
 
-const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_9h.json","ver":"v2.0","guard":0.25,"proj":1,"hum":24,"safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_all.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000}};
+const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_9h.json","ver":"v2.1","guard":0.25,"proj":1,"hum":24,"hbm":"hbm.json","safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_all.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000}};
 const LIGHT = { 2: { np: 8, ns: 2, cand: 6 }, 3: { np: 4, cand: 6 }, 4: { nU: 8, ns: 2, n2: 2, n3: 1, v3np: 4, cand: 6 } };
 const tune = (k, depth) => { const o = Object.assign({}, VOPT[k] || {}); delete o.boost; delete o.full; delete o.hum; delete o.hoard; return o };
 function V(k, depth = 0) {
@@ -6789,30 +6806,30 @@ const fxReduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').ma
 function fxOutcomes(bd,cells,meCol,meSun){const out=[];for(let m=0;m<8;m++){const b=bd.map(r=>r.slice()),su=[0,1,2].map(i=>((m>>i)&1)===(meSun?1:0)?99:0),hu=[0,1,2].map(i=>su[i]?0:99);
   settle(b,cells,su,hu,meSun?meCol:3-meCol,meSun?3-meCol:meCol);const fm=fiveLines(b,meCol).length,fo=fiveLines(b,3-meCol).length;out.push(fm||fo?(fm>fo?'me':fo>fm?'op':(meSun?'op':'me')):null)}return out}
 
-// ===== 1. 복기 "AI라면?": 끝난 판에서만, 내 입장(내 점수·내 베팅·칸 승패·공개 판)만으로 Ultimate가 이 턴에 했을 베팅·지정 =====
-// 일꾼(Web Worker)에서 계산. AI 기억(mem)은 그 턴 전까지의 내 기록을 aiObserve로 다시 넣어 만듦(상대 베팅·점수는 넣지 않음)
+// ===== 1. 복기 "AI라면?": 끝난 판에서만, 내 입장(내 점수·내 베팅·칸 승패·공개 판)만으로 심안이 이 턴에 했을 베팅·지정 =====
+// 일꾼(Web Worker)에서 계산. 심안에게는 그 턴 전까지의 '내' 기록만 차례로 넣음(상대 베팅·칩은 넣지 않음). 턴마다 심안 상태를 저장해 필요한 턴만 이어서 계산
 // job: {key,col,i,seed,turns:[{t,sun(내가 선?),cells,bets(내 베팅),won(칸별 내가 가져갔나)}]}
 function rvaiCompute(job,cache){
- const lv=AI_LEVELS.ultimate,T=job.turns,col=job.col,oc=3-col,i=job.i,cl=x=>JSON.parse(JSON.stringify(x));
- let c=cache.get(job.key);if(!c){c={mems:[],res:{}};cache.set(job.key,c);if(cache.size>4)cache.delete(cache.keys().next().value)}
+ const T=job.turns,col=job.col,oc=3-col,i=job.i;
+ let c=cache.get(job.key);if(!c){c={snaps:[],res:{},bot:null};cache.set(job.key,c);if(cache.size>1)cache.delete(cache.keys().next().value)}
  if(c.res[i])return c.res[i];
- const boards=[],pts=[];{const b=emptyBoard();let sp=0;for(let k=0;k<=i;k++){boards.push(b.map(r=>r.slice()));pts.push(Math.max(3,10*T[k].t-sp));const h=T[k];h.cells.forEach(([r,x],j)=>{b[r][x]=h.won[j]?col:oc});sp+=h.bets[0]+h.bets[1]+h.bets[2]}}
- if(!c.mems[0])c.mems[0]=aiNewMem(job.seed);
- let k=i;while(k>0&&!c.mems[k])k--;const mem=cl(c.mems[k]);
- for(;k<i;k++){const h=T[k];mem.cur={t:h.t,V:aiOutcomes2(boards[k].map(r=>r.slice()),h.cells,col,h.sun,!h.sun,lv),aiPts:pts[k],level:'ultimate'};aiObserve(mem,h.t,h.sun,h.bets,h.won);c.mems[k+1]=cl(mem)}
- const h=T[i],v=x=>Object.assign({level:'ultimate',bd:boards[i].map(r=>r.slice()),t:h.t,aiSun:h.sun,aiPts:pts[i],aiCol:col},x);
- const m1=cl(mem);m1.s=((job.seed^Math.imul(h.t,2654435761))>>>0)||7;
- let bid=aiBid(v({cells:h.cells,mem:m1}));if(!validBets(bid,pts[i]))bid=[1,1,1];
- let des=null;if(h.sun){const m2=cl(mem);m2.s=((job.seed^Math.imul(h.t+977,2246822519))>>>0)||9;des=validTriple(boards[i],aiDesignate(v({mem:m2})))}
+ const boards=[],pts=[];{const b=emptyBoard();let sp=0;for(let k=0;k<=i;k++){boards.push(b.map(r=>r.slice()));pts.push(Math.max(3,10*T[k].t-sp));if(k<i){const h=T[k];h.cells.forEach(([r,x],j)=>{b[r][x]=h.won[j]?col:oc});sp+=h.bets[0]+h.bets[1]+h.bets[2]}}}
+ if(!c.bot){c.bot=CLAI.make((job.seed>>>0)||1,col);c.snaps[0]=c.bot.save()}
+ let k=i;while(k>0&&!c.snaps[k])k--;c.bot.load(c.snaps[k]);
+ const G=(kk,after)=>{const h=T[kk];return{bd:(after?boards[kk+1]:boards[kk]).map(r=>r.slice()),t:h.t,sun:h.sun?col:oc,pts:{[col]:after?pts[kk]-h.bets[0]-h.bets[1]-h.bets[2]:pts[kk]},cells:h.cells}};
+ for(;k<i;k++){const h=T[k];c.bot.bid(G(k,false),h.cells);c.bot.observe(G(k,true),h.bets,h.won);c.snaps[k+1]=c.bot.save()}
+ const h=T[i];let des=null;
+ if(h.sun){try{des=validTriple(boards[i],c.bot.designate({bd:boards[i].map(r=>r.slice()),t:h.t,sun:col,pts:{[col]:pts[i]}}))}catch(e){des=null}}
+ let bid=c.bot.bid(G(i,false),h.cells);if(!validBets(bid,pts[i]))bid=[1,1,1];
  return c.res[i]={i,bid,des,pts:pts[i]}}
 const FXWK={w:null,ok:null,id:0,cb:new Map(),cache:new Map(),
- init(){if(this.ok!==null)return this.ok;try{const sc=[...document.scripts].find(x=>x.textContent.includes('// ===== ENGINE START'));const t=sc.textContent,a=t.indexOf('// ===== ENGINE START'),b=t.indexOf('// ===== AI END');
+ init(){if(this.ok!==null)return this.ok;try{const sc=[...document.scripts].find(x=>x.textContent.includes('// ===== ENGINE START'));const t=sc.textContent,a=t.indexOf('// ===== ENGINE START'),b=t.indexOf('// ===== CLAUDE AI END');
    const src='"use strict";\n'+t.slice(a,b)+'\n'+rvaiCompute.toString()+"\nconst C=new Map();onmessage=e=>{const {id,op,args}=e.data;try{let r=null;if(op==='learn')aiLearnSet(...args);else r=rvaiCompute(args,C);postMessage({id,r})}catch(x){postMessage({id,err:String(x)})}}";
    this.w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));this.w.onmessage=e=>{const f=this.cb.get(e.data.id);if(f){this.cb.delete(e.data.id);f(e.data)}};
    this.w.onerror=()=>{this.ok=false;for(const f of this.cb.values())f({err:'w'});this.cb.clear()};this.ok=true;if(AIWK.learn)try{this.w.postMessage({id:0,op:'learn',args:AIWK.learn})}catch(e){}}catch(e){this.ok=false}return this.ok},
  // 일꾼이 없으면 화면이 한 번 그려진 뒤 바로 계산(복기 화면에서만)
- call(job){return new Promise(res=>{const loc=()=>setTimeout(()=>{try{res(rvaiCompute(job,this.cache))}catch(e){res(null)}},30);if(!this.init())return loc();const id=++this.id;
-   const to=setTimeout(()=>{this.cb.delete(id);res(null)},30000);this.cb.set(id,d=>{clearTimeout(to);if(d.err==='w')return loc();res(d.err?null:d.r)});try{this.w.postMessage({id,op:'rv',args:job})}catch(e){clearTimeout(to);this.cb.delete(id);loc()}})}};
+ call(job){return new Promise(res=>{const loc=()=>res(null);if(!this.init())return loc();const id=++this.id; // 심안 계산은 무거워 일꾼에서만(없으면 '계산하지 못했어요')
+   const to=setTimeout(()=>{this.cb.delete(id);res(null)},180000);this.cb.set(id,d=>{clearTimeout(to);if(d.err==='w')return loc();res(d.err?null:d.r)});try{this.w.postMessage({id,op:'rv',args:job})}catch(e){clearTimeout(to);this.cb.delete(id);loc()}})}};
 // 끝난 판의 복기에서만 계산·표시(대국 중에는 RV가 열리지 않지만 한 번 더 막음)
 function rvaiAllowed(){const d=RV.d;if(!UI.review||!d||!Array.isArray(d.hist)||!d.hist.length)return false;
  if(UI.mode==='archive')return true;if(UI.mode==='local')return !!(L.s&&L.s.phase==='over');if(UI.mode==='online')return !!(G.st&&G.st.phase==='over'&&G.lastOver===d);return false}
@@ -6824,7 +6841,7 @@ function rvaiJob(i){const d=RV.d,me=d.me||d.A,col=me===d.A?1:2;if(FX.rv.dref!==d
  return{key:FX.rv.key,col,i,seed:parseInt(FX.rv.key.slice(0,8),16)>>>0,turns:d.hist.slice(0,i+1).map(h=>({t:h.t,sun:h.sun===me,cells:h.cells,bets:ok(h.bets[me])?h.bets[me]:[1,1,1],won:h.win.map(w=>w===me)}))}}
 function rvaiKick(i){if(!rvaiAllowed()||!rvaiOn())return;const job=rvaiJob(i),key=job.key;if(FX.rv.res[i]||FX.rv.busy.has(i))return;FX.rv.busy.add(i);
  FXWK.call(job).then(r=>{if(FX.rv.key!==key)return;FX.rv.busy.delete(i);if(r)FX.rv.res[i]=r;else FX.rv.err[i]=1;
-  if(rvaiAllowed()&&RV.i===i){const el=$('#rvai');if(el)el.outerHTML=rvaiBlock(RV.d,i,true);if(r&&r.des)renderBoard();if(r&&FX.rv.said!==key+i){FX.rv.said=key+i;setTimeout(()=>say('Ultimate라면 '+r.bid.map((x,j)=>LBL[j]+' '+x).join(', ')+(r.des?'. 판에 Ultimate가 골랐을 세 칸 표시':'')),900)}}
+  if(rvaiAllowed()&&RV.i===i){const el=$('#rvai');if(el)el.outerHTML=rvaiBlock(RV.d,i,true);if(r&&r.des)renderBoard();if(r&&FX.rv.said!==key+i){FX.rv.said=key+i;setTimeout(()=>say('심안이라면 '+r.bid.map((x,j)=>LBL[j]+' '+x).join(', ')+(r.des?'. 판에 심안이 골랐을 세 칸 표시':'')),900)}}
   // 다음 턴을 미리(한 턴씩만)
   if(rvaiAllowed()&&RV.i===i&&i+1<RV.d.hist.length&&!FX.rv.res[i+1])setTimeout(()=>{if(rvaiAllowed()&&RV.i===i)rvaiKick(i+1)},400)})}
 // 복기 패널 안 'AI라면?' 줄: 내 베팅 바로 아래에 같은 A·B·C 칩 색으로
@@ -6875,8 +6892,8 @@ function rvaiBlock(d,i,noKick){if(!rvaiAllowed())return '';const me=d.me||d.A,h=
  const mine=h.bets[me]||[];
  const body=r?`<div class="rvaic">${r.bid.map((x,j)=>`<span class="aic"><span class="lab" style="--k:${LCOL[j]}">${LBL[j]}</span><b class="num">${int(x)}</b>${Number.isInteger(mine[j])?`<small aria-hidden="true" class="${x>mine[j]?'up':x<mine[j]?'dn':''}">${x>mine[j]?'▲':x<mine[j]?'▼':'='}</small>`:''}</span>`).join('')}</div>`
   :err?'<p class="rvain">계산하지 못했어요</p>':'<div class="rvaic wait" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></div>';
- const note=r?`<p class="rvain"><span class="nw">${who} ${PTU} ${int(r.pts)} 기준</span>${r.des?' · <span class="nw">점선 = Ultimate의 세 칸</span>':''}</p>`:'';
- return `<div class="rvai" id="rvai" role="group" aria-label="Ultimate라면"><div class="rvaih"><span class="aib">${FX_IC.bulb}AI라면?</span><span class="aiw">Ultimate가 ${who.trim()==='내'?'내':who.trim()} 자리라면</span><button class="linkbtn" data-act="fxrvai" aria-pressed="true">숨기기</button></div>${body}${note}</div>`}
+ const note=r?`<p class="rvain"><span class="nw">${who} ${PTU} ${int(r.pts)} 기준</span>${r.des?' · <span class="nw">점선 = 심안의 세 칸</span>':''}</p>`:'';
+ return `<div class="rvai" id="rvai" role="group" aria-label="심안이라면"><div class="rvaih"><span class="aib">${FX_IC.bulb}AI라면?</span><span class="aiw">심안이 ${who.trim()==='내'?'내':who.trim()} 자리라면</span><button class="linkbtn" data-act="fxrvai" aria-pressed="true">숨기기</button></div>${body}${note}</div>`}
 function rvaiGhost(){if(!rvaiAllowed()||!rvaiOn())return;const r=FX.rv.res[RV.i];if(!r||!r.des)return;
  $('#bov').insertAdjacentHTML('beforeend','<g class="aighost" aria-hidden="true" pointer-events="none">'+r.des.map(([y,x],j)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="13.5" fill="#FBF6EA" fill-opacity=".28" stroke="${HEX[j]}" stroke-width="2.6" stroke-dasharray="4 3.2"/><text x="${X(x)}" y="${Y(y)+4.5}" text-anchor="middle" font-family="NS,sans-serif" font-weight="800" font-size="12.5" fill="#3A2510" fill-opacity=".8">${LBL[j]}</text>`).join('')+'</g>')}
 const FX_IC={bulb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
