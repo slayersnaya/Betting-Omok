@@ -1697,6 +1697,8 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 @media (min-width:700px){#clCard{padding:20px 24px;min-height:132px;display:flex;align-items:center}#clCard .clbody{max-width:none;flex:1;display:flex;align-items:center;gap:36px;padding-right:200px}
  #clCard .clhd{flex:0 1 auto}#clCard .cld{margin:6px 0 0}#clCard .clf{margin:0}#clCard .clgo{margin-left:auto}#clCard .clart{right:8px;width:230px;height:230px}#clCard .clt{font-size:38px}}
 @media (min-width:700px) and (max-width:900px){#clCard .clf{display:none}}
+.clv{font-size:11px;font-weight:700;letter-spacing:.02em;color:#C9A55A;opacity:.85;margin-left:5px;vertical-align:.12em;-webkit-text-fill-color:#C9A55A}
+.clt .clv{font-size:12px;align-self:center;margin-left:2px}
 .clt .hj{font-size:.36em;font-weight:700;letter-spacing:.12em;color:#C9A55A;opacity:.8;transform:translateY(-.5em)}
 /* 시작 연출 */
 #clIntro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:radial-gradient(75% 55% at 50% 44%,#123733 0%,#08100f 72%);cursor:pointer;animation:clFade .3s ease both}
@@ -2048,7 +2050,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.118';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.119';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2905,7 +2907,7 @@ function aiSim(seed,lvA,lvB,maxT){const bd=emptyBoard(),lv={A:lvA,B:lvB},col={A:
 // ===== CLAUDE AI START (vs Claude · 2026-12-02 밤샘 자기 대국으로 만든 V9. 전용 일꾼(CLW)에서만 돌림) =====
 // 상대(사람)의 칩·베팅은 받지 않음. 입력은 판·지정 칸·턴·내 칩·내 베팅·칸별 승패(공개 정보)뿐.
 // 상대 예측: '그림자'(Ultimate형·V2~V8형 봇을 임의 씨앗으로 돌린 것)들이 결과와 맞는 정도로 살아남음(입자 필터)
-// 심안 v2.1 — 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
+// 심안 v2.2 — 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
 // 판단: 베팅 후보마다 '예측한 상대 베팅 → 결과 → 그 상태의 승률(학습한 승률 모델)' 평균이 가장 높은 것
 // 원본: eval/vsme/clbot.js · vnet.js · versions.js (tools/claude_port.js로 옮김)
 const CLAI=(()=>{
@@ -3008,8 +3010,8 @@ const SQCLS = (() => {
 })();
 const NSQ = SQCLS.n; // 20
 
-const GROUPS = { base: 16, line: 2 * NL, cross: 2 * NX + 9, tri: 2 * NT, comp: 12, sq: NSQ, tri2: 6, tac: 10 };
-const ALL = ['base', 'line', 'cross', 'tri', 'comp', 'sq', 'tri2', 'tac'];
+const GROUPS = { base: 16, line: 2 * NL, cross: 2 * NX + 9, tri: 2 * NT, comp: 12, sq: NSQ, tri2: 6, tac: 10, tac2: 12 };
+const ALL = ['base', 'line', 'cross', 'tri', 'comp', 'sq', 'tri2', 'tac', 'tac2'];
 const featLen = groups => groups.reduce((a, g) => a + GROUPS[g], 0);
 
 // ---------- 기본 16개(vnet.js 의 boardFeat 와 같은 값)
@@ -3145,6 +3147,36 @@ function shapeCounts(bd, me) {
 const lg = x => Math.log1p(x) / 3;
 // 전술 특징(tac, 12/2 성민: '돌 4개면 80%'는 틀림 → 그 4줄이 진짜 살아 있는지):
 //  한쪽마다 5개 = 바로 정확한 오목이 되는 빈칸 수(육목 제외) · 그런 칸이 2개 이상(양쪽 위협) · 그중 '육목 함정'으로 죽일 수 있는 칸 수 · 전부 죽일 수 있음 · 두 칸 더 두면 오목이 되는 지정 가능한 쌍 수
+// 규칙 시뮬레이터: 한쪽(col)의 '오목 완성 칸'(놓으면 정확히 다섯이 되는 빈칸) 목록
+function compCells(bd, col) {
+  const out = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { if (bd[y][x]) continue; bd[y][x] = col; let f = false;
+    for (const [dr, dc] of DIRS) { let n = 1, yy = y + dr, xx = x + dc; while (yy >= 0 && yy < N && xx >= 0 && xx < N && bd[yy][xx] === col) { n++; yy += dr; xx += dc } yy = y - dr; xx = x - dc; while (yy >= 0 && yy < N && xx >= 0 && xx < N && bd[yy][xx] === col) { n++; yy -= dr; xx -= dc } if (n === 5) { f = true; break } }
+    bd[y][x] = 0; if (f) out.push(y * N + x) }
+  return out;
+}
+// 상대(=3-col)가 다음 턴 선일 때 지정할 수 있는 세 칸(내 완성 칸 근처)마다:
+//  ① 억지로 넘겨받기(상대 1·1·1, 나는 후라 동점 승 → 세 칸 다 내 돌): 남는 완성 칸 수 → 0이면 그 지정 하나로 내 오목 자리가 다 죽음(육목·칠목 등 모든 넘침 함정)
+//  ② 반대로 상대가 다 가져가기: 막힘
+// 결과: [완성 칸 수, 억지 넘겨받기로 죽일 수 있는 최대 개수, 전부 죽일 수 있음, 그런 지정 수, 죽인 뒤에도 남는 최소]
+function trapSim(bd, col) {
+  const C = compCells(bd, col); if (!C.length) return [0, 0, 0, 0, 0];
+  const seen = new Set(); let maxKill = 0, nKill = 0, minLeft = C.length;
+  for (const e of C) { const ey = Math.floor(e / N), ex = e % N;
+    for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const y0 = ey + dy, x0 = ex + dx;
+      for (const [dr, dc] of DIRS) { const T = [[y0, x0], [y0 + dr, x0 + dc], [y0 + 2 * dr, x0 + 2 * dc]];
+        if (!T.every(([y, x]) => y >= 0 && y < N && x >= 0 && x < N && !bd[y][x])) continue;
+        if (!T.some(([y, x]) => Math.abs(y - ey) <= 2 && Math.abs(x - ex) <= 2)) continue;
+        const k = T.map(([y, x]) => y * N + x).join(','); if (seen.has(k)) continue; seen.add(k);
+        if (T.some(([y, x]) => C.includes(y * N + x) && (() => { bd[y][x] = col; const f = compCellsAt(bd, col, y, x); bd[y][x] = 0; return f })())) continue; // 그 칸을 가져가 바로 오목이면 함정 아님
+        for (const [y, x] of T) bd[y][x] = col;
+        const won = T.some(([y, x]) => fiveAt(bd, col, y, x)); const left = won ? C.length : compCells(bd, col).length;
+        for (const [y, x] of T) bd[y][x] = 0;
+        if (won) continue; const kill = C.length - left; if (kill > 0) { nKill++; if (kill > maxKill) maxKill = kill; if (left < minLeft) minLeft = left } } } }
+  return [C.length, maxKill, minLeft === 0 ? 1 : 0, nKill, minLeft];
+}
+function fiveAt(bd, col, y, x) { for (const [dr, dc] of DIRS) { let n = 1, yy = y + dr, xx = x + dc; while (yy >= 0 && yy < N && xx >= 0 && xx < N && bd[yy][xx] === col) { n++; yy += dr; xx += dc } yy = y - dr; xx = x - dc; while (yy >= 0 && yy < N && xx >= 0 && xx < N && bd[yy][xx] === col) { n++; yy -= dr; xx -= dc } if (n === 5) return true } return false }
+const compCellsAt = fiveAt;
 function tactical(bd, col) {
   const at = (y, x) => (y >= 0 && y < N && x >= 0 && x < N) ? bd[y][x] : -1;
   const runLen = (y, x, dr, dc) => { let a = 0, b = 0; while (at(y + (a + 1) * dr, x + (a + 1) * dc) === col) a++; while (at(y - (b + 1) * dr, x - (b + 1) * dc) === col) b++; return [a, b] };
@@ -3187,6 +3219,7 @@ function boardFeat2(bd, me, groups = ALL) {
     else if (g === 'tri2') { const s = sc(); for (const q of [0, 1]) f.push(lg(s.tri2[q][0]), lg(s.tri2[q][1]), Math.min(s.tri2[q][2], 4) / 4) }
     else if (g === 'sq') { const s = sc(); for (const v of s.sq) f.push(lg(v)) }
     else if (g === 'tac') { f.push(...tactical(bd, me), ...tactical(bd, 3 - me)) }
+    else if (g === 'tac2') { for (const q of [me, 3 - me]) { const [c, mk, all, nk, ml] = trapSim(bd, q); f.push(lg(c), c >= 2 ? 1 : 0, lg(mk), all, lg(nk), lg(ml)) } }
   }
   return f;
 }
@@ -3435,10 +3468,16 @@ function mk(TOOL, seed, col, opt) {
       for (const c of C) for (const sk of [0, 2]) { const b = split(need, c, sk); if (b) G.push({ b, op: c }) } }
     // 수비: 내가 이기는 결과를 막으려고 관련 칸에 고르게
     if (winS.length) { const need = [0, 1, 2].filter(i => winS.some(m => (m >> i) & 1));
-      for (const c of C) { const b = split(need, c, 0); if (b) G.push({ b, op: c }) } }
+      if (O.atkFix) { // 한 칸에 몰아 막기(세 칸 다 필요한 공격엔 이게 최선의 수비)
+        let wf = need.map(() => 1);
+        if (O.atkFix >= 2) { // 그 칸을 잃으면 내 판이 얼마나 나빠지나(다 가진 결과 대비) → 아픈 칸일수록 상대가 거기 몰 확률 ↑
+          const cl = v => Math.max(-6e4, Math.min(6e4, v)), full = need.reduce((m, i) => m | (1 << i), 0), dmg = need.map(i => cl(V[full]) - cl(V[full & ~(1 << i)]));
+          const mx = Math.max(...dmg), sc = Math.max(1, (mx - Math.min(...dmg)) / 3 || 1); wf = dmg.map(d => Math.exp((d - mx) / sc)) }
+        for (const c of C) need.forEach((i, j) => { const b = [1, 1, 1]; b[i] = Math.max(1, c - 2); G.push({ b, op: c, wf: wf[j] }) }) }
+      else for (const c of C) { const b = split(need, c, 0); if (b) G.push({ b, op: c }) } }
     if (!G.length) return smp;
-    const gw = O.guard * W0 / (1 - O.guard) / G.length;
-    return smp.concat(G.map(x => ({ b: x.b, w: gw, op: x.op, guard: 1 })));
+    const WF = G.reduce((a, x) => a + (x.wf || 1), 0), gw = O.guard * W0 / (1 - O.guard) / WF;
+    return smp.concat(G.map(x => ({ b: x.b, w: gw * (x.wf || 1), op: x.op, guard: 1 })));
   }
   const myMem = aiNewMem(seed ^ 0x5bd1e995);
   const tick = g => { if (lastT !== g.t) { lastT = g.t; for (const p of P) p.pts += 10 } };
@@ -3604,6 +3643,10 @@ function mk(TOOL, seed, col, opt) {
       const top = sc.slice(0, O.cand).map(x => x.t);
       // dsafe: 상대가 오목을 만들 수 없는 '안전한' 세 칸도 후보에 넣음(결과 폭 순으로만 고르면 위험한 칸만 남음)
       if (O.dsafe) { const safe = sc.filter(x => !x.lose && !top.includes(x.t)).sort((a, b) => b.mx - a.mx).slice(0, 3); for (const x of safe) top.push(x.t) }
+      if (O.build) { // 쌓기: 이긴 칸에 내 돌을 놓아 보고 '한 칸 완성 지정'(×3)·'두 칸 완성 지정'(×1) 수가 지금보다 얼마나 늘었나(다 가져갈 때와 두 칸만 가져갈 때 평균)
+        const bd = g.bd.map(r => r.slice()), base = attackSigs(bd, col), sc0 = S => S.reduce((a, sg) => a + (sg.split(',').some(m => pc(+m) === 1) ? 3 : sg.split(',').some(m => pc(+m) === 2) ? 1 : 0), 0), b0 = sc0(base);
+        const bs = sc.filter(x => !x.lose && !top.includes(x.t)).map(x => { let tot = 0, n = 0; for (const m of [7, 3, 5, 6]) { for (let i = 0; i < 3; i++) if ((m >> i) & 1) bd[x.t[i][0]][x.t[i][1]] = col; tot += sc0(attackSigs(bd, col)) - b0; n++; for (const [r, c] of x.t) bd[r][c] = 0 } return { t: x.t, v: tot / n } }).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, O.build);
+        for (const x of bs) top.push(x.t) }
       const info = new Map(sc.map(x => [x.t, x]));
       const mc = validTriple(g.bd, mine); if (mc) { const k = mc.join(";"); if (!top.some(t => t.join(";") === k)) top.unshift(mc) } // Ultimate식 후보를 먼저 봄(마감 대비)
       let bt = top[0], be = -Infinity;
@@ -3697,7 +3740,7 @@ function mk(TOOL, seed, col, opt) {
   };
 }
 
-const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_9h.json","ver":"v2.1","guard":0.25,"proj":1,"hum":24,"hbm":"hbm.json","safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_all.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000}};
+const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_9h.json","ver":"v2.2","guard":0.25,"proj":1,"hum":24,"hbm":"hbm.json","safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_all.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"atkFix":1,"build":6}};
 const LIGHT = { 2: { np: 8, ns: 2, cand: 6 }, 3: { np: 4, cand: 6 }, 4: { nU: 8, ns: 2, n2: 2, n3: 1, v3np: 4, cand: 6 } };
 const tune = (k, depth) => { const o = Object.assign({}, VOPT[k] || {}); delete o.boost; delete o.full; delete o.hum; delete o.hoard; return o };
 function V(k, depth = 0) {
@@ -3726,7 +3769,7 @@ function V(k, depth = 0) {
   return (T, s, c) => mk(T, s, c, opt);
 }
 
-return{LEVEL:9,make:(seed,col)=>V(9)(null,seed,col)};
+return{LEVEL:9,VER:'v2.2',make:(seed,col)=>V(9)(null,seed,col)};
 })();
 // ===== CLAUDE AI END =====
 
@@ -3957,6 +4000,8 @@ function oppOff(id){if(UI.mode!=='online'||!G.room||!id)return false;G.offSince=
 // 관리자만: 랭크 게임 AI 상대의 실제 모델(연승으로 Ultimate가 붙은 경우 원래 모델도)
 const lvName=k=>(AI_LEVELS[k]&&AI_LEVELS[k].name)||k;
 const aiNm=k=>k==='claude'?'심안':(AI_LEVELS[k]?AI_LEVELS[k].name+' AI':'AI');
+// 심안 버전(작게 표시): 심안 블록이 알려 줌
+const CLV=()=>{try{return typeof CLAI!=='undefined'&&CLAI.VER?String(CLAI.VER):''}catch(e){return ''}};const clvTag=()=>CLV()?`<small class="clv">${CLV()}</small>`:'';
 // 관리자 표시용 AI 모델 약자: 첫 글자(E·N·H·U), 원래 모델과 다르면 H(U)처럼
 const lvL=k=>String(lvName(k)||'?')[0].toUpperCase(),botModelS=s=>{const base=(BOTMAP.get(s.bot.id)||{}).lv;return lvL(s.ai)+(base&&base!==s.ai?`(${lvL(base)})`:'')};
 function botModelTag(s){if(!s||!s.bot||!s.ai)return'';return ' · '+botModelS(s)}
@@ -6861,7 +6906,7 @@ function clArt(intro){const CL_GH=[[60,80],[80,60],[120,60],[140,80],[140,120],[
  ${CL_GH.map(([x,y],i)=>{const j=false,dx=(x-100)*1.9,dy=(y-100)*1.9;return `<circle class="clgh" cx="${x}" cy="${y}" r="8" fill="${j?'#2bbdb5':'#F3EBDD'}" fill-opacity="${j?.22:.07}" stroke="${j?'#2bbdb5':'#F3EBDD'}" stroke-opacity="${j?.7:.42}" stroke-width="1.1" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${(i*.045).toFixed(3)}s"/>`}).join('')}
  <circle class="clme" cx="100" cy="100" r="13" fill="url(#kB)"/><ellipse cx="95.8" cy="95" rx="3.6" ry="2"  fill="#fff" opacity=".4" transform="rotate(-32 96.6 96)"/></svg>`}
 function renderClCard(){const c=$('#clCard');if(!c)return;const r=clRec(),w=int(r.w),l=int(r.l),d=int(r.d);
- c.innerHTML=`${clArt(false)}<div class="clbody"><div class="clhd"><h2 class="clt"><span class="vs">vs</span><span class="cln">심안</span><span class="hj" lang="zh-Hant">心眼</span></h2><p class="cld">모든 AI 위의 최강자</p></div>
+ c.innerHTML=`${clArt(false)}<div class="clbody"><div class="clhd"><h2 class="clt"><span class="vs">vs</span><span class="cln">심안</span><span class="hj" lang="zh-Hant">心眼</span>${clvTag()}</h2><p class="cld">모든 AI 위의 최강자</p></div>
  <div class="clgo">${clOpen()?'<button class="btn clbtn" data-act="clstart">도전하기</button>':'<button class="clock" data-act="clstart" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Ultimate를 이기면 열려요</button>'}${w+l+d?`<span class="clrec">내 전적 ${w}승 ${l}패${d?` ${d}무`:''}</span>`:''}</div></div>`}
 // 시작 연출: 한 번, 약 2.4초. 누르면 바로 넘어감. 움직임 줄이기 설정이면 짧게
 function clIntro(done){const old=$('#clIntro');if(old)old.remove();const el=document.createElement('div');el.id='clIntro';el.setAttribute('role','dialog');el.setAttribute('aria-label','vs 심안 시작');
@@ -7479,7 +7524,7 @@ function cosTitle(seat,eq){const e=eq||cosOf(seat),it=ecoItem(e.t);return it&&it
 function cosFrame(seat,inner,sz,eq){const e=eq||cosOf(seat),f=e.f;if(!f||!ecoItem(f))return inner;return `<span class="cfr" style="--z:${sz}px">${inner}${ecoRing(f)}</span>`}
 // 대국 바(renderPlayers 훅): 온라인은 자리 id, AI 대국은 내 쪽(A)만
 function ecoPbar(vs,id){const st=`<span class="st ${id===vs.A?'k':'w'}"></span>`,nm=esc(vs.names[id]||'');let seat=null;try{if(UI.mode==='online'&&!vs.spect)seat=id;else if(UI.mode==='online')seat=id;else if(UI.mode==='local'&&L.s&&L.s.ai&&id==='A')seat=SEAT}catch(e){}
- if(!seat)return `${st}<div class="pi"><div class="pn"><b>${nm}</b>`;const e=cosOf(seat);return `${cosFrame(seat,st,28,e)}<div class="pi"><div class="pn"><b>${cosName(seat,nm,e)}</b>${cosTitle(seat,e)}`}
+ if(!seat)return `${st}<div class="pi"><div class="pn"><b>${nm}${vs.names[id]==='심안'?clvTag():''}</b>`;const e=cosOf(seat);return `${cosFrame(seat,st,28,e)}<div class="pi"><div class="pn"><b>${cosName(seat,nm,e)}</b>${cosTitle(seat,e)}`}
 // 랭킹 줄 이름(renderRank 훅)
 // 순위표 연승·연패 표시(11/28): 3연승부터 🔥, 5·10·20연승마다 더 화려하게 / 3연패부터 🧊
 function stkB(p){const w=p.ws|0,l=p.ls|0;
