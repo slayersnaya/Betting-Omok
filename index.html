@@ -646,9 +646,9 @@ input,select,textarea{font-size:16px}
  .tab>*+*{margin-top:16px}
  #tab-home:not(.hide){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;column-gap:16px;row-gap:0;align-items:start}
  #tab-home>*+*{margin-top:0}#tab-home>*{margin-bottom:16px}
- #aiResume{grid-column:1/-1;grid-row:1}
- #aiCard{grid-column:1;grid-row:2/span 2}
- #tab-home .tiles{grid-column:3;grid-row:3}#tab-home .recent{display:block;grid-column:3;grid-row:4}
+ #aiResume{grid-column:1/-1;grid-row:1}#clCard{grid-column:1/-1;grid-row:2}
+ #aiCard{grid-column:1;grid-row:3/span 2}
+ #tab-home .tiles{grid-column:3;grid-row:4}#tab-home .recent{display:block;grid-column:3;grid-row:5}
  #tab-rec:not(.hide){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
  #tab-rec>*+*{margin-top:0}#tab-rec>.card:nth-child(2){grid-column:2;grid-row:1/span 2}
  #tab-rule{max-width:1000px;margin-left:auto;margin-right:auto}
@@ -698,17 +698,17 @@ input,select,textarea{font-size:16px}
  #tab-home .recent .rnone{display:block;margin:0 2px}
  #tab-home .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
  #tab-home .rgrid button:nth-child(n+4){display:block}
- #aiResume{grid-area:ar}#aiCard{grid-area:ai}#gameCard{grid-area:gc}#tab-home .tiles{grid-area:ti}#rkTop{grid-area:tp;align-self:stretch}#tab-home .recent{grid-area:rc;align-self:start}#ruleMini{grid-area:ru;align-self:start}
+ #aiResume{grid-area:ar}#clCard{grid-area:cl}#aiCard{grid-area:ai}#gameCard{grid-area:gc}#tab-home .tiles{grid-area:ti}#rkTop{grid-area:tp;align-self:stretch}#tab-home .recent{grid-area:rc;align-self:start}#ruleMini{grid-area:ru;align-self:start}
  #rankCard{display:flex;flex-direction:column}#rankCard>#mmBtn{margin-top:auto}
 }
 /* 태블릿 세로(700~1023): 2단, 랭크·AI 카드 높이를 맞춤(랭크 카드 아래 빈칸 없앰) */
 @media (min-width:700px) and (max-width:1023px) and (orientation:portrait){
- #tab-home:not(.hide){grid-template-areas:"ar ar" "ai gc" "ai ti" "tp rc" "tp ru";grid-template-rows:auto auto auto auto 1fr;align-items:stretch}
+ #tab-home:not(.hide){grid-template-areas:"ar ar" "cl cl" "ai gc" "ai ti" "tp rc" "tp ru";grid-template-rows:auto auto auto auto auto 1fr;align-items:stretch}
  #ruleMini .rcards{grid-template-columns:1fr 1fr;gap:10px}
 }
 /* PC 2단(1024~1279) */
 @media (min-width:1024px) and (max-width:1279px){
- #tab-home:not(.hide){grid-template-areas:"ar ar" "ai gc" "ai ti" "tp rc" "tp ru";grid-template-rows:auto auto auto auto 1fr;align-items:stretch}
+ #tab-home:not(.hide){grid-template-areas:"ar ar" "cl cl" "ai gc" "ai ti" "tp rc" "tp ru";grid-template-rows:auto auto auto auto auto 1fr;align-items:stretch}
  #ruleMini .rcards{grid-template-columns:1fr 1fr;gap:10px}
 }
 /* PC 3단(1280 이상): 랭크 / AI / 친구·한 폰, 그 아래 랭킹 상위 10명 / 최근 6판 + 규칙 한눈에 보기 */
@@ -718,7 +718,7 @@ input,select,textarea{font-size:16px}
  #lobby{padding-bottom:0}.ltop{margin-bottom:8px}#ruleMini .chead{margin-bottom:4px}
  #tab-home>#rkTop,#tab-home>#ruleMini{margin-bottom:0}#rkTop{align-self:stretch}
  #rkTop .rkrow{padding-top:5px;padding-bottom:5px}#rkTop .chead{margin-bottom:6px}
- #tab-home:not(.hide){grid-template-areas:"ar ar ar" "ai gc tp" "ai ti tp" "rc rc tp" "ru ru tp";grid-template-rows:auto auto auto auto 1fr;align-items:stretch}
+ #tab-home:not(.hide){grid-template-areas:"ar ar ar" "cl cl cl" "ai gc tp" "ai ti tp" "rc rc tp" "ru ru tp";grid-template-rows:auto auto auto auto auto 1fr;align-items:stretch}
  #tab-home .tiles{grid-template-columns:1fr;grid-auto-rows:1fr;gap:16px}
  #tab-home .tile{min-height:0;padding:0 18px;gap:14px;font-size:17px}
  #tab-home .tile .ic{width:44px;height:44px;border-radius:12px}#tab-home .tile .ic svg{width:23px;height:23px}
@@ -841,11 +841,11 @@ input,select,textarea{font-size:16px}
  #levels button{min-height:58px}#aitime button{min-height:50px}#soloBtn{min-height:54px}
 }
 @media (min-width:700px) and (max-width:1023px) and (orientation:portrait),(min-width:1024px) and (max-width:1279px){
- #tab-home:not(.hide){grid-template-areas:"ar ar" "ai gc" "ti gc" "tp rc" "tp ru";grid-template-rows:auto auto 64px auto 1fr;align-items:stretch}
+ #tab-home:not(.hide){grid-template-areas:"ar ar" "cl cl" "ai gc" "ti gc" "tp rc" "tp ru";grid-template-rows:auto auto auto 64px auto 1fr;align-items:stretch}
 }
-@media (min-width:1024px) and (max-width:1279px){#tab-home:not(.hide){grid-template-rows:auto auto 80px auto 1fr}}
+@media (min-width:1024px) and (max-width:1279px){#tab-home:not(.hide){grid-template-rows:auto auto auto 80px auto 1fr}}
 @media (min-width:1280px){
- #tab-home:not(.hide){grid-template-areas:"ar ar ar" "ai gc tp" "ti gc tp" "ru ru rc";grid-template-rows:auto auto 92px auto;--tileh:76px}
+ #tab-home:not(.hide){grid-template-areas:"ar ar ar" "cl cl cl" "ai gc tp" "ti gc tp" "ru ru rc";grid-template-rows:auto auto auto 92px auto;--tileh:76px}
  #tab-home>#rkTop,#tab-home>#gameCard,#tab-home>#aiCard{margin-bottom:16px}#tab-home>.tiles{margin-bottom:0}
  #tab-home .tiles{grid-auto-rows:auto}
  #tab-home .recent{align-self:start}#tab-home .recent h2{margin-top:0}
@@ -1618,7 +1618,7 @@ img,svg,a{-webkit-user-drag:none}
 #board.bt-b3 #wVig stop{stop-color:#2c4a5e}#board.bt-b3 rect[fill="#8a5a22"]{fill:#3b6480}
 html.xmas,html.xmas[data-theme]{--jade:#1f8a50}
 html.xmas .ltop{box-shadow:inset 0 3px 0 #c8323c}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden} /* 12/2: 카드·글자 뒤로(내용을 가리지 않게) */
 #snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:snowF linear infinite}
 @keyframes snowF{to{transform:translate3d(var(--dx,20px),105vh,0)}}
 @media (prefers-reduced-motion:reduce){#snow{display:none}}
@@ -1678,6 +1678,66 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 .admme{display:flex;flex-direction:column;gap:10px;text-align:left}.admme label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.admme label.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}.admme input[type=number]{font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}.admme small{font-size:12px;color:var(--mute)}
 
 .gtop.gtight .gmid .steps{display:none}.gtop.gtight2 .gmid .tn{display:none}
+
+/* ===== vs Claude: 먹빛 바탕 + 금박 한 가지. 카드는 밝은 테마에서도 어두운 그대로(도전 모드 표지) ===== */
+.clcard{--g1:#D6AD55;--g2:#F0D58A;--g3:#80662F;position:relative;isolation:isolate;overflow:hidden;padding:18px 16px 16px;color:#F3EBDD;background:radial-gradient(120% 110% at 86% 50%,#17403b 0%,#10221F 52%,#0b1715 100%);border:1px solid rgba(214,173,85,.45);box-shadow:inset 0 1px 0 rgba(240,213,138,.12),0 10px 26px rgba(0,0,0,.25)}
+.clcard .clart{position:absolute;right:-30px;top:50%;width:212px;height:212px;transform:translateY(-50%);pointer-events:none}
+.clbody{position:relative;max-width:64%}.clhd{min-width:0}
+.clt{margin:0;display:flex;align-items:baseline;gap:7px;font-size:34px;font-weight:800;line-height:1.04;letter-spacing:-.015em;white-space:nowrap}.clt .cln{background:linear-gradient(180deg,#F0D58A 10%,#D6AD55 70%,#C49A45 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.clt .vs{font-size:.46em;font-weight:700;letter-spacing:.02em;color:#F3EBDD;opacity:.72;transform:translateY(-.32em)}
+.cld{margin:7px 0 13px;font-size:13.5px;line-height:1.45;font-weight:700;color:rgba(243,235,221,.8);word-break:keep-all}
+.clf{display:flex;gap:18px;margin:0 0 14px;padding:0;list-style:none}.clf li{display:flex;flex-direction:column;gap:1px}
+.clf b{font-size:18px;font-weight:800;color:#F0D58A;line-height:1.1}.clf b small{font-size:.62em;font-weight:700;opacity:.7;margin-left:1px}.clf span{font-size:11.5px;font-weight:700;color:rgba(243,235,221,.58);white-space:nowrap}
+.clgo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#clCard .btn.clbtn{min-height:48px;padding:0 26px;border-radius:14px;color:#231806;background:#D6AD55;box-shadow:inset 0 1px 0 rgba(255,244,214,.55),inset 0 -2px 0 rgba(128,102,47,.45),0 6px 16px rgba(0,0,0,.25)}
+#clCard .btn.clbtn:active{background:#C49A45}#clCard .btn.clbtn:focus-visible{outline:3px solid #F0D58A;outline-offset:2px}
+.clrec{font-size:12.5px;font-weight:700;color:rgba(243,235,221,.66);white-space:nowrap}
+@media (max-width:360px){.clt{font-size:30px}.clbody{max-width:70%}.clcard .clart{right:-46px;opacity:.75}}
+/* 넓은 화면(가로 전체 배너): 제목 묶음 · 숫자 · 버튼을 한 줄로, 그림은 오른쪽 */
+@media (min-width:700px){#clCard{padding:20px 24px;min-height:132px;display:flex;align-items:center}#clCard .clbody{max-width:none;flex:1;display:flex;align-items:center;gap:36px;padding-right:200px}
+ #clCard .clhd{flex:0 1 auto}#clCard .cld{margin:6px 0 0}#clCard .clf{margin:0}#clCard .clgo{margin-left:auto}#clCard .clart{right:8px;width:230px;height:230px}#clCard .clt{font-size:38px}}
+@media (min-width:700px) and (max-width:900px){#clCard .clf{display:none}}
+.clt .hj{font-size:.36em;font-weight:700;letter-spacing:.12em;color:#C9A55A;opacity:.8;transform:translateY(-.5em)}
+/* 시작 연출 */
+#clIntro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:radial-gradient(75% 55% at 50% 44%,#123733 0%,#08100f 72%);cursor:pointer;animation:clFade .3s ease both}
+#clIntro.out{animation:clOut .45s ease forwards}
+#clIntro .clin{display:flex;flex-direction:column;align-items:center;text-align:center}
+#clIntro .clart{width:min(68vw,300px);height:auto}
+#clIntro .clgh{transform-box:fill-box;transform-origin:center;animation:clGh 1.05s cubic-bezier(.2,.75,.25,1) both}
+#clIntro .clme{transform-box:fill-box;transform-origin:center;animation:clPop .5s .55s cubic-bezier(.3,1.5,.5,1) both}
+#clIntro .clring{stroke-dasharray:188.5;stroke-dashoffset:188.5;animation:clDraw .8s .75s ease-out forwards}
+#clIntro .clring2{opacity:0;animation:clFade .6s 1s ease forwards}
+#clIntro .clt{font-size:clamp(40px,12vw,64px);margin-top:6px;animation:clRise .7s 1.05s cubic-bezier(.2,.8,.2,1) both}
+#clIntro p{margin:10px 0 0;font-size:14px;font-weight:700;color:rgba(243,235,221,.82);animation:clFade .5s 1.45s ease both}
+@keyframes clGh{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}to{opacity:1;transform:none}}
+@keyframes clPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes clDraw{to{stroke-dashoffset:0}}
+@keyframes clRise{from{opacity:0;transform:translateY(14px) scale(.96);letter-spacing:.06em}to{opacity:1;transform:none}}
+@keyframes clFade{from{opacity:0}to{opacity:1}}@keyframes clOut{to{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#clIntro,#clIntro *{animation:none!important}#clIntro .clring{stroke-dashoffset:0}#clIntro .clring2{opacity:.35}}
+/* 대국 중 승률 */
+.tag.clwp{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0 8px;background:rgba(214,173,85,.14);color:#E3BF6A;white-space:nowrap}.tag.clwp .l{font-size:11.5px;font-weight:700;opacity:.85}
+.tag.clwp .m{display:inline-block;width:30px;height:5px;border-radius:3px;background:rgba(226,182,94,.22);overflow:hidden}.tag.clwp .m i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#C08A35,#F3D58A);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.tag.clwp b{font-size:14px;font-weight:800;color:#F0D58A}.tag.clwp em{font-style:normal;font-size:11px;font-weight:800}.tag.clwp em.up{color:#E3BF6A}.tag.clwp em.dn{color:#7FA7A2}
+:root[data-theme=light] .tag.clwp{background:#F6ECD3;color:#7A5714}:root[data-theme=light] .tag.clwp b{color:#6B4C10}:root[data-theme=light] .tag.clwp em.dn{color:#4F716D}:root[data-theme=light] .tag.clwp .m{background:#EAD9AE}:root[data-theme=light] .tag.clwp em.up{color:#7A5714}
+.tag.clthink{display:inline-flex;align-items:center;gap:5px}.cldots{display:inline-flex;gap:2px}.cldots b{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.3;animation:clDot 1.2s infinite}.cldots b:nth-child(2){animation-delay:.2s}.cldots b:nth-child(3){animation-delay:.4s}
+@keyframes clDot{0%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cldots b{animation:none;opacity:.7}}
+.clgauge{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:rgba(226,182,94,.16);overflow:hidden;pointer-events:none}.clgauge i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#B98A34,#F3D58A);box-shadow:0 0 8px rgba(243,213,138,.55);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light] .clgauge{background:#EFE3C4}
+.pp.clpp{display:flex;align-items:baseline;gap:4px;white-space:nowrap}.pp.clpp small{font-size:11.5px;font-weight:700;color:#C9A55A;letter-spacing:0}.pp.clpp b{font-size:1em;font-weight:800;color:#F0D58A}.pp.clpp em{font-style:normal;font-size:11px;font-weight:800}.pp.clpp em.up{color:#E3BF6A}.pp.clpp em.dn{color:#7FA7A2}
+:root[data-theme=light] .pp.clpp small{color:#8A6420}:root[data-theme=light] .pp.clpp b{color:#6B4C10}:root[data-theme=light] .pp.clpp em.up{color:#7A5714}:root[data-theme=light] .pp.clpp em.dn{color:#4F716D}
+/* 끝난 화면 승률 흐름 */
+.clov{margin:4px 0 12px;padding:12px 12px 10px;border-radius:14px;background:color-mix(in srgb,#E2B65E 9%,var(--soft));color:var(--ink)}
+.clov .clh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.clov .clh b{font-size:14px;font-weight:800}.clov .clh span{font-size:12px;color:var(--mute);white-space:nowrap}
+.clov .clch{display:block;width:100%;height:96px;color:var(--mute)}.clov .clax{position:relative;display:flex;justify-content:space-between;margin-top:3px;font-size:11px;font-weight:700;color:var(--mute)}.clov .clax .pk{position:absolute;top:0;transform:translateX(-50%);color:#B98A34;white-space:nowrap}:root:not([data-theme=light]) .clov .clax .pk{color:#E3BF6A}
+.clov .clm{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12px;color:var(--mute)}.clov .clm b{color:var(--ink);font-weight:800}
+.clock{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:14px;border:1px solid rgba(214,173,85,.38);background:rgba(214,173,85,.08);color:#E3C47E;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}.clock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.clfirst{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px;padding:12px 14px;border-radius:14px;background:linear-gradient(100deg,#2a2311,#3a2f12);border:1px solid rgba(214,173,85,.55);color:#F0D58A}.clfirst>b{font-size:15px;font-weight:800}.clfirst span{font-size:13px;font-weight:700;white-space:nowrap}.clfirst span b{font-size:20px;font-weight:800;margin-left:4px}
+:root[data-theme=light] .clfirst{background:linear-gradient(100deg,#FBF1D6,#F3E2B4);color:#6B4C10}
+/* 복기 수읽기 */
+.clrv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,#E2B65E 9%,var(--soft));font-size:12.5px;color:var(--mute)}
+.clrv>b{color:#B98A34;font-weight:800}:root:not([data-theme=light]) .clrv>b{color:#E9C677}.clrv span b{color:var(--ink);font-weight:800}.clrv small{font-size:11.5px;margin-left:2px}
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" media="print" onload="this.media='all'">
@@ -1708,6 +1768,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 
  <div class="tab" id="tab-home">
   <div class="htop" id="hTop"><div id="aiResume" class="hide"></div></div>
+  <div class="card clcard" id="clCard"></div>
   <div class="card" id="aiCard">
    <div class="chead"><h2><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01"/></svg>AI 대국</h2><span id="aiRec"></span></div>
    <div class="seg" id="levels"></div><p class="lvline" id="lvLine"></p>
@@ -1987,7 +2048,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.113';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.114';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2141,7 +2202,7 @@ function fiveLines(bd,col){const out=[];for(const [dr,dc] of DIRS)for(let r=0;r<
 // 상대 칩 계산 도움(11/27): 랭크 점수 1300(플래티넘) 미만이면 상대 남은 칩의 '예상 범위'를 계산해 보여 줌(대국 중인 본인 화면만)
 //  상대 수입(턴마다 10) − 확실히 쓴 칩: 내가 이긴 칸은 상대가 최소 1, 상대가 이긴 칸은 내 칩 이상(상대가 선 플레이어면 +1)
 const CNT_MAX_R=1300;
-function cntOn(){try{if(UI.mode==='tut'||UI.review)return false;if(UI.mode==='local'&&L.s&&L.s.ai==='ultimate'&&!L.s.bot)return false;/* Ultimate AI 대국은 도움 없음(랭크 상대는 실력이 드러나지 않게 그대로) */const P=rkP(SEAT);return !(P&&P.r>=CNT_MAX_R)}catch(e){return false}}
+function cntOn(){try{if(UI.mode==='tut'||UI.review)return false;if(UI.mode==='local'&&L.s&&(L.s.ai==='ultimate'||L.s.ai==='claude')&&!L.s.bot)return false;/* Ultimate AI 대국은 도움 없음(랭크 상대는 실력이 드러나지 않게 그대로) */const P=rkP(SEAT);return !(P&&P.r>=CNT_MAX_R)}catch(e){return false}}
 // 범위 [작은 쪽, 큰 쪽]: 턴마다 +10. 큰 쪽은 '확실히 쓴 칩'만큼, 작은 쪽은 '쓸 수 있었던 최대'만큼 뺌
 //  내가 이긴 칸: 상대 칩 1 ~ (상대가 선이면 내 칩, 후면 내 칩−1) / 상대가 이긴 칸: (상대가 선이면 내 칩+1, 후면 내 칩) ~ 제한 없음
 function cntRange(vs,opp){if(!vs||!vs.me||!opp||opp===vs.me||!cntOn())return null;const me=vs.me;let lo=0,hi=0,n=0;
@@ -2841,6 +2902,288 @@ function aiSim(seed,lvA,lvB,maxT){const bd=emptyBoard(),lv={A:lvA,B:lvB},col={A:
   const fA=fiveLines(bd,1).length,fB=fiveLines(bd,2).length;if(fA||fB)return{first,H,winner:fA>fB?'A':fB>fA?'B':hu,reason:fA&&fB?'동시 오목':'오목'}}
  return{first,H,winner:null,reason:'최대 턴 도달'}}
 // ===== AI END =====
+// ===== CLAUDE AI START (vs Claude · 2026-12-02 밤샘 자기 대국으로 만든 V9. 전용 일꾼(CLW)에서만 돌림) =====
+// 상대(사람)의 칩·베팅은 받지 않음. 입력은 판·지정 칸·턴·내 칩·내 베팅·칸별 승패(공개 정보)뿐.
+// 상대 예측: '그림자'(Ultimate형·V2~V8형 봇을 임의 씨앗으로 돌린 것)들이 결과와 맞는 정도로 살아남음(입자 필터)
+// 판단: 베팅 후보마다 '예측한 상대 베팅 → 결과 → 그 상태의 승률(학습한 승률 모델)' 평균이 가장 높은 것
+// 원본: eval/vsme/clbot.js · vnet.js · versions.js (tools/claude_port.js로 옮김)
+const CLAI=(()=>{
+const N=19,DIRS=[[0,1],[1,0],[1,1],[1,-1]],HID=32,NB=16,NC=3;
+const NW={"vnet_5b.json":{"W1":[[0.172277,-0.549354,-0.260936,-0.501293,0.169465,-0.845693,-1.25395,0.620256,0.721094,0.654102,0.31899,-0.239586,0.384482,0.519577,0.389658,-0.0457328,-1.10069,1.63677,-0.236504],[-0.0337007,0.488442,0.376194,-1.08794,0.177529,-1.06816,-0.931645,-0.111241,0.258746,0.721729,0.112533,0.192426,-1.52506,0.290196,0.161848,0.753578,-0.376816,-1.77276,0.286258],[-0.0878651,-0.475073,-1.54671,1.52455,-0.366511,0.609112,0.00880349,-0.260573,0.27864,0.488756,0.120936,-0.463192,0.156099,0.298044,-1.20625,-2.11152,0.508226,1.66083,0.404535],[-0.745704,0.18641,-0.40575,1.50903,0.667455,-0.00484545,0.314193,0.570021,-0.464668,0.206234,0.0440451,-0.250725,0.158713,0.196952,-0.419846,-0.124529,-0.0822552,1.16437,0.133273],[-0.00566036,-0.311622,-0.0660185,-0.984362,-0.314089,-0.686856,0.776809,-0.389318,0.77818,0.40411,0.942525,-1.38605,0.727711,0.290618,0.0986145,0.423516,0.775618,-0.600161,0.267581],[0.0375351,-0.271665,0.206966,-0.0885031,-0.252438,0.0473722,0.519916,0.249356,0.381106,-1.63484,0.437058,0.258757,0.101647,0.0548884,0.420883,-0.0714303,-1.91892,1.68434,0.0400578],[-0.0350261,0.770247,-0.244808,0.0776769,-0.187119,0.227367,-0.100946,0.210339,-0.310604,-0.110223,-0.333426,0.156433,-0.43113,-0.49799,-0.857379,0.182626,-0.580381,2.36648,-0.793987],[-6.62425e-317,-7.30436e-317,-2.55535e-316,4.63318e-317,3.82363e-316,-3.65099e-316,-7.77913e-317,-1.24863e-316,-7.3551e-317,1.14217e-316,-1.37731e-316,-3.86768e-316,-1.85497e-316,-3.03604e-316,1.59091e-316,-7.11529e-317,-3.46453e-317,7.77202e-317,2.89997e-317],[-3.99902e-317,-7.61556e-317,-1.60245e-317,1.22222e-317,-3.07925e-316,-1.19564e-316,1.81487e-317,-2.55386e-316,4.85036e-317,2.95462e-317,1.98899e-316,6.12431e-317,-7.82742e-317,1.66059e-316,-2.13018e-316,1.81342e-316,1.95795e-316,-1.73113e-316,2.97944e-316],[-1.64251e-317,-1.52588e-316,4.87996e-316,-7.30828e-316,-1.21072e-316,-4.60687e-317,-2.29284e-316,-1.58024e-316,1.85818e-316,3.14862e-317,2.33637e-316,-2.06152e-317,-2.00496e-316,-2.38949e-316,-1.10008e-316,-2.65953e-316,1.69445e-316,1.88363e-316,1.58542e-316],[0.274444,0.12441,0.103092,-2.17324,0.337372,-0.580609,-0.0297803,-1.92754,-0.202813,-0.3039,0.225409,-0.551936,-0.5083,-0.128017,-0.0953292,0.117245,-3.90062,1.21011,-0.129389],[-0.303462,0.0185853,0.140208,-0.0668059,-0.295035,-0.614402,-0.619156,0.320272,-0.116977,0.561308,0.434693,0.422038,1.04303,0.450161,-0.38568,0.311921,-1.60188,2.30091,-0.443539],[-0.186895,-1.18898,-0.731449,1.50632,0.138524,0.00847233,0.342565,-0.230568,0.469885,0.112914,0.312795,0.466027,0.0644745,0.282651,0.662278,0.439996,1.53997,-1.53568,0.109714],[-0.15402,-1.24989,-1.61951,1.52243,0.578413,-1.15779,1.35604,-2.06703,-0.251329,0.411669,-0.226523,-0.32127,0.236624,-0.340552,-1.02612,0.0214246,-2.02149,1.76888,0.566531],[0.154478,0.480114,0.20844,-0.502999,-0.22148,-0.170216,-0.262218,1.48356,0.642716,-0.00130824,-0.59182,0.409394,-1.17323,0.156929,0.171729,0.0708637,1.03176,0.950769,0.297499],[-0.158989,-0.0032843,-1.34178,1.28283,0.35641,0.964078,0.181347,-0.166076,-1.70064,0.182414,0.067807,-0.400691,-0.754277,-0.385428,-0.499446,0.702375,0.99318,-0.683013,0.116639],[0.207658,-0.29364,-0.0658303,0.221503,0.131162,-1.10145,-1.12698,0.297468,1.05223,0.539176,0.410782,-0.252922,0.0273186,0.447822,0.424057,0.0626646,-0.274907,1.28202,-0.385242],[0.609189,-0.577968,-0.383985,1.76045,-0.221686,-0.534628,-0.487281,0.0397321,-0.144566,0.184704,0.12556,0.404005,0.82602,0.56259,0.410362,-0.31208,0.375421,-1.65917,0.0339048],[-0.782015,-0.99968,-1.1192,1.94696,0.275684,-1.07434,-1.08695,0.583761,0.494841,0.717759,0.283129,0.420695,1.0315,-0.585874,0.539745,0.624305,-1.01513,-0.0613058,-0.911604],[0.0431105,-1.05399,-0.711172,-0.0973489,0.466222,0.47538,0.579398,-1.56966,-1.50797,-0.168754,0.369742,0.371871,0.0700011,0.411632,0.108486,-0.218984,-1.54446,0.0829584,0.182102],[-0.160634,0.134436,-0.478132,0.384658,0.202178,-0.0584051,-0.550078,0.439764,0.25483,0.190232,0.0292742,-0.193978,-0.139262,-0.0672628,-0.274702,0.0172341,-5.62057,-1.35748,1.02913],[1.03958,0.395279,-0.362804,0.748408,-0.536422,0.131138,-1.18282,0.653653,-0.115468,0.0478682,-0.602404,0.166825,0.291775,-0.145037,-0.00919769,-0.133395,-2.17114,0.352182,0.237967],[1.58392e-316,3.97727e-316,4.05295e-316,-7.30242e-316,1.89633e-316,4.03486e-316,-2.05733e-316,-1.00093e-317,-8.20152e-317,1.80732e-317,2.07095e-316,-3.08432e-316,-2.84892e-316,-1.70209e-316,2.64035e-316,-4.88865e-318,7.45968e-316,-1.92447e-317,5.93487e-316],[0.708801,0.226197,0.329299,0.774371,-0.371526,0.335454,-0.35196,1.18977,0.0175248,-0.579317,-0.262674,0.106422,0.144538,-0.504734,-0.115826,0.00288314,-1.22409,0.116326,0.188281],[-0.00549453,-0.0336046,1.0025,1.03751,-1.36367,-0.121199,0.883892,-0.7905,-0.452625,-0.937102,-0.558123,0.490944,0.166502,0.356415,-0.354352,-0.372736,-0.0794338,1.32925,0.326074],[-0.208155,0.47016,-0.0064626,-0.43678,0.161713,0.0777572,-0.33634,-0.0452664,0.662291,0.185567,-0.590113,0.31205,0.450245,-1.70157,0.284459,0.291758,-2.05154,1.46637,-0.459418],[0.664913,-0.3532,1.09171,-0.0652661,-0.293315,-0.964303,-1.11027,0.475876,-1.15777,-0.32266,-0.109168,0.915947,-0.141185,-0.426788,0.29625,0.148824,-1.28589,-0.363399,0.532455],[0.259544,-0.647149,-0.268131,0.00765052,0.457741,-0.11013,0.228251,-0.429343,0.0525615,0.22496,0.405822,-0.326536,0.442134,-0.0894192,-0.335508,-0.0786815,-0.68048,-0.375281,-0.182952],[-0.661048,0.366674,-0.523004,0.35418,0.658724,-0.22488,0.0010602,-0.710074,0.270874,0.535744,-0.475569,-0.149304,0.467734,0.288778,-0.313667,-0.519708,0.758429,0.276995,0.471601],[1.28905e-316,-4.39712e-317,6.29261e-317,-3.19937e-317,-1.58204e-317,1.42145e-316,6.14881e-317,4.05117e-316,-7.22514e-317,4.43848e-317,1.76569e-316,-2.34719e-316,-2.95408e-316,-3.89779e-316,7.51554e-316,6.33134e-317,-1.20869e-316,2.01139e-316,8.65949e-317],[-0.377469,0.0859601,-0.431927,0.399823,0.808753,-0.124529,0.0887957,-0.318808,0.560559,-0.0795826,-0.0917642,-0.391028,-0.03747,0.130748,-0.766814,0.081732,-0.796955,0.290737,0.387241],[0.430955,0.000446107,-1.54761,0.375497,0.0944904,-0.27377,-0.395739,2.29337,0.0458535,-0.164185,0.00431686,0.440412,0.15023,-0.364245,-0.0269998,0.190747,-1.88001,0.385144,0.180919]],"b1":[0.513346,0.519777,-0.227293,-0.158233,0.544639,0.180413,-0.421459,-0.0213619,-0.0171364,-0.0235567,-0.289079,0.47326,0.549952,-0.32183,-0.0145812,-0.307395,0.483672,0.412353,0.625893,0.248938,-0.117486,-0.0794254,-0.0219899,-0.324248,-0.21718,0.248976,0.259896,0.0847005,0.028693,-0.0254104,-0.145133,0.0782395],"W2":[-0.984153,0.953395,1.4581,-0.732353,1.06462,-0.47476,1.71366,2.78749e-316,-1.13314e-316,-2.96145e-316,1.60851,-1.86806,0.910774,2.72436,0.353084,-0.824182,-0.680153,0.719923,1.88007,-0.874182,-2.37659,1.31263,-2.16064e-316,0.540681,-1.75406,-0.866411,-1.11885,-0.111535,-0.586784,-1.69703e-316,-0.276639,-0.704307],"b2":0.290718},"vnet_6.json":{"W1":[[0.146053,-0.456299,-0.202679,-0.194593,0.134475,-0.595318,-1.20103,0.598046,0.566435,0.344177,0.244776,-0.0414339,0.299005,0.402391,0.242054,-0.0103902,-1.00686,1.26289,-0.0687204],[0.00812369,-0.189445,-0.109874,0.115268,-0.143796,0.0376263,-0.0491839,0.419357,0.29542,0.17353,0.230896,0.229933,0.398546,0.377201,0.40989,-0.0149089,-0.72871,-4.22124,-0.949183],[-0.249595,-0.995186,-0.504818,1.14236,-0.140168,0.0429443,0.220254,-0.321368,-0.0317319,0.358003,0.482894,-0.473956,0.398988,0.300252,-0.883155,-0.960383,0.883234,0.760162,0.510078],[-0.470269,-0.115263,-0.0620436,0.61325,0.471621,-0.121093,0.365057,-0.0805319,-0.0216087,0.369126,0.0670633,-0.554733,0.18417,-0.0028578,-0.184759,0.336253,0.142312,0.180122,-0.141474],[-0.594258,-0.566482,-0.315825,0.601048,-0.103932,-0.239437,0.527655,-0.310715,1.21818,0.306027,0.203592,-0.372768,-0.200315,0.0623385,-0.213569,0.671537,0.849336,-1.00629,0.221059],[-0.347641,0.0684955,-0.00962536,0.314194,0.193865,0.0457707,-0.0626478,-0.0521346,0.358495,0.19695,0.102487,-0.185883,0.0556657,-0.11765,-0.0503993,0.20068,-4.40115,-0.850917,0.607535],[-0.394488,-0.68516,-1.25987,-2.81729,-0.060975,-0.5084,0.0925848,1.06682,0.994337,0.209771,-0.168725,0.356403,0.874641,0.15702,-0.199649,-0.927436,-0.276611,0.553663,0.368],[2.31339e-210,7.86039e-226,1.66631e-235,4.06237e-235,-1.80651e-204,5.11239e-228,7.0925e-237,-1.49115e-236,-2.67111e-236,6.02698e-236,-7.09819e-230,7.34324e-234,5.26395e-235,-2.14596e-236,-7.9706e-230,7.78652e-234,1.74577e-235,1.12517e-234,-1.32747e-228],[2.23485e-231,-4.01563e-234,4.50269e-235,7.405e-236,-7.61572e-231,-1.48817e-235,-1.85589e-236,-2.4668e-236,3.45387e-237,5.12263e-237,8.03465e-234,-4.38519e-236,2.31706e-237,-1.63701e-238,-3.38327e-232,-4.28325e-237,-1.54053e-235,2.02563e-236,3.13211e-233],[-1.4849e-132,1.84184e-175,-2.32347e-213,2.53794e-232,-1.37469e-134,-3.67353e-175,3.36886e-220,-9.16286e-234,-1.67406e-231,-4.36623e-196,-2.44718e-194,-7.04037e-184,-4.73954e-216,3.84489e-175,9.74579e-204,3.62583e-179,4.29499e-196,-3.12741e-213,-6.84226e-173],[-0.278549,-0.00740658,-0.0408783,0.171022,0.174686,0.0932868,0.034744,-0.217952,-0.0654286,0.0345703,0.0014825,-0.264903,0.0344821,-0.016971,-0.0663865,-0.0502118,-0.132527,-0.164023,0.0180464],[-0.149714,0.0683656,-0.16115,0.336312,-0.255569,-0.610396,-0.591709,0.0953803,0.316486,0.451688,0.343793,0.181686,0.872614,0.609745,-0.182635,0.127074,-0.493035,1.14975,-0.187165],[0.0104652,-0.840674,-0.696408,0.536182,0.140673,-0.258087,0.0664968,-0.108494,0.316771,0.152788,0.301081,0.165689,0.54209,0.259532,0.349252,0.177633,1.45667,-1.07462,0.139961],[0.0246565,-0.0985153,-0.295363,0.333189,-0.116842,0.0272151,-0.0606537,0.547517,0.141926,-0.0131609,0.0799737,0.0280693,-0.0971986,-0.0743334,0.206908,0.188646,-0.748407,0.160664,-0.0604658],[0.0554266,0.301565,0.545206,-0.125295,-0.137874,-0.233025,-0.461994,1.06137,0.433625,0.0859477,-0.131351,0.275608,-0.650568,0.171566,0.25696,-0.104388,0.0885194,-0.0889444,-0.105623],[-0.326665,0.0235353,-0.359154,0.356008,0.31616,0.322326,0.485187,-0.28008,0.185957,0.301121,0.0601654,-0.191661,0.206954,-0.139766,-0.110782,0.526138,-0.0133428,-0.952408,-0.157721],[-0.332199,0.00340616,-0.242294,0.336347,0.377256,0.0102116,0.088455,-0.0943367,0.252784,0.215692,-0.0405031,-0.550971,-0.156,0.052409,-0.135352,-0.0945966,0.320345,0.0623531,0.0619249],[0.586466,0.388631,0.300352,-0.556045,-0.290418,-0.412657,-0.738386,0.0592541,0.198961,-0.0176133,0.0693854,-0.0222508,0.151707,0.00680851,0.292955,0.142259,-0.809721,-1.12521,0.308321],[0.0540839,-0.124381,-0.75895,0.750845,0.357306,-0.484806,0.316385,-2.33547,0.183111,0.160547,0.391381,-0.527136,0.167313,-0.117267,-0.255312,0.476198,-1.50109,-0.238729,-1.03677],[-0.0712857,-0.515869,-0.74993,0.129404,0.328766,0.62244,0.33235,-0.6674,-0.0289059,-0.0689214,0.376407,0.186255,-0.0860304,0.250949,0.137891,0.0622639,-1.64433,-0.667823,0.0355846],[-0.495716,-0.222869,0.0493064,-0.724272,0.243473,0.0186237,-0.327113,0.546917,0.166696,0.454419,-0.35721,0.178582,0.608467,0.19646,-0.204861,-0.446819,-1.7603,0.46399,-0.271166],[0.629816,0.361197,0.309547,0.0606875,-0.33145,0.0227174,-0.765595,0.385825,-0.0123022,0.0178319,-0.471365,-0.0570544,0.418946,-0.0113673,-0.275861,-0.15099,-1.302,0.259696,0.386042],[0.0475386,-0.269694,-0.435266,0.0480062,0.11165,-0.102827,-0.512545,1.19049,0.509372,0.12729,0.302752,0.0228667,0.249894,0.180639,0.348764,0.015157,-1.47023,0.0372557,-0.356704],[0.487768,0.327195,0.404323,0.00639848,-0.111906,0.0905889,-0.144927,0.545616,0.279869,-0.0216982,-0.175986,-0.0243686,-0.014176,-0.184751,0.0643622,0.354939,-0.0174831,0.317938,-0.159151],[0.397727,0.357262,0.482498,-0.0164629,-0.00783353,-0.206336,-0.0667026,0.65376,0.276348,0.0521448,0.00764476,0.168177,0.0400658,-0.239077,-0.102132,0.101963,-0.0153644,0.367367,0.0995785],[-0.0364172,0.15639,0.177412,-0.2589,-0.167395,-0.232626,-0.409393,0.550833,-0.0581251,0.117066,-0.102429,0.283176,0.421735,-0.825344,0.302341,-0.0272992,-1.0997,1.29546,-0.120579],[0.353901,-0.120463,0.487617,-0.489653,-0.0931598,-0.707888,-0.63418,0.717724,0.0357057,-0.132536,-0.281469,0.559892,0.323137,-0.289648,0.000229121,0.0934681,-0.748212,0.993628,0.138473],[-0.0678531,-0.568582,-0.236977,0.444064,0.22802,0.0926738,0.191127,0.280084,0.38336,0.195532,0.707538,-0.451326,-0.178205,0.0512211,-0.254973,0.297067,-1.06582,-0.339907,-0.19676],[-0.507231,-0.0607368,-0.354649,0.696308,0.28968,0.149418,0.294564,-0.170076,-0.250146,0.422899,0.201041,-0.294483,0.278665,-0.0513037,-0.350452,0.153916,0.421517,0.295599,0.0917514],[4.95469e-150,5.71569e-161,7.43364e-176,2.63928e-201,-8.46315e-178,8.79418e-236,2.00345e-236,-3.15221e-237,6.64692e-163,1.04282e-236,-2.34159e-236,1.96615e-235,2.80239e-236,-2.76934e-235,-9.59042e-236,-1.14719e-163,3.37291e-226,-2.74826e-202,-1.50144e-163],[-0.496268,0.122726,-0.314481,0.647258,0.800318,0.15447,0.452775,-0.44444,0.373051,0.117514,-0.108888,-0.666113,0.205936,-0.151904,-0.264191,-0.0838805,0.26368,0.323329,-0.362216],[0.279344,-0.465875,-1.15544,0.742745,0.0811776,-0.471574,-0.408895,-0.352173,0.369185,0.385015,0.301687,0.0440621,0.470787,0.246609,0.230506,-0.232462,0.9286,-1.3533,0.20998]],"b1":[0.39164,0.337455,-0.0433163,0.0599752,0.38646,-0.00207355,0.292767,-0.019677,-0.0163875,-0.031938,-0.135892,0.369223,0.323355,0.0505553,0.0477679,0.100357,-0.13419,0.144492,0.0869289,0.206881,0.169884,-0.121841,0.361518,0.0674112,0.105992,0.105776,0.219427,0.264368,0.0443456,-0.0227785,-0.151992,0.279382],"W2":[-0.944575,2.1994,1.6555,-0.375361,2.05011,-1.90069,-1.35686,-4.67238e-194,3.14982e-235,2.94762e-166,-0.0265078,-0.923884,0.7344,-0.0412611,0.165263,-0.307361,-0.119026,0.570935,1.42286,-0.971674,-1.15515,0.698174,-0.616192,0.197361,0.163041,-0.571598,-0.782662,-0.502241,-0.463296,6.68264e-189,-0.7334,0.68839],"b2":0.213176},"vnet_7.json":{"W1":[[0.165359,-0.311906,-0.215139,-0.072093,0.261944,-0.522755,-1.45641,0.0690688,0.266598,0.282044,0.0981486,0.0917107,0.194202,0.346625,0.35464,-0.161097,-0.711306,1.26083,-0.161947],[-0.438748,-0.195854,-0.397838,1.52821,0.335503,-0.522744,-0.217135,-0.666988,0.283948,0.315821,0.0169126,0.220657,0.304564,-0.109576,0.35447,0.278036,1.22665,-1.30896,-0.297475],[-0.314063,-0.659542,-0.72868,1.0213,-0.195625,0.117108,-0.142332,-0.0607071,0.428739,0.28804,0.387279,-0.547469,0.183784,0.510456,-0.837991,-1.24318,0.725728,1.15424,0.502772],[3.93041e-62,-1.26267e-108,7.51721e-281,6.34846e-280,9.15997e-57,-4.63165e-98,2.71248e-174,6.12087e-191,-4.5927e-281,5.77528e-281,-2.68628e-70,-1.1433e-141,1.27564e-281,-3.01767e-154,-1.82563e-69,2.46205e-280,3.35503e-151,1.17324e-165,-3.29288e-161],[-3.83931e-108,4.38059e-155,1.73931e-155,2.81866e-281,1.20965e-67,3.11456e-127,2.0055e-127,-1.63425e-148,2.15583e-280,-3.60204e-120,-9.62222e-280,9.95831e-89,3.5924e-280,-8.03594e-103,1.07256e-280,7.78427e-98,2.65029e-147,-1.82964e-149,8.42839e-119],[-0.40855,-0.316075,-0.323596,0.110994,0.412678,0.166449,-0.177981,-0.0985518,0.341979,0.466046,0.371221,-0.501645,0.330921,0.312358,0.276031,-0.391566,-1.41743,-0.344365,-0.349539],[0.136191,-0.022174,-1.32071,-1.44094,0.182162,-0.214652,-0.673667,-0.201454,-0.171284,0.186304,0.40955,-1.02627,0.455809,-0.836954,0.0923277,-0.236951,1.127,0.0595085,0.0582744],[-8.26537e-279,-1.78075e-279,-1.35628e-279,-3.97618e-279,-1.00881e-275,-4.22944e-279,7.33178e-281,-4.11161e-280,-7.01939e-281,2.27576e-279,-4.08698e-280,1.45181e-279,4.03225e-279,-2.20938e-279,-9.61068e-280,-2.47305e-280,-3.60295e-279,8.24599e-280,-5.47701e-278],[0.382451,0.806515,0.388271,-0.130614,-0.487832,-0.182263,-0.77964,0.711797,-1.66284,0.24643,0.0423842,-0.233609,-1.47969,0.00880468,0.458314,-0.795337,-0.944608,0.123755,0.0866083],[1.12691e-214,-4.64961e-243,5.86723e-253,1.26929e-271,6.32574e-231,-1.32233e-252,1.51819e-263,7.93549e-278,-3.0657e-251,2.3799e-262,1.22958e-249,-6.82796e-254,4.35851e-264,2.20586e-274,3.89818e-273,-5.48769e-274,1.65837e-263,3.3931e-278,-3.61295e-273],[-0.36004,0.0834386,-0.200485,0.14728,0.397525,-0.249474,-0.306331,-0.697791,0.524075,0.105489,-0.00768248,-0.459653,0.44869,0.156715,0.209811,-0.341731,0.104627,0.281095,-0.510758],[-0.0925068,0.108688,-0.295311,-0.125154,-0.175794,-0.554674,-1.01631,0.615632,0.363328,0.369621,0.393617,0.248575,0.597746,0.48927,0.543445,-0.100642,-0.644355,1.32224,-0.214334],[0.0556949,-0.817971,-0.958974,0.930944,-0.0143633,-0.134896,-0.120901,-0.174065,0.595145,0.171075,0.16047,0.198607,0.306294,0.42394,0.284007,0.250659,1.58608,-1.51614,0.388772],[0.018031,-0.263765,-0.971001,-0.826935,0.0193948,-0.684716,0.399891,1.41582,0.529767,0.00860685,-0.25362,0.435449,0.970925,0.303908,-0.37585,-0.0120377,-1.64703,-0.248741,-0.554279],[0.267195,0.316951,0.510144,-0.160135,-0.181469,-0.0965546,-0.413228,1.18591,0.719461,0.065861,-0.278348,0.20045,-0.452157,-0.0676529,-0.0523535,0.233859,0.335079,0.177181,-0.0380325],[-0.281613,-0.320646,-0.763541,0.552712,-0.0296633,0.702712,0.206268,0.1205,-0.435191,0.521607,0.0258818,0.00902498,-0.148908,-0.0661676,0.156835,0.49641,-0.876767,-0.438944,-0.328399],[-0.237496,-0.0485112,-0.611436,0.761877,0.445258,0.304816,-0.0706486,-0.38386,-0.199917,0.138323,-0.0849143,-0.0940911,-0.174213,-0.142368,-0.163402,0.0444507,1.22855,0.148599,-0.152384],[0.4589,0.0835526,0.308524,-0.597314,-0.241183,-0.375611,-0.47183,0.171837,0.714818,-0.0308862,-0.121332,0.305366,0.133359,0.11878,0.327703,0.377617,-0.455379,-1.3993,0.189086],[0.0597962,-0.209474,-0.553428,0.511869,-0.0956471,-0.00890768,-0.274491,0.253771,0.283613,0.293475,0.239736,0.0685787,0.684393,0.360289,0.200397,0.0117351,-2.48271,-3.89355,-1.3702],[-0.408964,-0.232877,-0.484376,0.698741,0.27111,0.647863,0.514864,-0.393537,0.20686,-0.117076,0.425408,-0.0796935,0.0359738,0.0479417,0.0897019,0.00978952,-2.07865,-0.455571,0.2805],[-0.381553,0.0944965,-0.318911,0.137567,0.25348,0.0782086,-0.297231,0.780908,0.481046,0.501277,0.111854,-0.181038,-0.0131989,0.0434078,-0.0925198,0.176309,-3.49159,-0.882315,0.189018],[0.707469,0.205884,0.209726,0.0830444,-0.392775,0.158135,-0.478274,0.275764,0.508668,-0.191656,-0.482878,-0.0668796,0.251736,-0.0364963,-0.22702,-0.0536251,-1.24389,-0.0344104,0.304338],[2.32933e-279,-2.7045e-280,9.6406e-281,-9.40411e-280,-5.11633e-273,-4.64292e-279,6.82993e-279,2.32942e-280,-3.96802e-281,2.64413e-279,-9.00756e-280,4.42133e-275,-6.86486e-282,7.12214e-276,-2.43119e-280,-4.47835e-280,8.64436e-280,1.58997e-280,-2.71688e-275],[0.528004,0.222404,0.273746,0.0217136,-0.297145,0.133351,-0.182668,0.660124,0.627139,-0.223282,-0.407602,0.0184644,-0.0302186,-0.170318,-0.340144,0.471683,0.0261299,0.091109,-0.145815],[0.340688,0.213355,0.253891,-0.0986324,-0.109983,-0.173115,0.0547729,0.612726,0.54951,-0.162813,-0.0225032,0.213061,-0.120787,-0.147339,-0.227454,0.153867,-0.00825452,0.132139,0.0505552],[0.0230784,0.17534,0.438031,-0.149842,-0.0350093,-0.700653,-0.500314,0.6155,0.0371417,0.14162,-0.279302,0.317464,0.720072,-0.87836,0.25346,-0.0907258,-0.972107,1.38661,-0.24116],[0.409204,-0.210098,0.0224964,-0.267825,-0.131524,-0.156148,-0.89675,0.824056,-0.542521,-0.441852,-0.213138,0.60646,-0.287573,-0.201334,-0.106748,0.204513,-1.17233,-0.574088,0.701867],[-0.213893,0.0139911,-0.0562815,0.447909,0.346701,0.198223,0.1192,-0.534759,-0.251661,0.356173,0.238315,-0.073175,0.154971,-0.0913362,-0.374321,0.12819,1.13569,0.256098,-0.462062],[-0.572544,-0.0217968,-0.289234,1.04463,0.422098,0.27525,0.322979,-0.267084,-0.0442175,0.239333,0.0239939,-0.0970248,0.0302841,0.0745204,-0.410023,0.0134541,0.240224,0.814287,0.0898021],[-6.04008e-181,7.60957e-199,-2.65449e-211,-2.23636e-234,1.16557e-190,4.03344e-262,-9.92427e-258,7.14188e-280,-7.61536e-194,-2.90246e-280,2.24574e-280,1.16696e-279,2.60314e-280,-3.43352e-206,2.10566e-279,1.20775e-211,1.44133e-236,-7.43489e-227,1.3025e-194],[-0.494349,0.223038,-0.157792,0.648111,0.710976,0.204275,0.40222,-0.561062,0.286975,0.268911,0.0400234,-0.636487,0.191596,-0.132919,0.213983,-0.381684,-0.160197,0.460232,0.00538059],[0.0597727,-0.343987,-0.947937,0.0166583,-0.0679611,0.252063,-0.612065,1.45234,0.444129,-0.469074,0.311456,0.0220634,0.0332271,0.0236152,-0.00440938,-0.0390001,-1.74987,1.44437,0.152031]],"b1":[0.310567,0.258131,0.00354278,-0.0345854,-0.0624853,0.253025,-0.0628057,-0.0189046,-0.0901472,-0.0318279,0.105715,0.40736,0.335402,0.196489,0.00764466,0.14221,-0.206447,0.364657,0.359161,0.159193,0.171387,-0.107764,-0.0220035,-0.0375234,0.0769238,0.115184,0.0769599,0.106309,-0.0414157,-0.029368,-0.0787689,0.0672917],"W2":[-0.748731,1.12944,1.46603,1.46363e-116,-1.06215e-105,-0.698439,0.929162,3.56272e-272,1.12079,-8.04141e-235,-0.311914,-0.912697,0.929655,-1.38287,0.235519,-0.636412,-0.363881,0.470904,2.83575,-1.07564,-1.42655,0.601332,1.26407e-279,0.277395,0.068209,-0.915051,-0.936563,-0.215621,-0.578637,7.05693e-194,-0.464992,-0.827183],"b2":0.20449},"vnet_8.json":{"W1":[[0.165842,-0.387063,-0.392083,-0.225677,0.252525,-0.462745,-1.61742,-0.0420186,0.451467,0.12752,0.116666,0.1238,0.0513328,0.291841,0.337365,-0.0432071,-0.722987,1.59722,-0.155142],[-0.181145,0.0686655,-0.153738,0.244417,-0.0199382,-0.00959886,0.252047,0.0895996,0.208536,0.146637,0.180732,0.358105,0.554088,0.314246,0.330305,-0.066552,-0.956631,-4.40831,-0.674689],[0.0107489,0.327144,-1.03248,-2.10946,0.0970246,-0.0967956,-0.628526,-0.371454,-0.377319,-0.103087,0.33972,-1.05087,0.71531,-0.68112,0.144183,-0.567252,0.866616,1.14876,0.183193],[0.0966142,-0.385102,-0.804971,-0.23472,0.0840959,-0.404821,-0.261982,1.39867,0.673051,-0.372412,0.186584,-0.119432,0.177383,0.26797,0.405748,-0.0495976,-1.44148,1.12141,0.0223736],[-1.40076e-161,1.38558e-217,1.77044e-207,-2.93063e-310,1.08848e-196,7.50039e-256,5.85128e-256,6.08836e-256,-3.42926e-309,-9.45292e-173,3.55928e-308,8.3301e-215,3.3288e-309,-4.48745e-308,-1.36974e-309,-9.95181e-170,-4.38141e-265,2.65606e-259,-2.68034e-308],[-0.527664,-0.219428,-0.0467259,0.519765,0.293916,0.709985,0.623327,-0.797228,-0.258502,-0.159747,0.345101,0.0396205,0.236809,0.0497734,0.151613,-0.32742,-1.29251,-0.575686,0.342641],[0.122852,-0.741825,-0.506429,0.519772,-0.390387,0.567049,0.043051,0.484032,0.907705,-1.0711,0.18807,-0.679865,-0.0313526,0.172873,-0.283693,-0.088042,0.986332,0.352968,0.257957],[-1.43545e-308,-5.57419e-309,-2.35432e-310,-4.33031e-309,-6.21243e-309,6.01975e-309,-9.83394e-310,3.43531e-309,3.81021e-309,6.29088e-311,1.08875e-308,-1.37383e-312,6.92666e-308,-3.48084e-310,8.21473e-309,1.0387e-308,2.5094e-308,3.39395e-309,-6.48063e-309],[2.04377e-289,2.016e-308,-1.1756e-307,1.18434e-308,7.37653e-290,-8.68074e-293,-1.38222e-307,2.46402e-306,-2.11039e-310,-6.98396e-310,2.04524e-297,4.01022e-308,2.37117e-310,2.82073e-311,1.00774e-295,-2.45341e-309,-1.6679e-307,1.36467e-309,-1.87075e-297],[-2.1809e-299,6.87041e-307,8.38763e-309,2.58005e-307,-2.42808e-308,-4.8071e-308,2.23387e-308,-6.09508e-309,2.02772e-309,-9.85329e-309,9.25079e-309,-3.91458e-304,-3.09704e-308,-2.18518e-309,-3.56553e-309,-6.76725e-304,-1.21772e-307,2.99313e-307,-3.35495e-304],[-0.416455,0.599984,-0.509044,0.999173,0.386457,0.338555,0.229127,-0.200553,-0.93303,-0.248515,0.014069,0.10202,-0.133857,-0.0886651,-0.0346405,-0.57964,0.519315,-1.04492,-0.0890372],[-0.11243,-0.146181,-0.232663,0.25553,-0.669494,-0.855124,0.168078,1.15419,0.047322,0.288955,0.28215,0.525933,1.04181,0.754943,-0.0816001,-0.0221318,-0.648754,0.490288,-0.302096],[-0.0107142,-0.868936,-0.993643,1.39865,0.0393058,-0.100397,-0.0647685,-0.194598,0.473377,0.157133,0.172422,0.217376,0.0392862,0.333237,0.410599,0.312237,1.32988,-1.37799,0.381582],[-0.0972614,-0.0326143,-0.235908,0.406236,-0.0824852,-0.111024,0.584093,0.589723,-0.11781,-0.453879,0.0113407,0.29731,-0.0169642,0.0699194,-0.0563384,0.278284,-0.924562,0.0484316,0.241565],[0.00147935,0.153504,0.72983,0.137272,-0.393719,0.202626,-0.323888,2.01542,-0.0660849,0.16767,-0.0906309,0.480572,-1.0594,0.0387209,0.205731,0.154607,0.608537,0.157921,-0.177483],[-0.544565,0.274339,-0.281945,1.16438,0.319356,0.053527,0.522454,-0.434205,-0.0465837,0.473913,0.286833,-0.29059,0.259708,-0.0797326,-0.0255673,0.545649,0.0740777,-0.0115913,-0.515427],[0.114107,-0.236725,0.0303459,0.179383,0.0727325,-0.771308,-1.2622,0.367271,-0.338483,0.585426,0.0497085,0.0948469,0.541373,0.279118,-0.364283,0.146684,-0.601704,0.903738,-0.154965],[0.663739,0.319609,0.259378,-0.465991,-0.39328,-0.495244,-0.679342,-0.00662742,0.119335,0.140139,0.218196,-0.00554298,0.245683,0.0578982,0.186905,0.328853,-0.774704,-1.74159,0.25219],[0.283474,-0.355184,-0.545093,0.653763,0.379179,-0.914204,-1.6326,-3.12379,0.684164,0.129907,-0.119952,-0.735903,0.747721,-0.196461,-0.719516,0.333855,0.388141,0.392059,-0.711194],[-0.300466,0.0980642,-0.387617,0.390278,0.0970533,0.118986,-0.525196,0.367887,0.31379,0.242779,0.0644971,-0.213673,-0.0435503,-0.0736293,-0.118055,0.100139,-4.31917,-1.72722,0.833656],[0.0440898,-0.773825,-0.777737,-0.359295,0.432579,0.617301,-0.186027,0.311822,0.164208,0.170738,0.0977994,0.254525,0.125675,0.193918,0.0248505,-0.0770732,-1.72181,-0.537544,-0.183127],[0.645756,0.474425,0.155737,0.294393,-0.392743,-0.0402472,-0.777117,0.114207,-0.0672291,0.023182,-0.269924,0.0371138,0.00272961,0.101134,0.167773,-0.195257,-1.66012,0.0678148,0.390092],[0.158972,-0.188454,-0.648678,-0.100527,-0.105497,-0.0465855,-0.381235,0.617699,-0.218104,-0.408446,-0.177443,0.556203,0.249193,-0.125452,-0.0173375,0.197803,-1.29774,-0.0972469,0.60652],[0.279086,0.142752,0.427037,-0.187119,-0.27052,0.055084,-0.119435,0.358328,-0.0495596,0.0461008,-0.437652,0.271569,-0.255685,-0.0289972,0.0361835,0.296081,0.099993,0.219885,0.097045],[0.166428,0.2342,0.541003,-0.161253,-0.195773,-0.148754,-0.11748,0.39177,-0.0648268,0.120657,-0.328012,0.412852,-0.250421,-0.205266,-0.0605771,0.0308341,0.109569,0.414327,0.101914],[0.152151,0.119102,0.219686,-0.273434,-0.065323,-0.768213,-0.357717,0.543694,0.103018,0.27086,-0.332182,0.205742,0.504529,-0.959774,0.255461,-0.0191596,-1.15932,1.39621,-0.317358],[0.27565,-0.00734815,0.292911,-0.524447,0.000376882,-0.72452,-0.607559,0.739263,0.0890162,-0.128114,-0.0795914,0.279974,0.228578,-0.0355125,-0.0133682,0.0169084,-1.22228,1.08842,0.202016],[-0.251199,-0.101967,-0.467301,0.391678,0.212988,-0.17097,-0.525666,0.872117,0.165555,0.4276,0.464065,-0.184844,0.32634,0.0177559,-0.138408,0.14189,-0.560199,0.384963,-0.346101],[-0.394597,0.0807125,-0.756788,1.21494,0.51739,0.30782,0.247995,-0.419987,0.033244,0.054163,-0.0724491,-0.0314714,-0.261153,0.104166,-0.209161,-0.00107996,0.41041,0.0248017,-0.132254],[-0.0763177,-0.385272,-0.489607,0.347852,-0.531699,0.41747,-0.926474,-1.80245,-0.271304,-0.603014,0.330682,0.0884721,0.00821681,-0.301074,0.355466,-0.0746955,0.301469,1.61338,0.648356],[-0.464271,0.28739,-0.6169,0.834784,0.570623,0.105645,0.509477,-0.323288,0.288547,0.135247,-0.0158623,-0.624494,0.212168,0.0156113,-0.1865,-0.397159,0.451766,0.410456,-0.304016],[0.154849,-0.666859,-0.591258,1.21292,0.00763878,-0.255588,-0.170287,-0.407988,0.2543,0.276631,0.317015,0.325735,0.377015,0.185614,0.205754,0.113471,1.15848,-1.9509,0.22028]],"b1":[0.321346,0.334237,-0.270641,0.188218,-0.0396029,-0.0146967,-0.100284,-0.0213318,-0.016762,-0.0235164,-0.381798,0.403073,0.34122,0.0125693,0.0249878,0.202724,0.167107,0.270703,-0.00992152,0.0145877,0.197354,-0.00208887,0.149282,0.0422774,0.0221201,0.111692,0.172059,0.31656,-0.0929941,-0.0621961,-0.126454,0.42387],"W2":[-0.828866,2.09518,1.07468,-0.943636,-4.95643e-197,-0.725584,1.22331,3.05842e-309,2.53484e-306,-2.40986e-267,-0.993316,-2.13648,0.858548,-0.105075,0.566992,-0.559167,-0.432619,0.738604,1.27715,-2.82674,-0.742359,0.625105,-0.488148,0.0740961,0.0653749,-0.828963,-0.530334,-0.226625,-0.492014,-1.28991,-0.454549,0.702975],"b2":0.232259},"vnet_9b.json":{"W1":[[0.323653,-0.669432,-0.0905635,-0.557684,0.110168,-0.541797,-1.76233,-0.131065,0.634489,0.059383,0.342983,0.155428,0.149056,0.326473,0.342902,0.172643,-1.35273,2.03516,-0.176391],[-0.0231142,0.392199,-0.67396,1.32212,0.273042,-0.278844,-0.176127,-0.0373142,-0.572461,0.0230999,0.781329,0.149424,0.0879478,-0.179169,-0.0174212,0.812892,-1.7881,-3.10444,-0.612926],[-0.83743,-0.974248,-0.347173,0.285097,-0.0248133,0.539956,-0.203423,-0.575783,1.50717,0.39157,0.26814,-0.229972,0.530895,0.461883,-0.580188,0.509394,1.15084,-0.0121908,0.286648],[0.119515,-0.194734,-1.36854,0.4534,0.106938,-0.450729,-0.715316,2.86901,0.458606,-0.270735,0.403577,0.0140987,0.0576785,0.324572,0.556237,0.0293917,-2.65489,1.25587,-0.0440461],[-1.41024e-316,2.51214e-316,-1.83293e-316,1.82913e-316,-5.8368e-317,-5.94625e-317,2.47964e-316,-1.23571e-316,-3.0407e-317,-3.05775e-316,7.53993e-318,1.11975e-317,-1.27767e-316,-8.11318e-317,-2.63452e-316,-2.16347e-316,-2.02687e-316,-3.3406e-316,3.07277e-316],[-0.713918,-0.317037,0.381041,-0.634848,0.197148,1.07927,0.78248,-2.03794,0.198239,-0.737309,0.348824,0.331153,0.591563,0.357978,-0.113226,-0.491961,-1.14617,1.43178,0.417371],[-0.0408929,-0.460906,-2.70235,0.211451,0.131874,0.399273,0.308132,0.448756,0.102178,-0.972233,0.348058,-1.21832,0.0430787,-0.218331,-0.20215,-0.909415,0.959486,1.59227,0.827829],[7.38672e-316,-1.02292e-316,2.56917e-317,4.63318e-317,2.72271e-316,-8.35841e-317,-7.77913e-317,2.63451e-316,-7.3551e-317,-2.88605e-317,-1.37732e-316,1.07298e-316,-1.85507e-316,-3.03609e-316,-3.11416e-316,-7.11529e-317,-3.46453e-317,-9.8506e-317,4.21675e-317],[7.40257e-316,-1.88841e-317,-1.60245e-317,1.22222e-317,-2.65284e-316,6.26041e-317,-2.02512e-316,7.53161e-318,4.85036e-317,2.95462e-317,1.03909e-316,6.12431e-317,-7.82742e-317,1.66059e-316,-2.2071e-317,1.81344e-316,3.28293e-318,3.93102e-316,-2.92643e-316],[-3.13302e-316,1.36626e-316,9.68036e-317,-1.86157e-316,-1.21078e-316,-4.60687e-317,2.64774e-316,-1.58028e-316,1.85819e-316,-2.28999e-316,2.33641e-316,2.29384e-316,-2.00504e-316,2.55112e-316,-1.1001e-316,-7.45562e-316,1.48606e-316,-1.79288e-316,-3.22572e-318],[-0.345699,0.325755,-0.238865,0.546391,0.915057,0.617961,-0.298174,-0.0472189,-1.05884,-0.270811,0.0903554,-0.185957,-0.169378,-0.659248,-0.057271,0.0467648,0.16264,-1.24632,0.259178],[0.533882,0.158272,-1.13127,0.842737,0.120536,-0.359104,-1.63655,0.928575,-0.088598,0.725214,-0.190142,-0.129406,0.319939,0.0818896,-0.361903,0.226185,-0.606087,1.9115,-1.14814],[0.0932333,-1.05837,-1.41187,2.8092,0.00935249,0.0969868,0.105225,-0.792376,0.523043,0.0917407,0.0480039,0.400191,-0.190035,0.0818553,0.630536,0.447986,1.36106,-1.48228,0.22242],[-0.333793,1.01719,-0.86314,1.21369,0.629559,-0.666106,1.28847,1.52913,-0.905301,-0.21766,0.0414614,-0.510009,0.244471,-0.552703,-0.341094,-0.326493,0.154825,-1.19622,0.0675922],[0.22885,-0.171161,0.862907,1.13863,-0.801403,0.409136,-0.415638,2.52068,0.0509977,0.439844,-0.310841,0.485907,-1.48289,0.264044,0.33296,0.293362,1.31594,0.153268,-0.107003],[-0.774223,0.534509,0.147868,1.48214,0.683083,1.06303,0.567494,-0.761796,-0.425097,0.659787,-0.025831,-0.441091,-0.104115,-0.410435,-0.320229,0.732315,-1.05014,0.413046,-0.576438],[-0.27042,0.169056,-0.105768,-0.226743,0.427035,0.548923,-0.184546,0.320468,-0.181082,-0.180837,-0.547068,0.0263636,-0.726458,-0.51989,-0.390116,0.0838233,-2.92266,2.71706,-0.381614],[1.04045,0.451518,0.617337,-0.843001,-0.505372,-0.718644,-0.642647,0.39645,-0.308204,0.111452,0.124339,0.361451,1.19385,-0.488699,0.252226,0.154119,-0.453864,-1.33158,0.0610487],[0.59197,-0.247299,-0.998329,0.120028,0.248844,-1.77126,-1.3553,-2.85081,0.792521,0.447316,-0.356659,-0.925343,1.33245,-0.437796,-0.90632,0.128852,-0.124946,1.26437,-0.570693],[-0.349182,0.117561,-0.565647,0.369896,0.0764981,0.254649,-0.827036,0.355305,0.276572,0.278698,0.121397,-0.294967,0.0388979,0.0526745,-0.138009,0.0897587,-5.37939,-3.0204,1.10062],[0.355584,-0.751242,-1.5433,-2.72085,-0.451172,0.747348,-0.216799,0.78067,1.44711,-0.659785,-0.148355,0.282267,0.364044,-0.585541,0.240478,0.054058,-0.132151,0.92716,0.481128],[0.785244,0.36597,0.331323,0.76559,-0.352967,0.0987845,-0.135379,0.0492321,0.463174,-0.143952,-0.502694,0.280541,0.68773,0.274054,-0.0208954,-0.402668,-3.50967,-0.732642,0.599527],[1.584e-316,3.97732e-316,-8.87688e-317,-7.30262e-316,-7.5618e-317,1.93256e-316,-3.30069e-316,-1.00093e-317,-8.20152e-317,1.80732e-317,2.071e-316,-1.60242e-316,2.09173e-316,-1.32018e-316,2.64038e-316,-4.88865e-318,1.61304e-316,2.08549e-316,2.96948e-316],[0.298303,1.03703,0.172926,-1.33278,-0.907481,0.933171,-0.0650064,1.3532,0.146799,-0.0553011,-0.0309338,-0.627411,0.110841,-0.524103,-0.264899,0.311907,0.705907,-0.469718,-0.116724],[-0.022073,0.244248,0.219423,1.36434,-1.07714,-0.459665,0.434087,1.75174,-0.318123,0.116257,-0.215916,0.318854,-2.1433,0.256708,0.665809,-0.469785,1.49942,-0.167973,0.256301],[-0.159629,0.762374,-0.107435,-0.668271,-0.784689,-0.351796,-0.889544,0.16289,0.962748,0.418248,-1.27423,0.421012,1.49223,-0.10505,0.0676327,0.0755706,-1.00128,1.6937,-0.184076],[0.478994,-0.386583,0.982812,-0.739681,-0.0485951,-0.680627,-0.260784,0.729462,-0.457166,-0.403733,-0.181223,0.953076,0.172258,-0.18458,0.00753403,0.261092,-2.95868,0.849833,0.348314],[-0.121411,-0.773196,0.603676,-1.8675,-0.0636234,-0.720775,-0.0163,2.97341,0.112963,0.621719,0.392884,0.0260353,0.112391,0.42135,-0.0758974,0.197076,-1.52994,0.256262,-0.209567],[-1.06521,-0.306704,0.305584,-0.105284,0.222149,0.0537387,-0.0198192,0.0423037,-0.0874402,0.257311,-0.049441,0.199562,-0.905766,-0.176474,-0.247503,0.539052,-0.0677076,-0.106674,0.342605],[2.91474e-316,-2.61692e-316,3.2469e-317,3.37574e-317,-3.81941e-317,3.52489e-316,-1.23698e-316,2.98973e-316,-1.60742e-317,4.43848e-317,1.7657e-316,2.59337e-316,-2.95412e-316,3.6384e-316,-2.13228e-316,-3.09463e-316,-5.60772e-317,-4.62889e-317,1.66653e-316],[-0.312367,-0.193415,-1.20389,1.49378,1.05106,0.233561,0.679189,-0.362197,0.774806,-0.315575,-0.0638121,-0.503121,-0.811796,0.336725,-0.193681,-0.137877,0.140137,0.375341,0.0516825],[0.443651,0.494376,-0.778399,0.0111546,0.0753865,-1.03837,-1.22422,-0.43102,0.344691,0.617328,-0.168932,0.162705,0.518194,0.691041,-0.244698,-0.160056,-0.959569,-0.994059,-0.00671224]],"b1":[0.510865,0.386504,0.580765,0.311691,-0.0159255,0.0806577,-0.553409,-0.0192217,-0.0147951,-0.0243304,-0.525405,-0.037648,0.405676,-0.73087,0.162714,-0.0667204,-0.557002,0.31381,-0.200676,-0.0852163,0.208135,0.112223,-0.0219992,-0.261359,-0.178555,0.556145,0.311384,0.429927,-0.109061,-0.0165411,-0.261685,0.336377],"W2":[-0.568142,1.00031,0.711639,-1.00532,-3.81254e-317,-0.810007,1.20968,-7.56719e-316,-1.1523e-316,2.38303e-316,-0.425586,-0.784399,0.766517,-1.59989,0.769985,-0.855075,2.46997,0.626633,1.28578,-2.78118,-0.701303,0.84281,1.34378e-317,1.05744,-2.18468,-1.45333,-0.82853,-0.812408,0.688234,-1.84687e-316,-0.421342,0.300974],"b2":0.131927}};
+function threat(bd, col) { // 한 턴(빈칸 3개 이하, 붙어 있음)에 오목이 되는 창의 최소 빈칸 수(앱 aiThreat와 같은 기준)
+  let best = 9; const oc = 3 - col;
+  for (const [dr, dc] of DIRS) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const r4 = r + 4 * dr, c4 = c + 4 * dc; if (r4 < 0 || r4 >= N || c4 < 0 || c4 >= N) continue;
+    let s = 0, lo = 9, hi = -1, bad = false;
+    for (let j = 0; j < 5; j++) { const v = bd[r + j * dr][c + j * dc]; if (v === oc) { bad = true; break } if (v === col) s++; else { lo = Math.min(lo, j); hi = Math.max(hi, j) } }
+    if (bad || s === 5) continue;
+    const y0 = r - dr, x0 = c - dc, y1 = r + 5 * dr, x1 = c + 5 * dc;
+    if ((y0 >= 0 && y0 < N && x0 >= 0 && x0 < N && bd[y0][x0] === col) || (y1 >= 0 && y1 < N && x1 >= 0 && x1 < N && bd[y1][x1] === col)) continue;
+    const e = 5 - s; if (e <= 3 && hi - lo <= 2 && e < best) best = e;
+  }
+  return best;
+}
+function boardFeat(bd, me) {
+  const op = 3 - me, cnt = { [me]: [0, 0, 0, 0, 0], [op]: [0, 0, 0, 0, 0] };
+  for (const [dr, dc] of DIRS) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const r4 = r + 4 * dr, c4 = c + 4 * dc; if (r4 < 0 || r4 >= N || c4 < 0 || c4 >= N) continue;
+    let a = 0, b = 0; for (let j = 0; j < 5; j++) { const v = bd[r + j * dr][c + j * dc]; if (v === me) a++; else if (v === op) b++ }
+    if (a && !b && a < 5) cnt[me][a]++; else if (b && !a && b < 5) cnt[op][b]++;
+  }
+  const f = [];
+  for (const k of [1, 2, 3, 4]) f.push(Math.log1p(cnt[me][k]) / 3);
+  for (const k of [1, 2, 3, 4]) f.push(Math.log1p(cnt[op][k]) / 3);
+  const tm = threat(bd, me), to = threat(bd, op);
+  for (const e of [1, 2, 3]) f.push(tm === e ? 1 : 0); f.push(tm > 3 ? 1 : 0);
+  for (const e of [1, 2, 3]) f.push(to === e ? 1 : 0); f.push(to > 3 ? 1 : 0);
+  return f;
+}
+const chipFeat = (cMe, cOp, meNext) => [cMe / 40, cOp / 40, meNext ? 1 : 0];
+function pre(net, fb) { // 판 부분만 미리 계산(은닉 입력의 일부)
+  const h = new Float64Array(HID); for (let i = 0; i < HID; i++) { let a = net.b1[i]; const w = net.W1[i]; for (let j = 0; j < NB; j++) a += w[j] * fb[j]; h[i] = a } return h;
+}
+function out(net, h0, fc) {
+  let z = net.b2; for (let i = 0; i < HID; i++) { const w = net.W1[i]; let a = h0[i] + w[NB] * fc[0] + w[NB + 1] * fc[1] + w[NB + 2] * fc[2]; if (a > 0) z += net.W2[i] * a }
+  return 1 / (1 + Math.exp(-z));
+}
+
+const LV=AI_LEVELS.ultimate;
+const BASE={model:'ult',np:24,ns:3,cand:12,lamK:1,eps:0.02,look:0.8,soft:2};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function mk(TOOL, seed, col, opt) {
+  const O = Object.assign({}, BASE, opt || {});
+  const oc = 3 - col;
+  let s = (seed * 2654435761) >>> 0;
+  const rnd = () => { s = (s * 1103515245 + 12345) >>> 0; return s / 4294967296 };
+  // 입자 종류: ult(그림자 Ultimate) · v2(그림자 V2) · v3(그림자 V3). V2=ult만, V3=v2만, V4(mix)=셋 다 → 결과와 맞는 종류가 살아남음(상대 판별)
+  const MIX = O.model === 'mix';
+  const plan = MIX ? (O.types || [['ult', O.nU || 24], ['v2', O.n2 || 8], ['v3', O.n3 || 3]]) : [[O.model, O.np]];
+  const P = [];
+  for (const [type, n] of plan) for (let i = 0; i < n; i++) {
+    const sd = (rnd() * 4294967296) >>> 0, w = MIX ? 1 / n : 1;
+    if (O.mkS && O.mkS[type]) P.push({ type, bot: O.mkS[type](TOOL, sd, oc), pts: 0, w }); // 일반 그림자(V5 이후: 버전 공장에서 받음)
+    else if (type === 'ult') P.push({ type, mem: aiNewMem(sd), pts: 0, w });
+    else if (type === 'v2') P.push({ type, bot: mk(TOOL, sd, oc), pts: 0, w });
+    else P.push({ type, bot: mk(TOOL, sd, oc, { model: 'v2', np: O.v3np || 8, eps: 0.1, cand: O.v3cand || 8 }), pts: 0, w });
+  }
+  const live = () => P.filter(p => !p.dead);
+  let lastT = 0, pend = null;
+  const myMem = aiNewMem(seed ^ 0x5bd1e995);
+  const tick = g => { if (lastT !== g.t) { lastT = g.t; for (const p of P) p.pts += 10 } };
+  const gp = (p, g, cells) => ({ bd: g.bd, t: g.t, sun: g.sun, pts: { [oc]: p.pts, [col]: 0 }, cells });
+  const shadowBid = (p, g, cells, mutate) => {
+    if (p.type !== 'ult') { try { const b = mutate ? p.bot.bid(gp(p, g, cells), cells) : p.bot.peek(gp(p, g, cells), cells); return b.map(x => Math.max(1, x | 0)) } catch (e) { return [1, 1, 1] } }
+    const mem = mutate ? p.mem : clone(p.mem);
+    if (!mutate) mem.s = (rnd() * 4294967296) >>> 0;
+    const v = { level: 'ultimate', bd: g.bd.map(r => r.slice()), t: g.t, aiSun: g.sun === oc, aiPts: p.pts, aiCol: oc, mem, cells };
+    try { const b = aiBid(v); if (Array.isArray(b) && b.length === 3) return b.map(x => Math.max(1, x | 0)) } catch (e) { }
+    return [1, 1, 1];
+  };
+  // 상대 베팅 표본: [{b,w}]
+  function samples(g, cells, keep) {
+    const out = [], own = [];
+    for (const p of P) {
+      if (p.dead) { if (keep) own.push(null); continue }
+      const b0 = shadowBid(p, g, cells, !!keep); if (keep) own.push(b0);
+      if (p.type === 'ult') { const ww = p.w / O.ns; out.push({ b: b0, w: ww, op: p.pts }); for (let k = 1; k < O.ns; k++) out.push({ b: shadowBid(p, g, cells, false), w: ww, op: p.pts }) }
+      else out.push({ b: b0, w: p.w, op: p.pts });
+    }
+    return { out, own };
+  }
+  const myView = (g, cells) => ({ level: 'ultimate', bd: g.bd.map(r => r.slice()), t: g.t, aiSun: g.sun === col, aiPts: g.pts[col], aiCol: col, mem: myMem, cells });
+  function best(g, cells, smp) {
+    const sun = g.sun === col, pts = g.pts[col];
+    const bd = g.bd.map(r => r.slice());
+    const V = aiOutcomes2(bd, cells, col, sun, !sun, LV);
+    let lam = 25;
+    try { const ref = V.filter(x => Math.abs(x) < AI_WIN).map(Math.abs).sort((a, b) => b - a); lam = Math.max(25, ref[2] || 0) * LV.lamK * O.lamK } catch (e) { }
+    const W = smp.reduce((a, x) => a + x.w, 0) || 1;
+    // 칸별 후보 금액: 1, 또는 표본 상대 금액을 이기는 최소액
+    const cand = [0, 1, 2].map(i => {
+      const set = new Set([1]);
+      for (const x of smp) { const v = x.b[i] + (sun ? 1 : 0); if (v <= pts) set.add(v) }
+      let a = [...set].sort((p, q) => p - q);
+      if (a.length > 14) { const k = []; for (let j = 0; j < 14; j++) k.push(a[Math.floor(j * (a.length - 1) / 13)]); a = [...new Set(k)] }
+      return a;
+    });
+    const win = (m, o) => sun ? m > o : m >= o;
+    // v2: 다음 턴 승률. 결과 m마다 다음 턴 선(공격자)이 한 턴 오목(빈칸 th개)을 노릴 수 있는지 보고,
+    //     다음 턴 칩(내 칩: 확실, 상대 칩: 그림자 입자 예측)으로 막을 수 있는지/뚫을 수 있는지 확률로 계산
+    const nextMeSun = !sun, thN = new Array(8).fill(9), fin = new Array(8).fill(false);
+    if (O.look) for (let m = 0; m < 8; m++) {
+      if (Math.abs(V[m]) >= AI_WIN) { fin[m] = true; continue }
+      for (let i = 0; i < 3; i++) { const [r, c] = cells[i]; bd[r][c] = (m >> i) & 1 ? col : oc }
+      thN[m] = aiThreat(bd, nextMeSun ? col : oc);
+      for (const [r, c] of cells) bd[r][c] = 0;
+    }
+    const need = (th, def) => th * Math.max(1, def - 1) + (3 - th); // 공격자가 확실히 뚫는 데 드는 칩(수비는 동점 승)
+    const sig = z => 1 / (1 + Math.exp(-z));
+    const look = (m, cMe, cOp) => {
+      if (fin[m] || thN[m] > 3) return 0;
+      const att = nextMeSun ? cMe : cOp, def = nextMeSun ? cOp : cMe;
+      const p = sig((att - need(thN[m], def) + 0.5) / O.soft);
+      return (nextMeSun ? 1 : -1) * p * AI_WIN * O.look;
+    };
+    if (O.vnet) return bestNet(g, cells, smp, V, sun, pts, W, cand, win);
+    let bb = [1, 1, 1], be = -Infinity; const top = [];
+    for (const a of cand[0]) for (const b of cand[1]) for (const c of cand[2]) {
+      if (a + b + c > pts) continue;
+      const cMe = pts - a - b - c + 10;
+      let e = 0, cont = 0;
+      for (const x of smp) { let m = 0; if (win(a, x.b[0])) m |= 1; if (win(b, x.b[1])) m |= 2; if (win(c, x.b[2])) m |= 4; e += x.w * (V[m] + look(m, cMe, x.op - x.b[0] - x.b[1] - x.b[2] + 10)); if (!O.termFree || Math.abs(V[m]) < AI_WIN) cont += x.w }
+      e = e / W - lam * (a + b + c) * (O.termFree ? cont / W : 1);
+      if (e > be) { be = e; bb = [a, b, c] }
+      if (O.jit) { top.push([e, [a, b, c]]); if (top.length > 12) { top.sort((x, y) => y[0] - x[0]); top.length = 3 } }
+    }
+    // 섞어 걸기(jit): 이 확률로 상위 3개 중 하나를 무작위로(읽히지 않게). 이기는 수가 걸린 턴은 제외
+    if (O.jit && be < AI_WIN * 0.5 && rnd() < O.jit) { top.sort((x, y) => y[0] - x[0]); const k = top.slice(0, 3); bb = k[Math.floor(rnd() * k.length)][1] }
+    // 기록용: 고른 베팅에서 결과별 확률, 다음 턴 이길/질 확률
+    let pW = 0, pL = 0, pF = 0, pFL = 0;
+    { const [a, b, c] = bb, cMe = pts - a - b - c + 10;
+      for (const x of smp) { let m = 0; if (win(a, x.b[0])) m |= 1; if (win(b, x.b[1])) m |= 2; if (win(c, x.b[2])) m |= 4;
+        if (V[m] >= AI_WIN) pF += x.w; else if (V[m] <= -AI_WIN) pFL += x.w;
+        else { const l = look(m, cMe, x.op - x.b[0] - x.b[1] - x.b[2] + 10) / (AI_WIN * (O.look || 1)); if (l > 0) pW += x.w * l; else pL -= x.w * l } } }
+    return { b: bb, e: be, info: { win5: pF / W, lose5: pFL / W, nextW: pW / W, nextL: pL / W } };
+  }
+  // 학습한 승률 모델로 고르기(V5부터): 베팅 후보마다 '표본 상대 베팅 → 결과 → 그 상태의 승률'의 평균이 가장 높은 것
+  function bestNet(g, cells, smp, V, sun, pts, W, cand, win) {
+    const net = NW[O.vnet], bd = g.bd.map(r => r.slice()), H = [];
+    for (let m = 0; m < 8; m++) {
+      if (Math.abs(V[m]) >= AI_WIN) { H.push(null); continue }
+      for (let i = 0; i < 3; i++) { const [r, c] = cells[i]; bd[r][c] = (m >> i) & 1 ? col : oc }
+      H.push(pre(net, boardFeat(bd, col)));
+      for (const [r, c] of cells) bd[r][c] = 0;
+    }
+    const meNext = !sun, cache = new Map();
+    const val = (m, cMe, cOp) => { if (V[m] >= AI_WIN) return 1; if (V[m] <= -AI_WIN) return 0; const k = m * 1e6 + (cMe + 500) * 1000 + (cOp + 500); let v = cache.get(k); if (v === undefined) { v = out(net, H[m], chipFeat(cMe, cOp, meNext)); cache.set(k, v) } return v };
+    let bb = [1, 1, 1], be = -Infinity; const top = [];
+    for (const a of cand[0]) for (const b of cand[1]) for (const c of cand[2]) {
+      if (a + b + c > pts) continue;
+      const cMe = pts - a - b - c; let e = 0;
+      for (const x of smp) { let m = 0; if (win(a, x.b[0])) m |= 1; if (win(b, x.b[1])) m |= 2; if (win(c, x.b[2])) m |= 4; e += x.w * val(m, cMe, x.op - x.b[0] - x.b[1] - x.b[2]) }
+      e /= W;
+      if (e > be) { be = e; bb = [a, b, c] }
+      if (O.jit) { top.push([e, [a, b, c]]); if (top.length > 12) { top.sort((x, y) => y[0] - x[0]); top.length = 3 } }
+    }
+    if (O.jit && be < 0.97 && rnd() < O.jit) { top.sort((x, y) => y[0] - x[0]); const k = top.slice(0, 3).filter(t => t[0] > be - 0.03); if (k.length) bb = k[Math.floor(rnd() * k.length)][1] }
+    let pF = 0, pFL = 0; { const [a, b, c] = bb; for (const x of smp) { let m = 0; if (win(a, x.b[0])) m |= 1; if (win(b, x.b[1])) m |= 2; if (win(c, x.b[2])) m |= 4; if (V[m] >= AI_WIN) pF += x.w; else if (V[m] <= -AI_WIN) pFL += x.w } }
+    return { b: bb, e: be, info: { wp: be, win5: pF / W, lose5: pFL / W, nextW: 0, nextL: 0 } };
+  }
+  return {
+    designate(g) {
+      tick(g);
+      const mine = aiDesignate(myView(g)); // Ultimate식 후보 하나
+      // 후보: 돌 근처 세 칸들 중 결과 폭이 큰 것
+      const L = legalTriples(g.bd);
+      const any = g.bd.some(r => r.some(v => v));
+      const near = (r, c) => { for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) { const y = r + dr, x = c + dc; if (y >= 0 && y < 19 && x >= 0 && x < 19 && g.bd[y][x]) return true } return false };
+      let C = any ? L.filter(t => t.some(([r, c]) => near(r, c))) : L.filter(t => t.every(([r, c]) => Math.abs(r - 9) <= 2 && Math.abs(c - 9) <= 2));
+      if (!C.length) C = L;
+      const sc = C.map(t => { const V = aiOutcomes2(g.bd.map(r => r.slice()), t, col, true, false, LV); return { t, s: Math.max(...V.map(v => Math.min(v, 5e4))) - Math.min(...V.map(v => Math.max(v, -5e4))) * 0.5 } });
+      sc.sort((a, b) => b.s - a.s);
+      const top = sc.slice(0, O.cand).map(x => x.t);
+      const mc = validTriple(g.bd, mine); if (mc) top.push(mc);
+      let bt = top[0], be = -Infinity;
+      const gs = Object.assign({}, g, { sun: col });
+      for (const t of top) { const { out } = samples(gs, t, false); const r = best(gs, t, out); if (r.e > be) { be = r.e; bt = t } }
+      return bt;
+    },
+    bid(g, cells) {
+      tick(g);
+      const { out, own } = samples(g, cells, true);
+      pend = { own, sun: g.sun === col };
+      const r = best(g, cells, out);
+      pend.my = r.b;
+      // 상대 칩 예측(그림자 입자 가중 평균·범위) — 기록용
+      const LP = live(), W = LP.reduce((a, p) => a + p.w, 0), ops = LP.map(p => p.pts), share = {};
+      for (const p of LP) share[p.type] = (share[p.type] || 0) + p.w / W;
+      (g._est || (g._est = {}))[col] = { cl: 1, opMean: Math.round(LP.reduce((a, p) => a + p.w * p.pts, 0) / W), opMin: Math.min(...ops), opMax: Math.max(...ops), ...Object.fromEntries(Object.entries(r.info).map(([k, v]) => [k, Math.round(v * 100)])), ...(MIX ? { type: Object.fromEntries(Object.entries(share).map(([k, v]) => [k, Math.round(v * 100)])) } : {}) };
+      return r.b;
+    },
+    observe(g, bids, won) {
+      if (!pend) return;
+      const sun = pend.sun;
+      const winMe = (m, o) => sun ? m > o : m >= o;
+      P.forEach((p, i) => {
+        if (p.dead) return;
+        const b = pend.own[i];
+        const ok = [0, 1, 2].every(k => winMe(bids[k], b[k]) === won[k]);
+        p.w *= ok ? 1 : O.eps;
+        p.pts -= b[0] + b[1] + b[2];
+        if (p.type !== 'ult') p.bot.observe(gp(p, g, g.cells), b, won.map(x => !x));
+        else aiObserve(p.mem, g.t, !sun, b, won.map(x => !x));
+      });
+      // 재표본(그림자 V2는 복제가 안 되므로 가중치만 정규화)
+      const U = P.filter(p => p.type === 'ult' && !p.dead);
+      if (U.length) { const W = U.reduce((a, p) => a + p.w, 0), ess = W * W / U.reduce((a, p) => a + p.w * p.w, 0);
+        if (W > 0 && ess < U.length / 2) {
+          const cum = []; let acc = 0; for (const p of U) { acc += p.w / W; cum.push(acc) }
+          const np = [];
+          for (let i = 0; i < U.length; i++) { const u = (i + rnd()) / U.length; let j = cum.findIndex(c => c >= u); if (j < 0) j = U.length - 1; const q = { type: 'ult', mem: clone(U[j].mem), pts: U[j].pts, w: W / U.length }; q.mem.s = (rnd() * 4294967296) >>> 0; np.push(q) }
+          let k = 0; for (let i = 0; i < P.length; i++) if (P[i].type === 'ult' && !P[i].dead) P[i] = np[k++];
+        } }
+      { const LP = live(), mx = Math.max(...LP.map(p => p.w)) || 1; for (const p of LP) p.w /= mx;
+        if (MIX) { const T = LP.reduce((a, p) => a + p.w, 0), sh = {}; for (const p of LP) sh[p.type] = (sh[p.type] || 0) + p.w / T;
+          for (const p of LP) if (sh[p.type] < (O.prune || 0.01)) p.dead = true } }
+      aiObserve(myMem, g.t, sun, bids, won);
+      pend = null;
+    },
+    // 이어 두기: 턴이 끝난 뒤(observe 다음) 상태를 글자로 저장 → 같은 씨앗으로 새로 만든 봇에 load 하면 그대로 이어서 둠
+    save() {
+      return { s, lastT, mm: myMem, P: P.map(p => ({ t: p.type, pts: p.pts, w: p.w, d: p.dead ? 1 : 0, m: p.mem || null, b: p.bot ? p.bot.save() : null })) };
+    },
+    load(st) {
+      s = st.s; lastT = st.lastT; pend = null;
+      for (const k of Object.keys(myMem)) delete myMem[k]; Object.assign(myMem, clone(st.mm));
+      st.P.forEach((q, i) => { const p = P[i]; if (!p) return; p.pts = q.pts; p.w = q.w; p.dead = !!q.d; if (q.m) p.mem = clone(q.m); if (p.bot && q.b) p.bot.load(q.b) });
+    },
+    // 지금 판의 내 승률(턴 결과가 나온 뒤 observe 다음에 부름): 승률 모델 × 상대 칩 예측(살아 있는 그림자 가중 평균). 화면 표시용
+    now(g) {
+      const net = O.vnet && NW[O.vnet]; if (!net) return null;
+      const LP = live(), W = LP.reduce((a, p) => a + p.w, 0) || 1, h = pre(net, boardFeat(g.bd, col)), meNext = g.sun !== col;
+      let v = 0; for (const p of LP) v += p.w * out(net, h, chipFeat(g.pts[col], p.pts, meNext));
+      return v / W;
+    },
+    // 상태를 바꾸지 않고 '이 칸이면 이렇게 걸겠다'만 계산(V3가 그림자 V2에게 물어볼 때)
+    peek(g, cells) {
+      const add = lastT !== g.t ? 10 : 0, s0 = s;
+      for (const p of P) p.pts += add;
+      try { const { out } = samples(g, cells, false); return best(g, cells, out).b }
+      finally { for (const p of P) p.pts -= add; s = s0 }
+    }
+  };
+}
+
+const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_9b.json"}};
+const LIGHT = { 2: { np: 8, ns: 2, cand: 6 }, 3: { np: 4, cand: 6 }, 4: { nU: 8, ns: 2, n2: 2, n3: 1, v3np: 4, cand: 6 } };
+const tune = (k, depth) => { const o = Object.assign({}, VOPT[k] || {}); delete o.boost; delete o.full; return o };
+function V(k, depth = 0) {
+  const light = depth > 0, X = VOPT[k] || {};
+  if (depth >= 3 || k <= 2) return (T, s, c) => mk(T, s, c, Object.assign({}, light ? LIGHT[2] : {}, tune(2)));
+  if (k === 3) return (T, s, c) => mk(T, s, c, Object.assign({ model: 'v2', np: 16, eps: 0.1, cand: 8 }, light ? LIGHT[3] : {}, tune(3)));
+  if (k === 4) {
+    const o = Object.assign({ model: 'mix', eps: 0.05, cand: 8, termFree: 1 }, light ? LIGHT[4] : {}, tune(4));
+    if (!light && X.boost) { const key = { ult: 'nU', v2: 'n2', v3: 'n3' }[X.boost.type]; if (key) o[key] = X.boost.n; if (X.boost.type === 'ult') o.ns = 4 }
+    if (!light && X.full === 'v3') { o.v3np = 16; o.v3cand = 8 }
+    return (T, s, c) => mk(T, s, c, o);
+  }
+  const types = [['ult', light ? 8 : 16]], mkS = {};
+  for (let j = 2; j < k; j++) {
+    const n = 'vS' + j; if (light && j < k - 2) continue;
+    let cnt = !light && j >= k - 2 ? 2 : 1;
+    if (!light && X.boost && X.boost.type === n) cnt = X.boost.n;
+    types.push([n, cnt]);
+    mkS[n] = !light && X.full === n ? V(j, 0) : V(j, depth + 1);
+  }
+  if (!light && X.boost && X.boost.type === 'ult') types[0][1] = X.boost.n;
+  // V5부터: 버전마다 학습한 승률 모델(data/vnet_k.json)로 판단(알파고식). 그림자 속 같은 버전도 같은 모델을 씀
+  const opt = Object.assign({ model: 'mix', eps: 0.05, termFree: 1, cand: light ? 6 : 8, ns: light ? 2 : 3, types, mkS, vnet: X.vnet || `vnet_${k}.json` }, tune(k));
+  return (T, s, c) => mk(T, s, c, opt);
+}
+
+return{LEVEL:9,make:(seed,col)=>V(9)(null,seed,col)};
+})();
+// ===== CLAUDE AI END =====
 
 // ===== 공통 도구 =====
 const PRESETS=[{d:20,b:30,l:'기본'},{d:40,b:60,l:'넉넉'},{d:60,b:120,l:'여유'},{d:0,b:0,l:'무제한'}];
@@ -3060,6 +3403,7 @@ function oppStatus(vs,id){
  if(UI.mode==='online'&&G.watch&&G.watch.k!=='g')return ''; // 중계 관전: 봉인 여부는 싣지 않음(AI 상대 티·생각 시간이 드러나지 않게)
  if(UI.mode==='online')return (vs.pending||[]).includes(id)?['','고민 중']:['j',ecoSealIc(id)+'봉인'];
  if(UI.mode==='local'&&L.s&&L.s.bot)return L.s.stage!==4&&(Date.now()<(L.s.botAt||0)||!L.s.aiSeal)?['','고민 중']:['j',IC.wax+'봉인'];
+ if(UI.mode==='local'&&L.s&&L.s.ai==='claude'&&!L.s.aiSeal)return ['clthink','<i class="cldots" aria-hidden="true"><b></b><b></b><b></b></i>수 읽는 중'];
  if(UI.mode==='local'&&L.s&&L.s.ai&&!L.s.aiSeal)return ['','생각 중'];
  if(UI.mode==='local'&&L.s&&L.s.ai)return ['j sealtag',IC.wax+(UI.peek&&L.s.aiSeal?`<span class="code">${L.s.aiSeal.slice(0,8)}</span>`:'봉인<span class="more" aria-hidden="true">›</span>')];
  return ''}
@@ -3067,6 +3411,7 @@ function oppStatus(vs,id){
 function oppOff(id){if(UI.mode!=='online'||!G.room||!id)return false;G.offSince=G.offSince||{};if(G.online.has(id)){delete G.offSince[id];return false}if(!G.offSince[id])G.offSince[id]=Date.now();return Date.now()-G.offSince[id]>8000}
 // 관리자만: 랭크 게임 AI 상대의 실제 모델(연승으로 Ultimate가 붙은 경우 원래 모델도)
 const lvName=k=>(AI_LEVELS[k]&&AI_LEVELS[k].name)||k;
+const aiNm=k=>k==='claude'?'심안':(AI_LEVELS[k]?AI_LEVELS[k].name+' AI':'AI');
 // 관리자 표시용 AI 모델 약자: 첫 글자(E·N·H·U), 원래 모델과 다르면 H(U)처럼
 const lvL=k=>String(lvName(k)||'?')[0].toUpperCase(),botModelS=s=>{const base=(BOTMAP.get(s.bot.id)||{}).lv;return lvL(s.ai)+(base&&base!==s.ai?`(${lvL(base)})`:'')};
 function botModelTag(s){if(!s||!s.bot||!s.ai)return'';return ' · '+botModelS(s)}
@@ -3105,6 +3450,7 @@ function renderPlayers(){
   else if(!over||rv||late){const cr=!mine&&!rv&&!over?cntRange(vs,id):null,cm=cr?(cr[0]===cr[1]?String(cr[1]):cr[0]+'~'+cr[1]):null;
    pp=cm!=null?`<div class="pp q cnt" role="button" tabindex="0" data-act="cnthelp" aria-label="상대 ${PTU} 예상 ${cm} · 설명 보기"><span class="coin"></span><small>예상</small>${cm}<span class="cntq" aria-hidden="true">?</span></div>`
     :`<div class="pp q" role="button" tabindex="0" data-act="qinfo" aria-label="${ptT('상대 {P} 비공개')}"><span class="coin"></span>?</div>`}
+  if(!mine&&!over&&UI.mode==='local'&&L.s&&L.s.ai==='claude'&&vs.phase!=='review')pp=clWpPP(L.s);
   const ring=mine?`<div class="ring hide" id="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="var(--raise)" stroke-width="5" fill="none"/><circle id="ringArc" cx="24" cy="24" r="20" stroke="var(--jadeink)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="0"/></svg><b id="ringTxt"></b></div>`:'';
   return `<div class="pbar${!coining&&!rv&&actorOf(vs,id)?' turn':''}${tags?'':' notag'}">${ecoPbar(vs,id)}</div>${tags?`<div class="pt">${tags}</div>`:''}</div>${pp}${ring}</div>`};
  ob.innerHTML=bar(opId,false);mb.innerHTML=bar(meId,true);rollNums();
@@ -3556,7 +3902,7 @@ const okHist=h=>!!h&&typeof h==='object'&&Number.isInteger(h.t)&&Array.isArray(h
 const okNames=n=>!!n&&typeof n==='object'&&!Array.isArray(n)&&Object.keys(n).length<=4&&Object.values(n).every(v=>typeof v==='string'&&v.length<=40);
 const okGame=x=>!!x&&typeof x.key==='string'&&typeof x.label==='string'&&typeof x.at==='number'&&!!x.d&&typeof x.d.A==='string'&&typeof x.d.B==='string'&&Object.prototype.hasOwnProperty.call(x.d.names||{},x.d.A)&&Object.prototype.hasOwnProperty.call(x.d.names||{},x.d.B)
  &&Array.isArray(x.d.hist)&&x.d.hist.length>0&&x.d.hist.every(okHist)&&okNames(x.d.names)&&(x.d.winner==null||typeof x.d.winner==='string')&&(x.d.reason==null||typeof x.d.reason==='string')&&(x.d.me==null||typeof x.d.me==='string');
-const okLocal=s=>!!s&&typeof s==='object'&&(s.ai==null||Object.prototype.hasOwnProperty.call(AI_LEVELS,s.ai))&&Number.isInteger(s.t)&&s.t>=0&&Array.isArray(s.bd)&&s.bd.length===N&&s.bd.every(r=>Array.isArray(r)&&r.length===N&&r.every(v=>v===0||v===1||v===2))
+const okLocal=s=>!!s&&typeof s==='object'&&(s.ai==null||s.ai==='claude'||Object.prototype.hasOwnProperty.call(AI_LEVELS,s.ai))&&Number.isInteger(s.t)&&s.t>=0&&Array.isArray(s.bd)&&s.bd.length===N&&s.bd.every(r=>Array.isArray(r)&&r.length===N&&r.every(v=>v===0||v===1||v===2))
  &&!!s.pts&&Number.isInteger(s.pts.A)&&Number.isInteger(s.pts.B)&&Array.isArray(s.hist)&&s.hist.every(okHist)&&typeof s.id==='string'&&/^[0-9a-f]{1,16}$/.test(s.id)
  &&!!s.warn&&Number.isInteger(s.warn.A)&&Number.isInteger(s.warn.B)&&(s.last==null||okHist(s.last))&&Number.isInteger(s.td)&&Number.isInteger(s.tb)&&(s.names==null||okNames(s.names))
  &&['A','B'].includes(s.first)&&(s.sun==null||['A','B'].includes(s.sun))&&(s.hu==null||['A','B'].includes(s.hu))&&(s.winner==null||['A','B'].includes(s.winner))&&(s.reason==null||(typeof s.reason==='string'&&s.reason.length<=20))
@@ -3576,9 +3922,7 @@ function renderArchive(){const box=$('#archive');if(!box)return;const a=archList
  renderRecent()}
 function renderRecent(){const box=$('#recent');if(!box)return;const a=archList().slice(0,6);
  box.innerHTML=a.length?`<h2>최근</h2><div class="rgrid">${a.map((x,i)=>{const d=x.d,[r,c]=resOf(d);return `<button data-act="arc" data-i="${i}"><b class="${c}">${r}<small>${int(d.hist[d.hist.length-1].t)}턴</small></b><span>${esc(x.label)}</span></button>`}).join('')}</div>`:'<div class="rnone"><h2>최근</h2><p class="sub">아직 없음 · 끝난 대국은 여기서 바로 복기해요</p></div>'}
-function renderAiResume(){const c=$('#aiResume');if(!c)return;const s=loadLocal();
- if(!s||!s.ai||s.phase==='over'){c.classList.add('hide');return}c.classList.remove('hide');c.className='card resume';
- c.innerHTML=`<svg class="thumb" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#d9a95e"/><path d="M0 11H44M0 22H44M0 33H44M11 0V44M22 0V44M33 0V44" stroke="#5a3a14" stroke-opacity=".5"/><circle cx="11" cy="22" r="5" fill="#141617"/><circle cx="22" cy="22" r="5" fill="#f6f3ec"/><circle cx="22" cy="11" r="5" fill="#141617"/><circle cx="33" cy="33" r="5" fill="#f6f3ec"/></svg><div class="rt"><b>이어하기</b><span>vs ${esc(AI_LEVELS[s.ai].name+' AI')} · ${s.t}턴</span></div><button class="go" data-act="lresume" aria-label="이어서 두기"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>`}
+function renderAiResume(){const c=$('#aiResume');if(c){c.classList.add('hide');c.innerHTML=''}} // AI 대국 이어 두기 없앰(12/2)
 // 화면 읽기 프로그램용 진행 알림(보이지 않는 알림 영역). 대국 중 비공개 원칙대로 내 정보와 돌 결과만 읽음
 function showMyTurn(vs,what){const e=$('#myturn');if(!e||UI.view!=='game'||UI.review)return;if(!$('#coin').classList.contains('hide')){setTimeout(()=>showMyTurn(vs,what),500);return}snd('turn');const v=vstate();if(!v||v.phase!==vs.phase||v.t!==vs.t)return;
  e.querySelector('.st').className='st '+(vs.me===vs.A?'k':'w');e.querySelector('small').textContent=what;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(showMyTurn.t);showMyTurn.t=setTimeout(()=>e.classList.remove('on'),1550);
@@ -3613,7 +3957,7 @@ async function profLoad(){if(!(user&&user.firebase&&db&&SEAT&&user.google&&user.
  if(!d||typeof d!=='object')return;let got=false;
  if(typeof d.nick==='string'&&d.nick.trim()&&!lget('bo-nick')){const n=d.nick.trim().slice(0,12);lset('bo-nick',n);$('#nick').value=n;syncNick();got=true}
  if(d.airec&&typeof d.airec==='object'&&!Array.isArray(d.airec)){let r={};try{r=JSON.parse(lget('bo-airec')||'{}')||{}}catch(e){}if(!r||typeof r!=='object'||Array.isArray(r))r={};
-  for(const k of Object.keys(AI_LEVELS)){const x=d.airec[k];if(!x||typeof x!=='object')continue;const y=r[k]&&typeof r[k]==='object'?r[k]:(r[k]={w:0,l:0,d:0});for(const f of ['w','l','d']){const v=Math.min(1e5,int(x[f]));if(v>int(y[f])){y[f]=v;got=true}}}
+  for(const k of Object.keys(AI_LEVELS).concat(['claude'])){const x=d.airec[k];if(!x||typeof x!=='object')continue;const y=r[k]&&typeof r[k]==='object'?r[k]:(r[k]={w:0,l:0,d:0});for(const f of ['w','l','d']){const v=Math.min(1e5,int(x[f]));if(v>int(y[f])){y[f]=v;got=true}}}
   lset('bo-airec',JSON.stringify(r));renderLevels()}
  if(!lrnLocal()&&aiLearnClean(d,0,0)){lset('bo-ailearn',JSON.stringify({v:1,h:d.h.map(x=>Math.max(0,int(x))),g:int(d.g)}));lrnApply();got=true}
  if(got){lset('bo-tut-done','1');const w=$('#welcome');if(w)w.classList.add('hide');toast('구글 계정 기록을 불러왔어요')}}
@@ -3684,7 +4028,7 @@ function renderAll(){document.body.classList.toggle('rvmode',!!UI.review);try{co
  {const v=vstate();if(v&&v.first&&v.t===1&&!v.hist.length&&['designate','bet','reveal'].includes(v.phase))showCoin(v,'bo-coin-'+(UI.mode==='local'?'L'+L.s.id:G.gid))}
  const vs=vstate();if(vs&&vs.phase==='over'&&!revealing())$('#turnres').classList.add('hide');$('#resignBtn').classList.toggle('hide',!(vs&&vs.me&&['designate','bet','reveal','seed'].includes(vs.phase)&&(UI.mode==='online'||(UI.mode==='local'&&L.s&&L.s.bot))&&!UI.review));
  $('#skipBtn').classList.toggle('hide',UI.mode!=='tut'||!!(T.s&&TUT[T.s.step].end));
- $('#gttl').textContent=UI.review?'복기':G.meta&&G.meta.ranked&&UI.mode==='online'?'랭크 게임':UI.mode==='tut'?'튜토리얼':UI.mode==='local'?(L.s&&L.s.cas?`${L.s.bot.nick}의 방`+(isAdmin()?botModelTag(L.s):''):L.s&&L.s.bot?'랭크 게임'+(isAdmin()?botModelTag(L.s):''):L.s&&L.s.ai?(`${AI_LEVELS[L.s.ai].name} AI`):'한 폰 대국'):(G.meta?`${G.meta.hostNick||''}의 방`:'베팅 오목');
+ $('#gttl').textContent=UI.review?'복기':G.meta&&G.meta.ranked&&UI.mode==='online'?'랭크 게임':UI.mode==='tut'?'튜토리얼':UI.mode==='local'?(L.s&&L.s.cas?`${L.s.bot.nick}의 방`+(isAdmin()?botModelTag(L.s):''):L.s&&L.s.bot?'랭크 게임'+(isAdmin()?botModelTag(L.s):''):L.s&&L.s.ai?aiNm(L.s.ai):'한 폰 대국'):(G.meta?`${G.meta.hostNick||''}의 방`:'베팅 오목');
 }
 
 // ===== 온라인: 저장·자동 처리 =====
@@ -3833,7 +4177,7 @@ async function leaveRoom(){
  }
  goLobby();
 }
-function leaveGame(keepW){G.unsubs.forEach(u=>{try{u()}catch(e){}});G.unsubs=[];if(G.room){G.room.leave().catch(()=>{});G.room=null}G.online=new Set();if(!keepW)try{wUnreg()}catch(e){}G.watch=null;G.oppWn=0}
+function leaveGame(keepW){try{CLW.stop()}catch(e){}G.unsubs.forEach(u=>{try{u()}catch(e){}});G.unsubs=[];if(G.room){G.room.leave().catch(()=>{});G.room=null}G.online=new Set();if(!keepW)try{wUnreg()}catch(e){}G.watch=null;G.oppWn=0}
 function enterGame(gid,opt){
  if(typeof gid!=='string'||!GIDRE.test(gid))return;
  if(!db){toast('오프라인');return}
@@ -4436,7 +4780,7 @@ function renderAiRec(){
  let r={};try{r=JSON.parse(lget('bo-airec')||'{}')||{}}catch(e){}
  const x=r[UI.aiLevel],ln=(LEVELS.find(([k])=>k===UI.aiLevel)||[0,''])[1];$('#aiRec').textContent=x&&typeof x==='object'?`${ln} ${int(x.w)}승 ${int(x.l)}패${int(x.d)?` ${int(x.d)}무`:''}`:'';
 }
-function addAiRec(level,res){let r={};try{r=JSON.parse(lget('bo-airec')||'{}')||{}}catch(e){}if(!r||typeof r!=='object'||Array.isArray(r))r={};if(!Object.prototype.hasOwnProperty.call(AI_LEVELS,level))return;const x=r[level]&&typeof r[level]==='object'?r[level]:(r[level]={w:0,l:0,d:0});const t0=aiTopWin();x[res]=int(x[res])+1;lset('bo-airec',JSON.stringify(r));renderAiRec();profSave();const t1=aiTopWin();if(t1>t0){renderLevels();return{next:t1+1<LEVELS.length&&t1+1>t0+1?LEVELS[t1+1][0]:null,rank:t0<1&&t1>=1}}return null}
+function addAiRec(level,res){if(level==='claude'){const a=aiWinsMap(),r=a.claude&&typeof a.claude==='object'?a.claude:(a.claude={w:0,l:0,d:0});r[res]=int(r[res])+1;lset('bo-airec',JSON.stringify(a));try{renderClCard()}catch(e){}profSave();return null}let r={};try{r=JSON.parse(lget('bo-airec')||'{}')||{}}catch(e){}if(!r||typeof r!=='object'||Array.isArray(r))r={};if(!Object.prototype.hasOwnProperty.call(AI_LEVELS,level))return;const x=r[level]&&typeof r[level]==='object'?r[level]:(r[level]={w:0,l:0,d:0});const t0=aiTopWin();x[res]=int(x[res])+1;lset('bo-airec',JSON.stringify(r));renderAiRec();profSave();const t1=aiTopWin();if(t1>t0){renderLevels();return{next:t1+1<LEVELS.length&&t1+1>t0+1?LEVELS[t1+1][0]:null,rank:t0<1&&t1>=1}}return null}
 
 // ===== 랭크 매칭: 대기 중인 사람끼리 점수가 비슷한 상대와 자동으로 짝지음 =====
 // 서버가 없어서 모든 폰이 같은 규칙으로 짝을 계산하고, 자리 id가 작은 쪽이 방을 열어 상대 알림함에 알려줌
@@ -4608,7 +4952,7 @@ function setTheme(v){v=v==='light'?'light':'dark';document.documentElement.datas
 // ===== 로비 =====
 const LEVELS=[['beginner','Easy'],['mid','Normal'],['pro','Hard'],['ultimate','Ultimate']];
 // 난이도 한 줄 소개(고른 난이도 아래)
-const LV_LINE={beginner:'처음이라면 여기서부터',mid:'기본기를 익히는 단계',pro:'본격적인 심리전',ultimate:'불패의 신급 AI'};
+const LV_LINE={beginner:'처음이라면 여기서부터',mid:'기본기를 익히는 단계',pro:'본격적인 심리전',ultimate:'심안 앞의 마지막 관문'};
 // 단계 열기: 앞 단계(또는 그 위 단계)를 한 번이라도 이기면 다음 단계가 열림. 랭크 게임은 고수 이상을 이겨야 열림
 function aiWinsMap(){let r={};try{r=JSON.parse(lget('bo-airec')||'{}')||{}}catch(e){}return r&&typeof r==='object'&&!Array.isArray(r)?r:{}}
 function aiTopWin(){const r=aiWinsMap();let top=-1;LEVELS.forEach(([k],i)=>{const x=r[k];if(x&&typeof x==='object'&&int(x.w)>0)top=i});return top}
@@ -4616,7 +4960,7 @@ const lvOpen=i=>i<=aiTopWin()+1,rankOpen=()=>aiTopWin()>=1; // 랭크 게임: AI
 function lvFix(){const i=LEVELS.findIndex(([k])=>k===UI.aiLevel);if(i<0||!lvOpen(i)){let j=0;LEVELS.forEach((_,x)=>{if(lvOpen(x))j=x});UI.aiLevel=LEVELS[j][0]}}
 function renderAiTime(){const on=lget('bo-aitime')==='1';$('#aitime').innerHTML=`<button data-act="aitime" data-v="0" aria-pressed="${!on}"><svg viewBox="0 0 24 24"><path d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4z"/></svg>무제한</button><button data-act="aitime" data-v="1" aria-pressed="${on}"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>20·30초</button>`}
 function renderFirst(){}
-function renderLevels(){lvFix();{const e=$('#lvLine');if(e){e.textContent=LV_LINE[UI.aiLevel]||'';e.classList.toggle('god',UI.aiLevel==='ultimate')}}$('#levels').innerHTML=LEVELS.map(([k,n],i)=>{const op=lvOpen(i);return `<button data-act="level" data-k="${k}" aria-pressed="${UI.aiLevel===k}"${op?'':` class="lock" aria-disabled="true" aria-label="${n} 잠겨 있어요"`}><span class="lvn">${op?'':'<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}${n}</span><span class="pw" aria-hidden="true">${[0,1,2,3].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span></button>`}).join('');renderAiRec();try{renderMM()}catch(e){}}
+function renderLevels(){lvFix();{const e=$('#lvLine');if(e){e.textContent=LV_LINE[UI.aiLevel]||'';e.classList.toggle('god',UI.aiLevel==='ultimate')}}$('#levels').innerHTML=LEVELS.map(([k,n],i)=>{const op=lvOpen(i);return `<button data-act="level" data-k="${k}" aria-pressed="${UI.aiLevel===k}"${op?'':` class="lock" aria-disabled="true" aria-label="${n} 잠겨 있어요"`}><span class="lvn">${op?'':'<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}${n}</span><span class="pw" aria-hidden="true">${[0,1,2,3].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span></button>`}).join('');renderAiRec();try{renderMM()}catch(e){}try{renderClCard()}catch(e){}}
 function renderPresets(){$('#presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-act="preset" data-i="${i}" aria-pressed="${UI.preset===i}"><b>${p.l}</b><span>${p.d?`${p.d}·${p.b}초`:'∞'}</span></button>`).join('')}
 let lobbyRooms=[];
 // 내가 들어갔던 방(이어하기·진행 중 표시용): 이 기기에 최근 8개 기억 → 문서별 구독
@@ -4663,6 +5007,7 @@ const L={
   // AI 상대 랭크 게임: 시작할 때 두 점수를 적어 두고(결과 화면의 점수 변동용), 끝나기 전에 앱을 닫으면 다음에 열 때 패로 기록
   // 시작할 때 점수를 새로 계산해 두고(st), 결과 문서에도 st를 남김 → 예상치 = 실제 반영치
   if(bot&&!cas){const st=Date.now();try{rankCompute(st-1)}catch(e){}const P=rkP,o=BOTPRE+bot.id;this.s.rk={st,me:{r:P(SEAT).r,g:P(SEAT).g,ws:P(SEAT).ws||0,ls:P(SEAT).ls||0},op:{r:P(o).r,g:P(o).g,bot:1},pw:pairWeight(SEAT,o),sn:(RK.season||seasonOf(Date.now())).n};lset('bo-bplay',JSON.stringify({gid:'k'+this.s.id,bot:bot.id}))}
+  if(ai==='claude'){this.s.clSeed=crypto.getRandomValues(new Uint32Array(1))[0];CLW.start(this.s.id,this.s.clSeed)}
   this.next()},
  next(){const s=this.s;s.t++;s.toThis=false;s.ph0=Date.now();s.sun=s.t%2?s.first:(s.first==='A'?'B':'A');s.hu=s.sun==='A'?'B':'A';s.pts.A+=10;s.pts.B+=10;s.cells=null;s.bets={};s.stage=0;UI.sel=null;
   if(!legalTriples(s.bd).length){s.phase='over';s.winner=null;s.reason='둘 곳 없음';if(s.ai&&!s.bot)addAiRec(s.ai,'d');if(s.bot)botFinish(s)}else s.phase='designate';UI.panelKey='';
@@ -4670,23 +5015,27 @@ const L={
  // AI 차례: 공개 정보와 AI 자신의 정보만 넘김(사람 베팅·점수 없음)
  aiView(extra){const s=this.s;return Object.assign({level:s.ai,bd:s.bd.map(r=>r.slice()),t:s.t,aiSun:s.sun==='B',aiPts:s.pts.B,aiCol:2,mem:s.mem},extra||{})},
  aiTurn(){const s=this.s,id=s.id,t=s.t;setTimeout(()=>{if(this.s!==s||s.t!==t||s.phase!=='designate')return;
-  const v=this.aiView();AIWK.call('des',v,()=>aiDesignate(this.aiView())).then(o=>{if(this.s!==s||s.t!==t||s.phase!=='designate')return;if(o.mem)s.mem=o.mem;
+  const v=this.aiView();(s.ai==='claude'?CLW.call(s.id,'des',{g:clG(s)}).then(o=>o.err?{r:aiDesignate(this.aiView({level:'ultimate'}))}:(s.clDes=o.ms,o)):AIWK.call('des',v,()=>aiDesignate(this.aiView()))).then(o=>{if(this.s!==s||s.t!==t||s.phase!=='designate')return;if(o.mem)s.mem=o.mem;
    const cells=validTriple(s.bd,o.r)||legalTriples(s.bd)[0];s.cells=cells;this.startBet();renderAll()})},(t===1&&s.firstBy==='coin'?(coinDone.size>1?2400:4200):t===1?2600:RV_MS+500)+(s.bot?1800+Math.random()*6500:0))},
  startBet(){const s=this.s;s.phase='bet';s.ph0=Date.now();UI.sel=null;UI.panelKey='';
   // AI 베팅 계산은 화면을 먼저 그린 뒤에(저사양 폰에서 '확정' 누른 뒤 멈칫하지 않게)
   if(s.ai){s.aiBet=null;s.aiTok=0;s.stage=1;const t=s.t;if(s.bot){s.botAt=Date.now()+2200+Math.random()*Math.min(11000,4000+t*500);setTimeout(()=>{if(this.s===s&&s.t===t)renderPlayers()},s.botAt-Date.now()+40)}requestAnimationFrame(()=>setTimeout(()=>{if(this.s===s&&s.t===t&&s.phase==='bet')this.aiPrep()},0))}else s.stage=0},
  aiPrep(sync){const s=this.s;if(!s||!s.ai||s.aiBet)return;const fin=b=>{b=styleBid(s.bot&&!s.cas?botStyle(s.bot.id):'',s,b);s.aiBet=b;s.aiSalt=rhex(8);s.aiSeal=aiSealOf(s,s.aiBet,s.aiSalt);this.save&&this.save();UI.panelKey='';renderAll()};
   // 확정 버튼처럼 바로 값이 필요하면 지금 계산(일꾼 결과는 버림)
+  if(s.ai==='claude'){if(sync||s.aiTok)return;const tok=s.aiTok=Math.random(),t=s.t;
+   CLW.call(s.id,'bid',{g:clG(s),cells:s.cells,col:2}).then(o=>{if(this.s!==s||s.aiTok!==tok||s.aiBet||s.t!==t)return;s.aiTok=0;
+    const b=o.err?aiBid(this.aiView({level:'ultimate',cells:s.cells})):o.r.b;s.clCur={ms:(o.ms||0)+(s.sun==='B'?s.clDes||0:0),e:o.r&&o.r.est||null,fb:!!o.err};s.clDes=0;fin(b);
+    if(s.phase==='bet'&&s.stage===4&&s.bets.A){s.bets.B=s.aiBet;this.resolve()}});return}
   if(sync){s.aiTok=0;fin(aiBid(this.aiView({cells:s.cells})));return}
   if(s.aiTok)return;const tok=s.aiTok=Math.random(),t=s.t;
   AIWK.call('bid',this.aiView({cells:s.cells}),()=>aiBid(this.aiView({cells:s.cells}))).then(o=>{if(this.s!==s||s.aiTok!==tok||s.aiBet||s.t!==t)return;s.aiTok=0;if(o.mem)s.mem=o.mem;fin(o.r)})},
  vs(){const s=this.s;const hide=h=>h&&s.ai?Object.assign({},h,{bets:{A:h.bets.A}}):h;
-  return{first:s.first,firstBy:s.firstBy,phase:s.phase,t:s.t,sun:s.sun,hu:s.hu,board:s.bd,pts:s.ai&&s.phase!=='over'?{A:s.pts.A}:s.pts,warn:s.warn,hist:s.ai?s.hist.map(hide):s.hist,last:hide(s.last),cells:s.cells,A:'A',B:'B',me:s.ai?'A':null,names:s.bot?{A:'나',B:s.bot.nick}:s.ai?{A:'나',B:AI_LEVELS[s.ai].name+' AI'}:{A:(s.names||{}).A||'흑',B:(s.names||{}).B||'백'},actor:!s.ai&&s.phase==='bet'?this.actor():null,winner:s.winner,reason:s.reason,timers:{d:s.td||0,b:s.tb||0},spect:false}},
+  return{first:s.first,firstBy:s.firstBy,phase:s.phase,t:s.t,sun:s.sun,hu:s.hu,board:s.bd,pts:s.ai&&s.phase!=='over'?{A:s.pts.A}:s.pts,warn:s.warn,hist:s.ai?s.hist.map(hide):s.hist,last:hide(s.last),cells:s.cells,A:'A',B:'B',me:s.ai?'A':null,names:s.bot?{A:'나',B:s.bot.nick}:s.ai?{A:'나',B:aiNm(s.ai)}:{A:(s.names||{}).A||'흑',B:(s.names||{}).B||'백'},actor:!s.ai&&s.phase==='bet'?this.actor():null,winner:s.winner,reason:s.reason,timers:{d:s.td||0,b:s.tb||0},spect:false}},
  panel(){const s=this.s,p=$('#panel'),nm=x=>esc((s.names||{})[x]||(x==='A'?'흑':'백'));
   if(s.ai){const key=['AI',s.phase,s.t,s.stage,JSON.stringify(UI.sel),s.cas&&s.cas.wait?1:0].join('|');if(key===UI.panelKey){if(s.phase==='bet')updateBetSum(s.pts.A);return}UI.panelKey=key;
    const v=this.vs();
-   if(s.phase==='designate')p.innerHTML=s.sun==='A'?phLast(v)+designPanel(v,''):waitBox((s.bot?'상대가 고르는 중':'AI가 고르는 중')+(s.td?'<span class="wleft" id="wleft"></span>':''),lastLine(v));
-   else if(s.phase==='bet'&&s.stage===4)p.innerHTML=waitBox('상대 기다리는 중'+(s.td?'<span class="wleft" id="wleft"></span>':''),Array.isArray(s.bets.A)?`<div class="sealed">${ecoMySeal()}${s.bets.A.map((x,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(x)}</span>`).join('')}</div>`:''); // 사람과 두는 판과 같은 모양(문구·봉인한 내 칩)
+   if(s.phase==='designate')p.innerHTML=s.sun==='A'?phLast(v)+designPanel(v,''):waitBox((s.bot?'상대가 고르는 중':s.ai==='claude'?'심안이 세 칸을 고르는 중':'AI가 고르는 중')+(s.td?'<span class="wleft" id="wleft"></span>':''),lastLine(v));
+   else if(s.phase==='bet'&&s.stage===4)p.innerHTML=waitBox((s.ai==='claude'&&!s.aiBet?'심안이 수를 읽는 중':'상대 기다리는 중')+(s.td?'<span class="wleft" id="wleft"></span>':''),Array.isArray(s.bets.A)?`<div class="sealed">${ecoMySeal()}${s.bets.A.map((x,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(x)}</span>`).join('')}</div>`:''); // 사람과 두는 판과 같은 모양(문구·봉인한 내 칩)
    else if(s.phase==='bet'){const bk='L:'+s.id+':'+s.t+':A';if(UI.betKey!==bk){UI.betKey=bk;UI.bet=[1,1,1];UI.bcol=0}p.innerHTML=`${phLast(v)}${hint(betTip(s.t,s.bd,s.cells,1))}${betRows(s.cells,s.pts.A)}${betFoot('lsubmit','봉인')}`;updateBetSum(s.pts.A)}
    else if(s.phase==='over'&&s.cas)p.innerHTML=s.cas.wait?waitBox('상대 기다리는 중'):overSheet(v,{vs:esc(s.bot.nick),primary:'<button class="btn wide" data-act="fkagain">한 판 더</button>'});
    else if(s.phase==='over'&&s.bot){const dl=botDelta(s),pw=s.rk&&s.rk.pw.n,took=s.hist.reduce((a,x)=>a+x.win.filter(w=>w==='A').length,0),cells=s.hist.reduce((a,x)=>a+x.cells.length,0);
@@ -4700,7 +5049,7 @@ const L={
     const ag='<button class="btn ghost" data-act="lagain">한 판 더</button>',rk='<button class="btn ghost" data-act="lrank">랭크 게임</button>';
     const o=nx?{primary:`<button class="btn wide" data-act="lnext" data-k="${nx[0]}">${nx[1]} 도전</button>`,extra:ag+(u.rank?rk:''),extraN:u.rank?2:1}
      :u&&u.rank?{primary:'<button class="btn wide" data-act="lrank">랭크 게임 하러 가기</button>',extra:ag,extraN:1}:{primary:'<button class="btn wide" data-act="lagain">한 판 더</button>'};
-    p.innerHTML=overSheet(v,Object.assign({vs:esc(v.names.B),note:note+first},o))}
+    p.innerHTML=overSheet(v,Object.assign({vs:esc(v.names.B),note:note+first+(s.ai==='claude'?clOverNote(s):'')},o))}
    setSheet((s.phase==='designate'&&s.sun==='A')||(s.phase==='bet'&&s.stage!==4));return}
   const key=['L',s.phase,s.t,s.stage,JSON.stringify(UI.sel)].join('|');if(key===UI.panelKey){if(s.phase==='bet')updateBetSum(s.pts[this.actor()]);return}UI.panelKey=key;
   const v=this.vs();
@@ -4713,12 +5062,7 @@ const L={
   else if(s.phase==='over')p.innerHTML=overSheet(v,{title:s.winner?nm(s.winner)+' 승':'무승부',primary:'<button class="btn wide" data-act="lagain">한 판 더</button>'});
   setSheet(s.phase==='designate'||(s.phase==='bet'&&(s.stage===1||s.stage===3)));
  },
- save(){const s=this.s;if(!s)return;if(s.phase==='over'&&!s.arch){s.arch=1;const v=this.vs();archiveGame({hist:s.hist,A:'A',B:'B',names:v.names,me:v.me,winner:s.winner,reason:s.reason,ai:!!s.ai&&!s.bot},'L'+s.id,s.cas?'친구 대국 · '+s.bot.nick:s.bot?'랭크 게임 · '+s.bot.nick:s.ai?(AI_LEVELS[s.ai].name+' AI'):'한 폰 대국')}if(!s.ai||s.bot)return;if(s.phase==='over'){try{localStorage.removeItem('bo-local')}catch(e){}delete mem['bo-local']}else{const k=s.phase+'|'+s.t;if(this.savedK===k)return;this.savedK=k;
-  // AI의 봉인된 베팅은 저장하지 않음(이어 둘 때 새로 봉인)
-  const c=Object.assign({},s);delete c.aiBet;delete c.aiSalt;delete c.aiSeal;delete c.aiTok;lset('bo-local',JSON.stringify(c))}},
- resume(){const s=loadLocal();if(!s||!s.ai){toast('이어 둘 판 없음');renderAiResume();return}if(s.td&&s.phase!=='over'){s.ph0=Date.now();s.toThis=false}
-  leaveGame();UI.mode='local';UI.review=false;this.s=s;UI.sel=null;UI.panelKey='';UI.animT=s.last?s.last.t:-1;show('game');$('#cover').classList.add('hide');coinDone.add('bo-coin-L'+s.id);
-  this.savedK='';if(s.ai==='ultimate'){try{lrnApply();lrnLoadShared()}catch(e){}}if(s.phase==='designate'&&s.sun==='B')this.aiTurn();else if(s.phase==='bet')this.startBet();renderAll()},
+ save(){const s=this.s;if(!s)return;if(s.phase==='over'&&!s.arch){s.arch=1;const v=this.vs();archiveGame({hist:s.hist,A:'A',B:'B',names:v.names,me:v.me,winner:s.winner,reason:s.reason,ai:!!s.ai&&!s.bot},'L'+s.id,s.cas?'친구 대국 · '+s.bot.nick:s.bot?'랭크 게임 · '+s.bot.nick:s.ai?aiNm(s.ai):'한 폰 대국')}},
  // 랭크 연습: 시간 초과 처리(세 칸 무작위 / 칸마다 1점, 3턴 연속이면 기권패)
  tick(){const s=this.s;if(!s||!s.ai||!s.td||s.phase==='over'||UI.review||UI.view!=='game'||UI.mode!=='local'||document.hidden||hiddenAt)return;
   const ck=phaseClock(this.vs());if(!ck||ck.el<ck.dur)return;s.toThis=true;
@@ -4727,6 +5071,7 @@ const L={
  actor(){const s=this.s;return s.ai?'A':s.stage<2?s.sun:s.hu},
  cover(who){const c=$('#cover'),n=esc((this.s.names||{})[who]||(who==='A'?'흑':'백'));c.innerHTML=`<button class="btn ghost small" data-act="lobby" style="position:absolute;left:16px;top:calc(14px + env(safe-area-inset-top));background:rgba(255,255,255,.08);color:#e9f0ee">나가기</button><div><h2><span class="st ${who==='A'?'k':'w'}"></span>${n} 차례</h2><p>${n}에게 폰을 넘겨 주세요</p><button class="btn" data-act="uncover" style="margin-top:16px;min-width:200px">${n} 베팅 보기</button></div>`;c.classList.remove('hide')},
  submit(){const s=this.s,who=this.actor();if(!validBets(UI.bet,s.pts[who]))return;s.bets[who]=UI.bet.slice();
+  if(s.ai==='claude'&&!s.aiBet){s.stage=4;UI.panelKey='';this.aiPrep();renderAll();return}
   if(s.ai){this.aiPrep(true);s.bets.B=s.aiBet;
    // AI 상대 랭크 게임: 상대가 아직 '고민 중'이면 봉인될 때까지 기다렸다가 개봉(사람과 같은 흐름)
    if(s.bot&&Date.now()<s.botAt){s.stage=4;UI.panelKey='';const t=s.t;setTimeout(()=>{if(this.s===s&&s.t===t&&s.phase==='bet'&&s.stage===4)this.resolve()},s.botAt-Date.now());renderAll();return}}
@@ -4738,6 +5083,7 @@ const L={
   for(const x of ['A','B'])s.pts[x]-=s.bets[x][0]+s.bets[x][1]+s.bets[x][2];
   s.last={t:s.t,sun:s.sun,hu:s.hu,cells:s.cells,bets:{A:s.bets.A,B:s.bets.B},win,auto:s.ai&&s.autoBet?{A:true}:{}};s.autoBet=false;if(s.ai&&!s.bot){s.last.seal=s.aiSeal;s.last.salt=s.aiSalt;s.last.gid=s.id}s.hist.push(s.last);
   if(s.ai)aiObserve(s.mem,s.t,s.sun==='B',s.aiBet,win.map(w=>w==='B'));
+  if(s.ai==='claude'){s.last.cl=s.clCur||null;s.clCur=null;const h=s.last;CLW.call(s.id,'obs',{g:clG(s),bids:s.aiBet,won:win.map(w=>w==='B')}).then(o=>{if(o.err||!o.r)return;if(typeof o.r.wp!=='number')return;h.wp=Math.round(o.r.wp*1000)/1000;if(this.s===s){UI.clWpT=h.t;renderPlayers()}})}
   const fA=fiveLines(s.bd,1).length,fB=fiveLines(s.bd,2).length;
   if(s.td){s.warn.A=s.toThis?s.warn.A+1:0}
   if(fA||fB){s.phase='over';s.winner=fA>fB?'A':fB>fA?'B':s.hu;s.reason=fA&&fB?'동시 오목':'오목';UI.panelKey='';if(s.ai&&!s.bot)s.unl=addAiRec(s.ai,s.winner==='A'?'w':'l');if(s.unl&&s.unl.rank)setTimeout(rankIntro,3600);if(s.bot)botFinish(s);if(s.ai){aiLearnAfter({hist:s.hist,A:'A',B:'B',ai:true},'L'+s.id);aiGameUpload(s)}}
@@ -4767,6 +5113,22 @@ const AIWK={w:null,ok:null,id:0,cb:new Map(),learn:null,
    const to=setTimeout(()=>{if(done)return;done=true;this.cb.delete(id);res({r:sync(),sync:true})},3000);
    this.cb.set(id,d=>{if(done)return;done=true;clearTimeout(to);if(d.err)res({r:sync(),sync:true});else res({r:d.r,mem:d.mem})});
    try{this.w.postMessage({id,op,args:[v]})}catch(e){done=true;clearTimeout(to);this.cb.delete(id);res({r:sync(),sync:true})}})}};
+// vs Claude 전용 일꾼: Claude는 상대 예측(그림자)을 대국 내내 들고 있어야 해서 판마다 새 일꾼 하나를 씀.
+// 한 수에 몇 초~수십 초 걸릴 수 있어 3초 대신 넉넉히 기다림(화면은 안 멈춤). 일꾼이 실패하면 그 수만 Ultimate가 대신 둠
+const CLW={w:null,id:0,cb:new Map(),gid:null,
+ start(gid,seed){this.stop();try{const sc=[...document.scripts].find(x=>x.textContent.includes('// ===== CLAUDE AI START'));const t=sc.textContent,a=t.indexOf('// ===== ENGINE START'),b=t.indexOf('// ===== CLAUDE AI END');
+   const src='"use strict";\n'+t.slice(a,b)+"\nlet BOT=null;onmessage=e=>{const {id,op,a}=e.data;try{let r=null;if(op==='new')BOT=CLAI.make(a.seed,a.col);else if(op==='des')r=BOT.designate(a.g);else if(op==='bid'){const b=BOT.bid(a.g,a.cells);r={b,est:a.g._est&&a.g._est[a.col]||null}}else if(op==='obs'){BOT.observe(a.g,a.bids,a.won);r={wp:BOT.now(a.g)}}postMessage({id,r})}catch(x){postMessage({id,err:String(x)})}}";
+   this.w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));this.gid=gid;
+   this.w.onmessage=e=>{const f=this.cb.get(e.data.id);if(f){this.cb.delete(e.data.id);f(e.data)}};this.w.onerror=()=>this.fail();
+   this.w.postMessage({id:0,op:'new',a:{seed,col:2}});return true}catch(e){this.w=null;return false}},
+ stop(){if(this.w){try{this.w.terminate()}catch(e){}}this.w=null;this.gid=null;this.fail()},
+ fail(){for(const f of this.cb.values())f({err:'w'});this.cb.clear()},
+ call(gid,op,a){return new Promise(res=>{if(!this.w||this.gid!==gid){res({err:'w'});return}const id=++this.id,t0=Date.now();
+  const to=setTimeout(()=>{if(this.cb.delete(id))res({err:'t'})},180000);
+  this.cb.set(id,d=>{clearTimeout(to);res(Object.assign({ms:Date.now()-t0},d))});try{this.w.postMessage({id,op,a})}catch(e){this.cb.delete(id);clearTimeout(to);res({err:'w'})}})},
+ post(gid,op,a){if(this.w&&this.gid===gid)try{this.w.postMessage({id:0,op,a})}catch(e){}}};
+// Claude에게 넘기는 판: 공개 정보 + Claude 자신의 칩만(사람 칩·베팅 없음). Claude는 백(2)
+const clG=s=>({bd:s.bd.map(r=>r.slice()),t:s.t,sun:s.sun==='A'?1:2,pts:{2:s.pts.B},cells:s.cells});
 function lrnLoadShared(){if(LRN.loading||LRN.shared||!db)return;LRN.loading=true;
  db.collection('ailearn').orderBy('ts','desc').limit(user&&user.firebase?60:200).get().then(qs=>{LRN.shared=qs.docs.map(x=>({id:x.id,data:lrnNorm(x.data())}));lrnApply()}).catch(()=>{}).finally(()=>{LRN.loading=false})}
 let lrnT=0;
@@ -4833,7 +5195,7 @@ const RV={d:null,i:0,
   let seal='';
   if(d.ai&&h.seal){const pre=`ai|${h.gid}|${h.t}|${cellsKey(h.cells)}|${(h.bets[d.B]||[]).join(',')}|${h.salt}`,ok=sha256(pre)===h.seal;
    seal=`<details class="vfy"><summary><span class="${ok?'ok':'bad'}">${ok?IC.check.replace('<svg','<svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.6;vertical-align:-2px"')+' AI 봉인 확인':'AI 봉인 불일치'}</span><span class="grow"></span></summary><div class="vb">아래 원문을 SHA-256으로 계산하면 베팅 때 확인한 코드가 나와요.<code>${esc(pre)}</code><code>${esc(h.seal)}</code><button class="btn ghost small" data-act="copyvfy" aria-label="봉인 원문 복사" data-v="${esc(pre+'\n'+h.seal)}">복사</button></div></details>`}
-  p.innerHTML=`<div class="rvh"><div>${stn(first)}${nm(first)}</div><div>${nm(second)}${stn(second)}</div></div>${rows}${meta?`<div class="rvmeta"><span>${meta}</span></div>`:''}${seal}${rvaiBlock(d,i)/* FEAT */}
+  p.innerHTML=`<div class="rvh"><div>${stn(first)}${nm(first)}</div><div>${nm(second)}${stn(second)}</div></div>${rows}${meta?`<div class="rvmeta"><span>${meta}</span></div>`:''}${seal}${clRvBlock(d,i)}${rvaiBlock(d,i)/* FEAT */}
    <div class="rvnav"><button class="ibtn" data-act="rvprev" ${i?'':'disabled'} aria-label="이전 턴">${IC.l}</button><input type="range" id="rvr" min="0" max="${n-1}" value="${i}" aria-label="턴 이동"><button class="ibtn" data-act="rvnext" ${i<n-1?'':'disabled'} aria-label="다음 턴">${IC.r}</button><button class="btn ghost small" data-act="rvclose">닫기</button></div>`;
   setSheet(true)}
 };
@@ -5292,7 +5654,7 @@ const lvAllow=()=>!!(frOk()&&FR.mineLoaded&&FR.mine&&FR.mine.sp!==false&&!FR.min
 // 중계 한 장(공개 정보만): 턴마다 '선 1자 + 세 칸 6자 + 칸 주인 3자'. 베팅·남은 칩·봉인 값은 넣지 않음
 function lvSnap(c){let o;
  if(c.src==='L'){const s=L.s;if(!s.t)return null;
-  o={id:s.id,na:myNick(),nb:s.bot?str12(s.bot.nick):AI_LEVELS[s.ai].name+' AI',me:'A',al:s.bot?'':s.ai,t:s.t,ph:s.phase,sun:s.sun,cells:s.cells,
+  o={id:s.id,na:myNick(),nb:s.bot?str12(s.bot.nick):aiNm(s.ai),me:'A',al:s.bot?'':s.ai,t:s.t,ph:s.phase,sun:s.sun,cells:s.cells,
    H:s.hist.map(h=>h.sun+h.cells.map(lvCell).join('')+h.win.join('')),Bt:s.hist.map(h=>lvBet(h.bets.A,h.bets.B)),w:s.winner,why:s.reason}}
  else{const m=G.meta,st=G.st,A=m.host,ab=u=>u===A?'A':'B';if(!st.t&&!c.over)return null;
   const nk=u=>str12((G.docs[u]||{}).nick)||str12(u===A?m.hostNick:m.guestNick)||'플레이어';
@@ -5596,11 +5958,10 @@ document.addEventListener('click',e=>{
  else if((a==='lobby'||a==='leave')&&UI.mode==='local'&&L.s&&L.s.cas&&L.s.phase!=='over')dialog('나가면 이 판은 끝나요.','나가기',()=>{L.resign();leaveRoom()});
  else if((a==='lobby'||a==='leave')&&UI.mode==='local'&&L.s&&L.s.bot&&L.s.phase!=='over')dialog('나가면 기권패로 기록돼요.','나가기',()=>{L.resign();goLobby();setTab('rank',true)});
  else if(a==='lobby'||a==='leave'){if(UI.mode==='local'&&L.s&&!L.s.ai&&L.s.phase!=='over')dialog('나가면 이 판은 끝나요.','나가기',leaveRoom);else{if(UI.mode==='local'&&L.s&&L.s.ai&&L.s.phase!=='over')toast('저장됨 · 대국 탭에서 이어하기');leaveRoom()}}
- else if(a==='lresume')L.resume();
  else if(a==='again'){wmine('again',{again:true});UI.panelKey='';renderAll()}
  else if(a==='abclaim')dialog('상대가 3분 넘게 응답이 없어요.<br>부재승을 신청할까요?','신청',claimAbs,'취소');
  else if(a==='full'){UI.full=!UI.full;renderBoard()}
- else if((a==='local'||a==='solo')&&!b.dataset.ok&&(()=>{const sv=loadLocal();return a==='solo'&&sv&&sv.ai&&sv.phase!=='over'})()){dialog('이어 둘 AI 대국이 있어요.<br>새로 시작하면 이어 두던 판이 사라져요.','새로 시작',()=>{b.dataset.ok='1';b.click();delete b.dataset.ok},'취소')}
+ else if(a==='clstart'){if(!clOpen()){toast('Ultimate를 이기면 열려요');return}if(typeof Worker==='undefined'){toast('이 기기에서는 심안과 둘 수 없어요');return}if(MM.on){mmStop();toast('랭크 매칭이 취소됐어요')}closeSheet();clIntro(()=>{leaveGame();UI.mode='local';L.start(null,'claude');show('game');$('#cover').classList.add('hide');renderAll()})}
  else if(a==='local'||a==='solo'){if(MM.on){mmStop();toast('랭크 매칭이 취소됐어요')}if(a==='solo'){lvFix()}closeSheet();leaveGame();UI.mode='local';L.start(null,a==='solo'?UI.aiLevel:null);show('game');$('#cover').classList.add('hide');renderAll()}
  else if(a==='level'){const i=LEVELS.findIndex(([k])=>k===b.dataset.k);if(i>0&&!lvOpen(i)){toast(`${LEVELS[i-1][1]} AI를 이기면 열려요`);return}UI.aiLevel=b.dataset.k;lset('bo-ai',UI.aiLevel);renderLevels()}
  else if(a==='join'){if(!needNick(()=>{const j=$('[data-act=join]');if(j)j.click()}))return;wmine('join',{nick:myNick(),joined:Date.now()})}
@@ -5810,6 +6171,7 @@ setInterval(()=>{if(RK.docs.length){rankCompute();if(UI.view==='lobby')renderRan
 
 // ===== 시작 =====
 setTheme(lget('bo-theme')||'dark');
+try{lrm('bo-local')}catch(e){} // AI 대국 이어 두기 없앰(12/2): 예전에 저장된 판 정리
 $('#nick').value=lget('bo-nick')||'';syncNick();
 {const lv=lget('bo-ai');UI.aiLevel=lv&&Object.prototype.hasOwnProperty.call(AI_LEVELS,lv)?lv:'beginner'}if(lget('bo-big')==='1')document.body.classList.add('big');
 // 저장값 하나가 깨져도 나머지 시작(온라인 연결 포함)은 계속되게 하나씩 실행
@@ -5938,6 +6300,47 @@ function rvaiKick(i){if(!rvaiAllowed()||!rvaiOn())return;const job=rvaiJob(i),ke
   // 다음 턴을 미리(한 턴씩만)
   if(rvaiAllowed()&&RV.i===i&&i+1<RV.d.hist.length&&!FX.rv.res[i+1])setTimeout(()=>{if(rvaiAllowed()&&RV.i===i)rvaiKick(i+1)},400)})}
 // 복기 패널 안 'AI라면?' 줄: 내 베팅 바로 아래에 같은 A·B·C 칩 색으로
+// ===== vs Claude 화면(로비 카드 · 시작 연출 · 대국 중 승률 · 끝난 뒤 승률 흐름 · 복기 수읽기) =====
+function clOpen(){try{if(isAdmin())return true}catch(e){}return aiTopWin()>=3}
+function clRec(){const r=aiWinsMap().claude;return r&&typeof r==='object'&&!Array.isArray(r)?r:{}}
+// 그림: 가운데 돌(나)을 둘러싼 '그림자'(Claude가 예측하는 여러 명의 나). 인트로에서는 그림자들이 사방에서 모여듦
+function clArt(intro){const CL_GH=[[60,80],[80,60],[120,60],[140,80],[140,120],[120,140],[80,140],[60,120],[100,40],[160,100],[100,160],[40,100],[40,60],[160,140]];const d=intro?'cli':'clc';
+ return `<svg class="clart" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="${d}F"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="${d}M"><rect width="200" height="200" fill="url(#${d}F)"/></mask></defs>
+ <g mask="url(#${d}M)" stroke="#D6AD55" stroke-opacity=".16" stroke-width=".8">${[20,40,60,80,100,120,140,160,180].map(v=>`<path d="M${v} 0V200M0 ${v}H200"/>`).join('')}</g>
+ <circle class="clring" cx="100" cy="100" r="30" fill="none" stroke="#D6AD55" stroke-width="1.6" opacity=".9"/>
+ <circle class="clring2" cx="100" cy="100" r="58" fill="none" stroke="#D6AD55" stroke-width=".9" stroke-dasharray="1.5 5" opacity=".45"/>
+ ${CL_GH.map(([x,y],i)=>{const j=false,dx=(x-100)*1.9,dy=(y-100)*1.9;return `<circle class="clgh" cx="${x}" cy="${y}" r="8" fill="${j?'#2bbdb5':'#F3EBDD'}" fill-opacity="${j?.22:.07}" stroke="${j?'#2bbdb5':'#F3EBDD'}" stroke-opacity="${j?.7:.42}" stroke-width="1.1" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${(i*.045).toFixed(3)}s"/>`}).join('')}
+ <circle class="clme" cx="100" cy="100" r="13" fill="url(#kB)"/><ellipse cx="95.8" cy="95" rx="3.6" ry="2"  fill="#fff" opacity=".4" transform="rotate(-32 96.6 96)"/></svg>`}
+function renderClCard(){const c=$('#clCard');if(!c)return;const r=clRec(),w=int(r.w),l=int(r.l),d=int(r.d);
+ c.innerHTML=`${clArt(false)}<div class="clbody"><div class="clhd"><h2 class="clt"><span class="vs">vs</span><span class="cln">심안</span><span class="hj" lang="zh-Hant">心眼</span></h2><p class="cld">모든 AI 위의 최강자</p></div>
+ <div class="clgo">${clOpen()?'<button class="btn clbtn" data-act="clstart">도전하기</button>':'<button class="clock" data-act="clstart" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Ultimate를 이기면 열려요</button>'}${w+l+d?`<span class="clrec">내 전적 ${w}승 ${l}패${d?` ${d}무`:''}</span>`:''}</div></div>`}
+// 시작 연출: 한 번, 약 2.4초. 누르면 바로 넘어감. 움직임 줄이기 설정이면 짧게
+function clIntro(done){const old=$('#clIntro');if(old)old.remove();const el=document.createElement('div');el.id='clIntro';el.setAttribute('role','dialog');el.setAttribute('aria-label','vs 심안 시작');
+ el.innerHTML=`<div class="clin">${clArt(true)}<h2 class="clt"><span class="vs">vs</span><span class="cln">심안</span><span class="hj" lang="zh-Hant">心眼</span></h2><p>심안이 수를 읽기 시작합니다</p></div>`;document.body.appendChild(el);
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let fin=false;
+ const end=()=>{if(fin)return;fin=true;try{done()}catch(e){}el.classList.add('out');setTimeout(()=>el.remove(),460)};
+ el.addEventListener('click',end);setTimeout(end,rm?900:2500);try{snd('match')}catch(e){}}
+// 대국 중: Claude가 보는 자기 승률(턴 결과가 나온 뒤 갱신). 바로 앞 턴과의 차이도
+function clWpOf(s){const H=s.hist;if(s.phase==='over'&&s.winner)return{p:s.winner==='B'?1:0,d:null};let p=null,q=null;for(let i=H.length-1;i>=0;i--)if(typeof H[i].wp==='number'){if(p==null)p=H[i].wp;else{q=H[i].wp;break}}if(p==null)return null;return{p,d:q==null?p-.5:p-q}}
+function clWpPP(s){const o=clWpOf(s),p=o?Math.round(o.p*100):null,dd=o&&o.d!=null?Math.round(o.d*100):0;
+ return `<i class="clgauge" aria-hidden="true"><i style="width:${p==null?50:p}%"></i></i><div class="pp clpp" role="img" aria-label="${p==null?'심안 예상 승률 계산 전':'심안 예상 승률 '+p+'%'}"><small>예상 승률</small><b class="num">${p==null?'–':p+'%'}</b>${dd?`<em class="num ${dd>0?'up':'dn'}">${dd>0?'▲':'▼'}${Math.abs(dd)}</em>`:''}</div>`}
+// 끝난 화면: 승률 흐름 그래프 + 내 칩 짐작 오차 + 생각 시간
+function clOverNote(s){const H=s.hist;if(!H.length)return '';const first=s.winner==='A'&&int(clRec().w)===1?`<div class="clfirst"><b>심안 최초 격파</b><span>옥돌 <b class="num">5,000</b></span></div>`:'';const P=[.5];let w=.5;
+ H.forEach((h,i)=>{if(i===H.length-1&&s.winner)w=s.winner==='B'?1:0;else if(typeof h.wp==='number')w=h.wp;P.push(w)});
+ const W=300,HH=96,n=P.length-1||1,X=i=>+(i/n*W).toFixed(1),Y=p=>+(8+(1-p)*(HH-16)).toFixed(1);
+ const line=P.map((p,i)=>(i?'L':'M')+X(i)+' '+Y(p)).join(''),area=line+`L${W} ${HH}L0 ${HH}Z`;
+ let mine=0;const ms=[],er=[];H.forEach(h=>{mine+=10;const c=h.cl;if(c){if(c.ms)ms.push(c.ms);if(c.e&&typeof c.e.opMean==='number')er.push(Math.abs(c.e.opMean-mine))}mine-=(h.bets.A||[0,0,0]).reduce((a,b)=>a+b,0)});
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,mid=P.slice(1,-1),hiV=mid.length?Math.max(...mid):.5,hiI=mid.length?mid.indexOf(hiV)+1:0,hi=Math.round(hiV*100);
+ return first+`<div class="clov"><div class="clh"><b>심안의 예상 승률</b><span>${H.length}턴</span></div>
+ <svg class="clch" viewBox="0 0 ${W} ${HH}" preserveAspectRatio="none" role="img" aria-label="심안 예상 승률 흐름 ${P.map(p=>Math.round(p*100)+'%').join(', ')}"><defs><linearGradient id="clA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6AD55" stop-opacity=".22"/><stop offset="1" stop-color="#D6AD55" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 ${Y(.5)}H${W}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><path d="${area}" fill="url(#clA)"/><path d="${line}" fill="none" stroke="#D6AD55" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+ <div class="clax"><span>시작 50%</span>${hiI>0&&hiI<P.length-1?`<span class="pk" style="left:${(hiI/n*100).toFixed(1)}%">최고 ${hi}%</span>`:''}<span>끝 ${Math.round(P[P.length-1]*100)}%</span></div>
+ <div class="clm">${er.length?`<span>내 칩 짐작 오차 평균 <b class="num">±${avg(er).toFixed(1)}</b></span>`:''}${ms.length?`<span>한 수 생각 평균 <b class="num">${(avg(ms)/1000).toFixed(1)}초</b></span>`:''}</div></div>`}
+// 복기: 그 턴에 Claude가 짐작한 내 칩과 턴 뒤 승률
+function clRvBlock(d,i){const h=d.hist[i];if(!h||!(h.cl||typeof h.wp==='number'))return '';const me=d.me||d.A,op=me===d.A?d.B:d.A;let mine=0;
+ for(let k=0;k<=i;k++){mine+=10;if(k<i)mine-=(d.hist[k].bets[me]||[0,0,0]).reduce((a,b)=>a+b,0)}
+ const e=h.cl&&h.cl.e,last=i===d.hist.length-1&&d.winner!=null,wp=last?(d.winner===op?100:0):typeof h.wp==='number'?Math.round(h.wp*100):null;
+ return `<div class="clrv"><b>심안의 수읽기</b>${e&&typeof e.opMean==='number'?`<span>내 칩 짐작 <b class="num">${e.opMean}</b> <small>실제 ${mine}</small></span>`:''}${wp!=null?`<span>턴 뒤 예상 승률 <b class="num">${wp}%</b></span>`:''}</div>`}
 function rvaiBlock(d,i,noKick){if(!rvaiAllowed())return '';const me=d.me||d.A,h=d.hist[i],who=d.me?'내':(esc(d.names[me]||'흑')+' ')+'';
  if(!rvaiOn())return `<div class="rvai off" id="rvai"><button class="rvaibtn" data-act="fxrvai" aria-pressed="false">${FX_IC.bulb}AI라면?</button></div>`;
  const cur=FX.rv.dref===d||FX.rv.key===rvaiKey(d),r=cur?FX.rv.res[i]:null,err=cur&&FX.rv.err[i];if(!r&&!err&&!noKick)setTimeout(()=>rvaiKick(i),0);
@@ -6362,7 +6765,7 @@ const ECO_PAID=[];
 const ECO_BY=new Map(ECO_ITEMS.map(x=>[x.id,x]));
 // 시즌 종료 보상(최종 티어 0브론즈~5마스터, 6챌린저). 관리자 기록 cfg/season{n}.amt가 있으면 그 값(규칙도 같은 값으로 확인)
 const ECO_SAMT=[200,400,700,1000,1400,1800,2100,2500],ECO_PAMT=[0,50,100,150,200,300,300,300];
-const ECO_ACH=[{k:'a_link',n:'계정 연결',g:50},{k:'a_place',n:'랭크 배치 완료',g:50},{k:'a_ai1',n:'AI Easy 첫 승',g:50},{k:'a_ai2',n:'AI Normal 첫 승',g:80},{k:'a_ai3',n:'AI Hard 첫 승',g:120},{k:'a_ai4',n:'AI Ultimate 첫 승',g:300}];
+const ECO_ACH=[{k:'a_link',n:'계정 연결',g:50},{k:'a_place',n:'랭크 배치 완료',g:50},{k:'a_ai1',n:'AI Easy 첫 승',g:50},{k:'a_ai2',n:'AI Normal 첫 승',g:80},{k:'a_ai3',n:'AI Hard 첫 승',g:120},{k:'a_ai4',n:'AI Ultimate 첫 승',g:300},{k:'a_sim',n:'심안 첫 승',g:5000}];
 // 보상 전용 꾸미기: z{n}_{t} 시즌 티어 테두리 · zn{n} 다이아빛(닉네임) · zt{n}_{t} 시즌 칭호(마스터·챌린저)
 const ecoTierN=t=>t===7?CHAL.n:(TIERS[t]||TIERS[0]).n,ecoTierC=t=>t===7?CHAL.c:(TIERS[t]||TIERS[0]).c;
 function ecoItem(id){if(typeof id!=='string')return null;const x=ECO_BY.get(id);if(x)return x;let m;
@@ -6419,7 +6822,7 @@ function ecoGame(d,key){if(!d||!key||!d.me)return;let seen=[];try{seen=JSON.pars
  if(turns<ECO_MIN_T){out.why=`${ECO_MIN_T}턴 이상 둔 판부터 옥돌을 받아요`;ecoRepaintPanel();return}
  const ev=['g3'];if(I.mode==='ai'&&I.res==='w')ev.push('aw');if(I.mode==='friend')ev.push('fr');if(I.mode==='rank')ev.push('rk');if(I.res==='w')ev.push('w2');if(I.mode==='ai'&&I.lv!=='beginner')ev.push('am');
  const v=ecoProg(quit?[]:ev);
- let base=I.mode==='rank'?(I.res==='w'?12:6):I.mode==='friend'?(I.res==='w'?10:5):(I.res==='w'?(I.lv==='ultimate'?15:6):3);
+ let base=I.mode==='rank'?(I.res==='w'?12:6):I.mode==='friend'?(I.res==='w'?10:5):(I.res==='w'?(I.lv==='claude'||I.lv==='ultimate'?15:6):3);
  if(quit)base=0;
  if(I.mode==='friend'&&I.opp){const f=v.f;f[I.opp]=(f[I.opp]|0)+1;lset('bo-ecom',JSON.stringify(v));if(f[I.opp]>5){base=0;out.why='같은 상대와는 하루 5판까지 옥돌을 받아요'}}
  ecoWrite('earn',(n,b)=>{const v2=ecoProgGet();let add=0,gb=Math.min(base,Math.max(0,ECO_GCAP-v2.gd));const parts=[];
@@ -6441,7 +6844,7 @@ function ecoClaim(key,amt,items,msg){if(!ECO.ok||!ECO.w||ECO.w.cl.includes(key)|
 function ecoAchWant(){let r={};try{r=JSON.parse(lget('bo-airec')||'{}')||{}}catch(e){}const want=[];
  if(ecoSrv()&&user.google&&user.google())want.push('a_link');
  try{if(RK.loaded&&rkP(SEAT).g>=PLACE)want.push('a_place')}catch(e){}
- ['beginner','mid','pro','ultimate'].forEach((k,i)=>{if(r&&r[k]&&int(r[k].w)>=1)want.push('a_ai'+(i+1))});return want}
+ ['beginner','mid','pro','ultimate'].forEach((k,i)=>{if(r&&r[k]&&int(r[k].w)>=1)want.push('a_ai'+(i+1))});try{if(int(clRec().w)>=1)want.push('a_sim')}catch(e){}return want}
 async function ecoAch(){if(!ECO.ok||!ECO.w||ECO.achBusy||!ECO.auto)return;ECO.achBusy=1;try{const want=ecoAchWant();
  for(const k of want){const a=ECO_ACH.find(x=>x.k===k);if(a&&!ECO.w.cl.includes(k))await ecoClaim(k,a.g,[],`업적 · ${a.n} · 옥돌 +${a.g}`)}}finally{ECO.achBusy=0}}
 // 시즌 중 티어 처음 도달(같은 시즌 같은 티어 한 번). 실버는 배치 완료로 대신. 남에게 보이는 보상은 주지 않음(위조 대응)
