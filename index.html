@@ -2050,7 +2050,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.119';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.120';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2907,7 +2907,7 @@ function aiSim(seed,lvA,lvB,maxT){const bd=emptyBoard(),lv={A:lvA,B:lvB},col={A:
 // ===== CLAUDE AI START (vs Claude · 2026-12-02 밤샘 자기 대국으로 만든 V9. 전용 일꾼(CLW)에서만 돌림) =====
 // 상대(사람)의 칩·베팅은 받지 않음. 입력은 판·지정 칸·턴·내 칩·내 베팅·칸별 승패(공개 정보)뿐.
 // 상대 예측: '그림자'(Ultimate형·V2~V8형 봇을 임의 씨앗으로 돌린 것)들이 결과와 맞는 정도로 살아남음(입자 필터)
-// 심안 v2.2 — 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
+// 심안 v2.3 — 2턴 앞보기(12/4) + 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
 // 판단: 베팅 후보마다 '예측한 상대 베팅 → 결과 → 그 상태의 승률(학습한 승률 모델)' 평균이 가장 높은 것
 // 원본: eval/vsme/clbot.js · vnet.js · versions.js (tools/claude_port.js로 옮김)
 const CLAI=(()=>{
@@ -3378,7 +3378,7 @@ function mk(TOOL, seed, col, opt) {
     const sd = (rnd() * 4294967296) >>> 0, w = MIX ? 1 / n : 1;
     if (O.mkS && O.mkS[type]) P.push({ type, bot: O.mkS[type](TOOL, sd, oc), pts: 0, w }); // 일반 그림자(V5 이후: 버전 공장에서 받음)
     else if (type === 'ult') P.push({ type, mem: aiNewMem(sd), pts: 0, w });
-    else if (type === 'hum' || type === 'hoard') P.push({ type, pts: 0, w });
+    else if (type === 'hum' || type === 'hoard') P.push(Object.assign({ type, pts: 0, w }, type === 'hum' && O.hsc ? { sc: O.hsc[i % O.hsc.length] } : {}));
     else if (type === 'v2') P.push({ type, bot: mk(TOOL, sd, oc), pts: 0, w });
     else P.push({ type, bot: mk(TOOL, sd, oc, { model: 'v2', np: O.v3np || 8, eps: 0.1, cand: O.v3cand || 8 }), pts: 0, w });
   }
@@ -3489,14 +3489,14 @@ function mk(TOOL, seed, col, opt) {
       I = impC[k] = { V, crit: V.some(v => Math.abs(v) >= AI_WIN), ord: [0, 1, 2].map(i => { let t = 0; for (let m = 0; m < 8; m++) if (!((m >> i) & 1)) t += cl(V[m | 1 << i]) - cl(V[m]); return [t, i] }).sort((a, b) => b[0] - a[0]).map(x => x[1]) } }
     if (O.hbm) { // 사람 베팅 예측 모델로 칸마다 구간을 뽑고, 구간 안에서 금액을 고름
       const net = hbmNet(O.hbm), F = HBM().cellFeats(I.V, sun, p.pts, g.t), pts = Math.max(3, p.pts), R = [[1, 1], [0, .1], [.1, .25], [.25, .5], [.5, .75], [.75, 1]];
-      let b = [0, 1, 2].map(i => { const pr = HBM().prob(net, F[i]); let u = rnd(), k = 0; while (k < 5 && u > pr[k]) { u -= pr[k]; k++ } if (k === 0) return 1; const [lo, hi] = R[k]; return Math.max(2, Math.round(pts * (lo + (hi - lo) * rnd()))) });
+      const scl = p.sc || 1; let b = [0, 1, 2].map(i => { const pr = HBM().prob(net, F[i]); let u = rnd(), k = 0; while (k < 5 && u > pr[k]) { u -= pr[k]; k++ } if (k === 0) return 1; const [lo, hi] = R[k]; return Math.max(scl < 1 ? 1 : 2, Math.round(pts * (lo + (hi - lo) * rnd()) * scl)) });
       let tot = b[0] + b[1] + b[2]; if (tot > pts) { const f = pts / tot; b = b.map(x => Math.max(1, Math.floor(x * f))) } while (b[0] + b[1] + b[2] > pts) { const j = b.indexOf(Math.max(...b)); if (b[j] <= 1) break; b[j]-- } return b }
     const HP = humPat(O.humpat), role = sun ? 'sun' : 'hu';
     let L = HP[role][I.crit ? 'c' : 'n'].length ? HP[role][I.crit ? 'c' : 'n'] : HP[role].c.concat(HP[role].n);
     if (O.persona && HP.per && HP.per.length) { if (p.per === undefined) p.per = Math.floor(rnd() * HP.per.length);
       const Q = HP.per[p.per][role], PL = Q[I.crit ? 'c' : 'n'].length ? Q[I.crit ? 'c' : 'n'] : Q.c.concat(Q.n); if (PL.length && rnd() < O.persona) L = PL }
     const fr = L[Math.floor(rnd() * L.length)], pts = Math.max(3, p.pts);
-    let a = fr.map(x => Math.max(1, Math.round(x * pts * (0.8 + 0.4 * rnd()))));
+    let a = fr.map(x => Math.max(1, Math.round(x * pts * (0.8 + 0.4 * rnd()) * (p.sc || 1))));
     while (a[0] + a[1] + a[2] > pts) { const j = a.indexOf(Math.max(...a)); if (a[j] <= 1) break; a[j]-- }
     let ord = I.ord; if (rnd() > (HP.agree[role] || 0.5)) { ord = [0, 1, 2]; for (let i = 2; i > 0; i--) { const j = Math.floor(rnd() * (i + 1));[ord[i], ord[j]] = [ord[j], ord[i]] } }
     const b = [1, 1, 1]; ord.forEach((c, r) => b[c] = a[r]); return b;
@@ -3659,12 +3659,12 @@ function mk(TOOL, seed, col, opt) {
         if (e > be) { be = e; bt = t } }
       return bt;
     },
-    bid(g, cells) {
+    bid(g, cells, light) { // light: 상대 짐작만 갱신(복기에서 앞 턴 다시 넣을 때, 베팅 계산 생략 — rnd 사용이 같아 짐작 상태는 동일)
       tick(g);
       const { out, own } = samples(g, cells, true);
       const humS = P.map((p, i) => (p.type === 'hum' || p.type === 'hoard') && !p.dead ? [own[i]].concat(Array.from({ length: (O.humK || 6) - 1 }, () => stochBid(p, g, cells))) : null);
       pend = { own, sun: g.sun === col, humS };
-      const r = best(g, cells, out);
+      const r = O.noBest || light ? { b: [1, 1, 1], info: {} } : best(g, cells, out); if (light) { pend.my = r.b; return r.b } // noBest: 승률 점검용(베팅 계산 생략)
       pend.my = r.b; const cvp = r.cv ? r.cv.map(v => Math.round(v * 1000) / 10) : null;
       const OW = out.reduce((a, x) => a + x.w, 0) || 1, pb = [0, 1, 2].map(k => Math.round(10 * out.reduce((a, x) => a + x.w * x.b[k], 0) / OW) / 10);
       // 상대 칩 예측(그림자 입자 가중 평균·범위) — 기록용
@@ -3703,8 +3703,8 @@ function mk(TOOL, seed, col, opt) {
       for (const ty of ['hum', 'hoard']) { const U2 = P.filter(p => p.type === ty && !p.dead);
         if (U2.length) { const W = U2.reduce((a, p) => a + p.w, 0), ess = W * W / U2.reduce((a, p) => a + p.w * p.w, 0);
           if (W > 0 && ess < U2.length / 2) { const cum = []; let acc = 0; for (const p of U2) { acc += p.w / W; cum.push(acc) }
-            const np = U2.map((_, i) => { const u = (i + rnd()) / U2.length; let j = cum.findIndex(c => c >= u); if (j < 0) j = U2.length - 1; return [U2[j].pts, U2[j].per] });
-            U2.forEach((p, i) => { p.pts = np[i][0]; p.per = np[i][1]; p.w = W / U2.length }) } } }
+            const np = U2.map((_, i) => { const u = (i + rnd()) / U2.length; let j = cum.findIndex(c => c >= u); if (j < 0) j = U2.length - 1; return [U2[j].pts, U2[j].per, U2[j].sc] });
+            U2.forEach((p, i) => { p.pts = np[i][0]; p.per = np[i][1]; if (np[i][2] !== undefined) p.sc = np[i][2]; p.w = W / U2.length }) } } }
       { const LP = live(), mx = Math.max(...LP.map(p => p.w)) || 1; for (const p of LP) p.w /= mx;
         if (MIX) { const T = LP.reduce((a, p) => a + p.w, 0), sh = {}; for (const p of LP) sh[p.type] = (sh[p.type] || 0) + p.w / T;
           for (const p of LP) if (sh[p.type] < (O.prune || 0.01) && !(p.type === 'hoard' && O.hoardMin)) p.dead = true;
@@ -3715,12 +3715,12 @@ function mk(TOOL, seed, col, opt) {
     },
     // 이어 두기: 턴이 끝난 뒤(observe 다음) 상태를 글자로 저장 → 같은 씨앗으로 새로 만든 봇에 load 하면 그대로 이어서 둠
     save() {
-      return { s, lastT, osm: oppSpentMin, mm: myMem, P: P.map(p => ({ t: p.type, pts: p.pts, w: p.w, pe: p.per, d: p.dead ? 1 : 0, m: p.mem || null, b: p.bot ? p.bot.save() : null })) };
+      return clone({ s, lastT, osm: oppSpentMin, mm: myMem, P: P.map(p => ({ t: p.type, pts: p.pts, w: p.w, pe: p.per, sc: p.sc, d: p.dead ? 1 : 0, m: p.mem || null, b: p.bot ? p.bot.save() : null })) }); // 깊은 복사(12/4: 참조로 저장하면 load 때 자기 기억을 지워 복기 2턴부터 오류)
     },
     load(st) {
       s = st.s; lastT = st.lastT; pend = null; oppSpentMin = st.osm || 0;
       for (const k of Object.keys(myMem)) delete myMem[k]; Object.assign(myMem, clone(st.mm));
-      st.P.forEach((q, i) => { const p = P[i]; if (!p) return; p.pts = q.pts; p.w = q.w; p.dead = !!q.d; if (q.pe !== undefined) p.per = q.pe; if (q.m) p.mem = clone(q.m); if (p.bot && q.b) p.bot.load(q.b) });
+      st.P.forEach((q, i) => { const p = P[i]; if (!p) return; p.pts = q.pts; p.w = q.w; p.dead = !!q.d; if (q.pe !== undefined) p.per = q.pe; if (q.sc !== undefined) p.sc = q.sc; if (q.m) p.mem = clone(q.m); if (p.bot && q.b) p.bot.load(q.b) });
     },
     // 지금 판의 내 승률(턴 결과가 나온 뒤 observe 다음에 부름): 승률 모델 × 상대 칩 예측(살아 있는 그림자 가중 평균). 화면 표시용
     now(g) {
@@ -3740,7 +3740,7 @@ function mk(TOOL, seed, col, opt) {
   };
 }
 
-const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_9h.json","ver":"v2.2","guard":0.25,"proj":1,"hum":24,"hbm":"hbm.json","safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_all.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"atkFix":1,"build":6}};
+const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_9h.json","guard":0.25,"proj":1,"hum":24,"safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_all.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"hbm":"hbm.json","atkFix":1,"build":6,"look2":0.95,"look2w":0.4,"ver":"v2.3"}};
 const LIGHT = { 2: { np: 8, ns: 2, cand: 6 }, 3: { np: 4, cand: 6 }, 4: { nU: 8, ns: 2, n2: 2, n3: 1, v3np: 4, cand: 6 } };
 const tune = (k, depth) => { const o = Object.assign({}, VOPT[k] || {}); delete o.boost; delete o.full; delete o.hum; delete o.hoard; return o };
 function V(k, depth = 0) {
@@ -3769,7 +3769,7 @@ function V(k, depth = 0) {
   return (T, s, c) => mk(T, s, c, opt);
 }
 
-return{LEVEL:9,VER:'v2.2',make:(seed,col)=>V(9)(null,seed,col)};
+return{LEVEL:9,VER:'v2.3',make:(seed,col)=>V(9)(null,seed,col)};
 })();
 // ===== CLAUDE AI END =====
 
@@ -6866,7 +6866,7 @@ function rvaiCompute(job,cache){
  if(!c.bot){c.bot=CLAI.make((job.seed>>>0)||1,col);c.snaps[0]=c.bot.save()}
  let k=i;while(k>0&&!c.snaps[k])k--;c.bot.load(c.snaps[k]);
  const G=(kk,after)=>{const h=T[kk];return{bd:(after?boards[kk+1]:boards[kk]).map(r=>r.slice()),t:h.t,sun:h.sun?col:oc,pts:{[col]:after?pts[kk]-h.bets[0]-h.bets[1]-h.bets[2]:pts[kk]},cells:h.cells}};
- for(;k<i;k++){const h=T[k];c.bot.bid(G(k,false),h.cells);c.bot.observe(G(k,true),h.bets,h.won);c.snaps[k+1]=c.bot.save()}
+ for(;k<i;k++){const h=T[k];c.bot.bid(G(k,false),h.cells,true);c.bot.observe(G(k,true),h.bets,h.won);c.snaps[k+1]=c.bot.save()}
  const h=T[i];let des=null;
  if(h.sun){try{des=validTriple(boards[i],c.bot.designate({bd:boards[i].map(r=>r.slice()),t:h.t,sun:col,pts:{[col]:pts[i]}}))}catch(e){des=null}}
  let bid=c.bot.bid(G(i,false),h.cells);if(!validBets(bid,pts[i]))bid=[1,1,1];
