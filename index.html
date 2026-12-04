@@ -2050,7 +2050,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.121';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.122';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -3991,14 +3991,14 @@ function oppStatus(vs,id){
  if(UI.mode==='online'&&G.watch&&G.watch.k!=='g')return ''; // 중계 관전: 봉인 여부는 싣지 않음(AI 상대 티·생각 시간이 드러나지 않게)
  if(UI.mode==='online')return (vs.pending||[]).includes(id)?['','고민 중']:['j',ecoSealIc(id)+'봉인'];
  if(UI.mode==='local'&&L.s&&L.s.bot)return L.s.stage!==4&&(Date.now()<(L.s.botAt||0)||!L.s.aiSeal)?['','고민 중']:['j',IC.wax+'봉인'];
- if(UI.mode==='local'&&L.s&&L.s.ai==='claude'&&!L.s.aiSeal)return ['clthink','<i class="cldots" aria-hidden="true"><b></b><b></b><b></b></i>수 읽는 중'];
+ if(UI.mode==='local'&&L.s&&L.s.ai==='claude'&&!L.s.bot&&!L.s.aiSeal)return ['clthink','<i class="cldots" aria-hidden="true"><b></b><b></b><b></b></i>수 읽는 중'];
  if(UI.mode==='local'&&L.s&&L.s.ai&&!L.s.aiSeal)return ['','생각 중'];
  if(UI.mode==='local'&&L.s&&L.s.ai)return ['j sealtag',IC.wax+(UI.peek&&L.s.aiSeal?`<span class="code">${L.s.aiSeal.slice(0,8)}</span>`:'봉인<span class="more" aria-hidden="true">›</span>')];
  return ''}
 // 상대 연결 끊김: 8초 넘게 안 보일 때만 표시(잠깐 끊기는 건 무시)
 function oppOff(id){if(UI.mode!=='online'||!G.room||!id)return false;G.offSince=G.offSince||{};if(G.online.has(id)){delete G.offSince[id];return false}if(!G.offSince[id])G.offSince[id]=Date.now();return Date.now()-G.offSince[id]>8000}
 // 관리자만: 랭크 게임 AI 상대의 실제 모델(연승으로 Ultimate가 붙은 경우 원래 모델도)
-const lvName=k=>(AI_LEVELS[k]&&AI_LEVELS[k].name)||k;
+const lvName=k=>k==='claude'?'심안':(AI_LEVELS[k]&&AI_LEVELS[k].name)||k;
 const aiNm=k=>k==='claude'?'심안':(AI_LEVELS[k]?AI_LEVELS[k].name+' AI':'AI');
 // 심안 버전(작게 표시): 심안 블록이 알려 줌
 const CLV=()=>{try{return typeof CLAI!=='undefined'&&CLAI.VER?String(CLAI.VER):''}catch(e){return ''}};const clvTag=()=>CLV()?`<small class="clv">${CLV()}</small>`:'';
@@ -4040,7 +4040,7 @@ function renderPlayers(){
   else if(!over||rv||late){const cr=!mine&&!rv&&!over?cntRange(vs,id):null,cm=cr?(cr[0]===cr[1]?String(cr[1]):cr[0]+'~'+cr[1]):null;
    pp=cm!=null?`<div class="pp q cnt" role="button" tabindex="0" data-act="cnthelp" aria-label="상대 ${PTU} 예상 ${cm} · 설명 보기"><span class="coin"></span><small>예상</small>${cm}<span class="cntq" aria-hidden="true">?</span></div>`
     :`<div class="pp q" role="button" tabindex="0" data-act="qinfo" aria-label="${ptT('상대 {P} 비공개')}"><span class="coin"></span>?</div>`}
-  if(!mine&&!over&&UI.mode==='local'&&L.s&&L.s.ai==='claude'&&vs.phase!=='review')pp=clWpPP(L.s);
+  if(!mine&&!over&&UI.mode==='local'&&L.s&&L.s.ai==='claude'&&!L.s.bot&&vs.phase!=='review')pp=clWpPP(L.s);
   else if(!over&&UI.mode==='online'&&G.watch&&G.watch.rl&&G.watch.rl.al==='claude'&&id==='B'&&vs.hist.some(h=>typeof h.wp==='number'))pp=clWpPP(vs);
   const ring=mine?`<div class="ring hide" id="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="var(--raise)" stroke-width="5" fill="none"/><circle id="ringArc" cx="24" cy="24" r="20" stroke="var(--jadeink)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="0"/></svg><b id="ringTxt"></b></div>`:'';
   return `<div class="pbar${!coining&&!rv&&actorOf(vs,id)?' turn':''}${tags?'':' notag'}">${ecoPbar(vs,id)}</div>${tags?`<div class="pt">${tags}</div>`:''}</div>${pp}${ring}</div>`};
@@ -4701,7 +4701,7 @@ function effects(){
 }
 function recompute(){
  if(G.meta){try{G.st=replay(G.gid,G.meta,G.docs)}catch(e){console.error(e);G.st=null}}
- if(G.st&&G.st.phase==='over'){markDone(G.gid);const sv=UI.review;UI.review=false;let v=null;try{v=vstate()}finally{UI.review=sv}if(v&&!(G.lastOver&&G.lastOver.hist.length>v.hist.length)){G.lastOver={hist:v.hist,A:v.A,B:v.B,names:v.names,me:v.me,winner:v.winner,reason:v.reason};if(v.me)archiveGame(G.lastOver,G.gid,(G.meta&&G.meta.ranked?'랭크 게임':'친구 대국')+' · '+(v.names[v.me===v.A?v.B:v.A]||''));aiLearnAfter(G.lastOver,'G'+G.gid)}}
+ if(G.st&&G.st.phase==='over'){markDone(G.gid);const sv=UI.review;UI.review=false;let v=null;try{v=vstate()}finally{UI.review=sv}if(v&&!(G.lastOver&&G.lastOver.hist.length>v.hist.length)){G.lastOver={hist:v.hist,A:v.A,B:v.B,names:v.names,me:v.me,winner:v.winner,reason:v.reason};if(v.me)archiveGame(G.lastOver,G.gid,(G.meta&&G.meta.ranked?'랭크 게임':'친구 대국')+' · '+(v.names[v.me===v.A?v.B:v.A]||''));aiLearnAfter(G.lastOver,'G'+G.gid);pvpGameUpload(v,G.gid)}}
  // 랭크 게임: 끝나기 전 두 사람 점수를 기억해 두었다가 끝나면 변동을 보여줌
  if(G.meta&&G.meta.ranked&&G.st&&G.st.A&&G.st.B&&G.st.phase!=='over'&&!G.rkSnap&&RK.loaded){const P=rkP,Q=id=>({r:P(id).r,g:P(id).g,ws:P(id).ws||0,ls:P(id).ls||0});G.rkSnap={[G.st.A]:Q(G.st.A),[G.st.B]:Q(G.st.B),pw:pairWeight(G.st.A,G.st.B),sn:(RK.season||seasonOf(Date.now())).n}}
  if(G.st&&G.st.phase!=='designate')UI.sel=null;
@@ -5477,14 +5477,15 @@ function curLs(){let ls=rkP(SEAT).ls||0;const seen=new Set((RK.bdocs||[]).filter
  for(const r of botQ())if(!seen.has(r.gid))ls=r.w==='bot'?ls+1:0;return ls}
 const lsCap=ls=>ls>=5?'beginner':ls>=4?'mid':ls>=2?'pro':null;
 // 랭크 AI 실력(11/27): 상대 AI의 이름·점수는 그대로, 실제로 두는 실력은 '내 점수 구간'에서 뽑음(높은 티어일수록 Ultimate가 벽)
-//  (11/27 개편) 브론즈 Easy70·Normal30 / 실버 Easy30·Normal60·Hard10 / 골드 Normal30·Hard60·Ultimate10 / 플래티넘 Normal10·Hard70·Ultimate20 / 다이아 Hard60·Ultimate40 / 마스터 Hard30·Ultimate70 / 그랜드마스터 이상 Ultimate100
+//  (12/4 개편, 심안 포함) 브론즈 Easy70·Normal30 / 실버 Easy30·Normal60·Hard10 / 골드 Normal30·Hard60·Ultimate10 / 플래티넘 Normal10·Hard65·Ultimate20·심안5 / 다이아 Hard50·Ultimate40·심안10 / 마스터 Hard20·Ultimate60·심안20 / 그랜드마스터 이상 Ultimate60·심안40
+//  심안 판에서는 정체가 드러나지 않게 예상 승률·'심안이…' 문구·심안 안내를 숨기고, 습관(styleBid)도 얹지 않음. 심안 전적·업적에도 안 들어감(랭크 판)
 //  승률 보정: 최근 AI 상대 10판(5판 이상일 때) 승률 40% 미만이면 한 단계 낮게, 60% 초과면 한 단계 높게(마스터 이상 점수대는 보정 없음)
 //  그 뒤 5연승 Ultimate·연패 보호는 예전 그대로
-const RK_LVMIX=[[0,1100,[70,30,0,0]],[1100,1250,[30,60,10,0]],[1250,1450,[0,30,60,10]],[1450,1700,[0,10,70,20]],[1700,2000,[0,0,60,40]],[2000,2400,[0,0,30,70]],[2400,1e9,[0,0,0,100]]],RK_WRN=10,RK_WRMIN=5;
+const RK_LVMIX=[[0,1100,[70,30,0,0,0]],[1100,1250,[30,60,10,0,0]],[1250,1450,[0,30,60,10,0]],[1450,1700,[0,10,65,20,5]],[1700,2000,[0,0,50,40,10]],[2000,2400,[0,0,20,60,20]],[2400,1e9,[0,0,0,60,40]]],RK_WRN=10,RK_WRMIN=5,RK_LVN=LVN.concat(['claude']);
 function rkRecentWr(){const mine=(RK.bdocs||[]).filter(d=>d&&d.by===SEAT).sort((a,b)=>(a.ended||0)-(b.ended||0)),seen=new Set(mine.map(d=>d.gid));
  const L=mine.map(d=>d.w).concat(botQ().filter(r=>!seen.has(r.gid)).map(r=>r.w)).slice(-RK_WRN);if(L.length<RK_WRMIN)return null;return L.filter(w=>w==='me').length/L.length}
-function rkLvFor(r,rnd,wr){const row=(RK_LVMIX.find(x=>r>=x[0]&&r<x[1])||RK_LVMIX[0])[2];let t=(rnd==null?Math.random():rnd)*100,k=0;for(;k<3;k++){t-=row[k];if(t<0)break}
- const w=wr===undefined?rkRecentWr():wr;if(r<2000&&w!=null){if(w<.4)k=Math.max(0,k-1);else if(w>.6)k=Math.min(3,k+1)}return LVN[k]}
+function rkLvFor(r,rnd,wr){const row=(RK_LVMIX.find(x=>r>=x[0]&&r<x[1])||RK_LVMIX[0])[2];let t=(rnd==null?Math.random():rnd)*100,k=0;for(;k<4;k++){t-=row[k];if(t<0)break}
+ const w=wr===undefined?rkRecentWr():wr;if(r<2000&&w!=null){if(w<.4)k=Math.max(0,k-1);else if(w>.6)k=Math.min(row[4]>0?4:3,k+1)}return RK_LVN[k]}
 function mmBot(){
  const my=Math.round(rkP(SEAT).r);let recent=[];try{recent=JSON.parse(lget('bo-blast')||'[]')}catch(e){}if(!Array.isArray(recent))recent=[];
  const cand=BOTS.map(b=>({b,r:Math.round(rkP(BOTPRE+b.id).r)})).map(x=>({...x,d:Math.abs(x.r-my)})).sort((a,b)=>a.d-b.d);
@@ -5492,7 +5493,7 @@ function mmBot(){
  const x=pool.slice(0,6)[Math.floor(Math.random()*Math.min(6,pool.length))];
  lset('bo-blast',JSON.stringify([x.b.id,...recent.filter(i=>i!==x.b.id)].slice(0,4)));
  MM.on=false;MM.busy=false;MM.botAt=0;if(room)room.presence({mm:null}).catch(()=>{});mmPeers(false);
- let lv=curWs()>=ULT_WS?'ultimate':rkLvFor(my);{const cap=lsCap(curLs());if(cap&&LVN.indexOf(lv)>LVN.indexOf(cap))lv=cap}
+ let lv=rkLvFor(my);if(curWs()>=ULT_WS&&lv!=='claude')lv='ultimate';{const cap=lsCap(curLs());if(cap&&RK_LVN.indexOf(lv)>RK_LVN.indexOf(cap))lv=cap}if(lv==='claude'&&typeof Worker==='undefined')lv='ultimate';
  closeSheet();leaveGame();UI.mode='local';UI.review=false;L.start(null,lv,{bot:{id:x.b.id,nick:x.b.nick,r:x.r}});show('game');$('#cover').classList.add('hide');toast(`vs ${x.b.nick}`+(isAdmin()?' · '+lvName(lv):''));snd('match');renderAll()}
 function renderMM(){
  const b=$('#mmBtn'),st=$('#mmSt');if(!b)return;renderPips();b.disabled=!MM.on&&UI.ready&&(!db||!room);
@@ -5611,7 +5612,7 @@ const L={
  startBet(){const s=this.s;s.phase='bet';s.ph0=Date.now();UI.sel=null;UI.panelKey='';
   // AI 베팅 계산은 화면을 먼저 그린 뒤에(저사양 폰에서 '확정' 누른 뒤 멈칫하지 않게)
   if(s.ai){s.aiBet=null;s.aiTok=0;s.stage=1;const t=s.t;if(s.bot){s.botAt=Date.now()+2200+Math.random()*Math.min(11000,4000+t*500);setTimeout(()=>{if(this.s===s&&s.t===t)renderPlayers()},s.botAt-Date.now()+40)}requestAnimationFrame(()=>setTimeout(()=>{if(this.s===s&&s.t===t&&s.phase==='bet')this.aiPrep()},0))}else s.stage=0},
- aiPrep(sync){const s=this.s;if(!s||!s.ai||s.aiBet)return;const fin=b=>{b=styleBid(s.bot&&!s.cas?botStyle(s.bot.id):'',s,b);s.aiBet=b;s.aiSalt=rhex(8);s.aiSeal=aiSealOf(s,s.aiBet,s.aiSalt);this.save&&this.save();UI.panelKey='';renderAll()};
+ aiPrep(sync){const s=this.s;if(!s||!s.ai||s.aiBet)return;const fin=b=>{b=styleBid(s.bot&&!s.cas&&s.ai!=='claude'?botStyle(s.bot.id):'',s,b);s.aiBet=b;s.aiSalt=rhex(8);s.aiSeal=aiSealOf(s,s.aiBet,s.aiSalt);this.save&&this.save();UI.panelKey='';renderAll()};
   // 확정 버튼처럼 바로 값이 필요하면 지금 계산(일꾼 결과는 버림)
   if(s.ai==='claude'){if(sync||s.aiTok)return;const tok=s.aiTok=Math.random(),t=s.t;
    CLW.call(s.id,'bid',{g:clG(s),cells:s.cells,col:2}).then(o=>{if(this.s!==s||s.aiTok!==tok||s.aiBet||s.t!==t)return;s.aiTok=0;
@@ -5626,7 +5627,7 @@ const L={
   if(s.ai){const key=['AI',s.phase,s.t,s.stage,JSON.stringify(UI.sel),s.cas&&s.cas.wait?1:0].join('|');if(key===UI.panelKey){if(s.phase==='bet')updateBetSum(s.pts.A);return}UI.panelKey=key;
    const v=this.vs();
    if(s.phase==='designate')p.innerHTML=s.sun==='A'?phLast(v)+designPanel(v,''):waitBox((s.bot?'상대가 고르는 중':s.ai==='claude'?'심안이 세 칸을 고르는 중':'AI가 고르는 중')+(s.td?'<span class="wleft" id="wleft"></span>':''),lastLine(v));
-   else if(s.phase==='bet'&&s.stage===4)p.innerHTML=waitBox((s.ai==='claude'&&!s.aiBet?'심안이 수를 읽는 중':'상대 기다리는 중')+(s.td?'<span class="wleft" id="wleft"></span>':''),Array.isArray(s.bets.A)?`<div class="sealed">${ecoMySeal()}${s.bets.A.map((x,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(x)}</span>`).join('')}</div>`:''); // 사람과 두는 판과 같은 모양(문구·봉인한 내 칩)
+   else if(s.phase==='bet'&&s.stage===4)p.innerHTML=waitBox((s.ai==='claude'&&!s.bot&&!s.aiBet?'심안이 수를 읽는 중':'상대 기다리는 중')+(s.td?'<span class="wleft" id="wleft"></span>':''),Array.isArray(s.bets.A)?`<div class="sealed">${ecoMySeal()}${s.bets.A.map((x,i)=>`<span class="drop2" style="animation-delay:${i*.06}s"><span class="lab" style="--k:${LCOL[i]}">${LBL[i]}</span>${int(x)}</span>`).join('')}</div>`:''); // 사람과 두는 판과 같은 모양(문구·봉인한 내 칩)
    else if(s.phase==='bet'){const bk='L:'+s.id+':'+s.t+':A';if(UI.betKey!==bk){UI.betKey=bk;UI.bet=[1,1,1];UI.bcol=0}p.innerHTML=`${phLast(v)}${hint(betTip(s.t,s.bd,s.cells,1))}${betRows(s.cells,s.pts.A)}${betFoot('lsubmit','봉인')}`;updateBetSum(s.pts.A)}
    else if(s.phase==='over'&&s.cas)p.innerHTML=s.cas.wait?waitBox('상대 기다리는 중'):overSheet(v,{vs:esc(s.bot.nick),primary:'<button class="btn wide" data-act="fkagain">한 판 더</button>'});
    else if(s.phase==='over'&&s.bot){const dl=botDelta(s),pw=s.rk&&s.rk.pw.n,took=s.hist.reduce((a,x)=>a+x.win.filter(w=>w==='A').length,0),cells=s.hist.reduce((a,x)=>a+x.cells.length,0);
@@ -5640,7 +5641,7 @@ const L={
     const ag='<button class="btn ghost" data-act="lagain">한 판 더</button>',rk='<button class="btn ghost" data-act="lrank">랭크 게임</button>';
     const o=nx?{primary:`<button class="btn wide" data-act="lnext" data-k="${nx[0]}">${nx[1]} 도전</button>`,extra:ag+(u.rank?rk:''),extraN:u.rank?2:1}
      :u&&u.rank?{primary:'<button class="btn wide" data-act="lrank">랭크 게임 하러 가기</button>',extra:ag,extraN:1}:{primary:'<button class="btn wide" data-act="lagain">한 판 더</button>'};
-    p.innerHTML=overSheet(v,Object.assign({vs:esc(v.names.B),note:note+first+(s.ai==='claude'?clOverNote(s):'')},o))}
+    p.innerHTML=overSheet(v,Object.assign({vs:esc(v.names.B),note:note+first+(s.ai==='claude'&&!s.bot?clOverNote(s):'')},o))}
    setSheet((s.phase==='designate'&&s.sun==='A')||(s.phase==='bet'&&s.stage!==4));return}
   const key=['L',s.phase,s.t,s.stage,JSON.stringify(UI.sel)].join('|');if(key===UI.panelKey){if(s.phase==='bet')updateBetSum(s.pts[this.actor()]);return}UI.panelKey=key;
   const v=this.vs();
@@ -5674,7 +5675,7 @@ const L={
   for(const x of ['A','B'])s.pts[x]-=s.bets[x][0]+s.bets[x][1]+s.bets[x][2];
   s.last={t:s.t,sun:s.sun,hu:s.hu,cells:s.cells,bets:{A:s.bets.A,B:s.bets.B},win,auto:s.ai&&s.autoBet?{A:true}:{}};s.autoBet=false;if(s.ai&&!s.bot){s.last.seal=s.aiSeal;s.last.salt=s.aiSalt;s.last.gid=s.id}s.hist.push(s.last);
   if(s.ai)aiObserve(s.mem,s.t,s.sun==='B',s.aiBet,win.map(w=>w==='B'));
-  if(s.ai==='claude'){s.last.cl=s.clCur||null;s.clCur=null;const h=s.last;CLW.call(s.id,'obs',{g:clG(s),bids:s.aiBet,won:win.map(w=>w==='B')}).then(o=>{if(o.err||!o.r)return;if(typeof o.r.wp!=='number')return;h.wp=Math.round(o.r.wp*1000)/1000;if(this.s===s){UI.clWpT=h.t;renderPlayers()}})}
+  if(s.ai==='claude'){s.last.cl=s.bot?null:(s.clCur||null);s.clCur=null;const h=s.last;CLW.call(s.id,'obs',{g:clG(s),bids:s.aiBet,won:win.map(w=>w==='B')}).then(o=>{if(o.err||!o.r)return;if(s.bot||typeof o.r.wp!=='number')return; /* 랭크 상대 심안: 수읽기·예상 승률을 남기지 않음(복기에서 정체 드러남 방지) */h.wp=Math.round(o.r.wp*1000)/1000;if(this.s===s){UI.clWpT=h.t;renderPlayers()}})}
   const fA=fiveLines(s.bd,1).length,fB=fiveLines(s.bd,2).length;
   if(s.td){s.warn.A=s.toThis?s.warn.A+1:0}
   if(fA||fB){s.phase='over';s.winner=fA>fB?'A':fB>fA?'B':s.hu;s.reason=fA&&fB?'동시 오목':'오목';UI.panelKey='';if(s.ai&&!s.bot)s.unl=addAiRec(s.ai,s.winner==='A'?'w':'l');if(s.unl&&s.unl.rank)setTimeout(rankIntro,3600);if(s.bot)botFinish(s);if(s.ai){aiLearnAfter({hist:s.hist,A:'A',B:'B',ai:true},'L'+s.id);aiGameUpload(s)}}
@@ -5736,6 +5737,12 @@ function aiLearnAfter(d,key){try{
 function aiGameUpload(s){try{if(!(db&&SEAT&&user&&user.firebase)||!s||!s.ai||!Array.isArray(s.hist)||!s.hist.length)return;
  const hist=s.hist.slice(0,300).map(x=>({t:x.t|0,sun:x.sun,cells:x.cells,bA:x.bets.A,bB:x.bets.B,win:x.win}));
  db.doc('aigames/'+SEAT+'_'+s.id).set(Object.assign({by:SEAT,at:Date.now(),level:s.ai,winner:s.winner||null,reason:String(s.reason||'').slice(0,12),first:s.first==='B'?'B':'A',timed:!!s.td,v:2,hj:JSON.stringify(hist)},s.bot&&!s.cas?{rk:true,bot:s.bot.id}:{})).catch(()=>{})}catch(e){}}
+// 사람끼리 판(랭크·일반, 12/4 성민: 랭크 게임 기록도 저장해 심안 학습에): 끝나면 내 입장(A=나) 기록을 aigames에 한 번 올림.
+//  닉네임 없음 · 본인·관리자만 읽음(기존 규칙) · 상대도 자기 입장으로 따로 올림. rk는 붙이지 않음(랭크 감사는 AI 상대 판만 봄) → level 'pvp_rank'/'pvp'로 구분
+function pvpGameUpload(v,gid){try{if(!(db&&SEAT&&user&&user.firebase)||!v||!v.me||!gid||!Array.isArray(v.hist)||!v.hist.length||G.pvUp===gid)return;G.pvUp=gid;
+ const me=v.me,op=me===v.A?v.B:v.A,ab=u=>u===me?'A':'B',hist=v.hist.slice(0,300).map(x=>({t:x.t|0,sun:ab(x.sun),cells:x.cells,bA:x.bets&&x.bets[me],bB:x.bets&&x.bets[op],win:(x.win||[]).map(ab)}));
+ if(hist.some(h=>!Array.isArray(h.bA)||!Array.isArray(h.bB)))return;const fs=(G.st&&G.st.first)||v.first;
+ db.doc('aigames/'+SEAT+'_'+gid).set({by:SEAT,at:Date.now(),level:G.meta&&G.meta.ranked?'pvp_rank':'pvp',winner:v.winner?ab(v.winner):null,reason:String(v.reason||'').slice(0,12),first:ab(fs),timed:!!(G.meta&&(G.meta.td||G.meta.tb)),v:2,hj:JSON.stringify(hist)}).catch(()=>{})}catch(e){}}
 // ===== AI 상대 랭크 게임 결과: 끝나면 서버 bres에 한 번 저장(실패하면 폰에 두었다가 다음에 다시) =====
 function botDelta(s){const k=s&&s.rk;if(!k||snNew(k))return null;const S=s.winner==null?.5:s.winner==='A'?1:0,raw=gainOf(k.me,k.op,S,k.pw.w);return Math.round(k.me.r+raw)-Math.round(k.me.r)}
 function botFinish(s){if(!s||!s.bot||s.cas||s.bdone)return;s.bdone=1;lrm('bo-bplay');botQueue({gid:'k'+s.id,st:s.rk&&typeof s.rk.st==='number'?s.rk.st:undefined,bot:s.bot.id,w:s.winner==='A'?'me':s.winner==='B'?'bot':'draw',turns:s.t|0,why:String(s.reason||'').slice(0,20)})}
@@ -6247,7 +6254,7 @@ function lvSnap(c){let o;
  if(c.src==='L'){const s=L.s;if(!s.t)return null;
   o={id:s.id,na:myNick(),nb:s.bot?str12(s.bot.nick):aiNm(s.ai),me:'A',al:s.bot?'':s.ai,t:s.t,ph:s.phase,sun:s.sun,cells:s.cells,
    H:s.hist.map(h=>h.sun+h.cells.map(lvCell).join('')+h.win.join('')),Bt:s.hist.map(h=>lvBet(h.bets.A,h.bets.B)),w:s.winner,why:s.reason};
-  if(s.ai==='claude')o.P=s.hist.map(h=>typeof h.wp==='number'?Math.max(0,Math.min(100,Math.round(h.wp*100))):'')}
+  if(s.ai==='claude'&&!s.bot)o.P=s.hist.map(h=>typeof h.wp==='number'?Math.max(0,Math.min(100,Math.round(h.wp*100))):'')}
  else{const m=G.meta,st=G.st,A=m.host,ab=u=>u===A?'A':'B';if(!st.t&&!c.over)return null;
   const nk=u=>str12((G.docs[u]||{}).nick)||str12(u===A?m.hostNick:m.guestNick)||'플레이어';
   o={id:sha256('lv|'+G.gid).slice(0,8),na:nk(A),nb:nk(m.guest),me:ab(SEAT),t:st.t,ph:st.phase,sun:st.sun?ab(st.sun):'',cells:st.cells,
