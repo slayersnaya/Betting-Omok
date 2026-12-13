@@ -2050,7 +2050,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.122';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.123';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2907,7 +2907,7 @@ function aiSim(seed,lvA,lvB,maxT){const bd=emptyBoard(),lv={A:lvA,B:lvB},col={A:
 // ===== CLAUDE AI START (vs Claude · 2026-12-02 밤샘 자기 대국으로 만든 V9. 전용 일꾼(CLW)에서만 돌림) =====
 // 상대(사람)의 칩·베팅은 받지 않음. 입력은 판·지정 칸·턴·내 칩·내 베팅·칸별 승패(공개 정보)뿐.
 // 상대 예측: '그림자'(Ultimate형·V2~V8형 봇을 임의 씨앗으로 돌린 것)들이 결과와 맞는 정도로 살아남음(입자 필터)
-// 심안 v2.4 — 새 기록으로 승률 모델·사람 습관 재학습(12/4) + 2턴 앞보기(12/4) + 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
+// 심안 v2.5 — 사람 상대 강화: 2턴 앞보기 100%·안전장치 약하게(12/13) + 2턴 앞보기(12/4) + 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
 // 판단: 베팅 후보마다 '예측한 상대 베팅 → 결과 → 그 상태의 승률(학습한 승률 모델)' 평균이 가장 높은 것
 // 원본: eval/vsme/clbot.js · vnet.js · versions.js (tools/claude_port.js로 옮김)
 const CLAI=(()=>{
@@ -3605,7 +3605,7 @@ function mk(TOOL, seed, col, opt) {
     const meNext = !sun, cache = new Map();
     const val = (m, cMe, cOp) => { if (V[m] >= AI_WIN) return 1; if (V[m] <= -AI_WIN) return 0; const k = m * 1e6 + (cMe + 500) * 1000 + (cOp + 500); let v = cache.get(k); if (v === undefined) { v = NM.out(net, H[m], NM.chipFeat(cMe, cOp, meNext));
       if (MIX) { const v2 = SH().out(net2, H2[m], SH().chipFeat(cMe, cOp, meNext)), lg = p => Math.log(Math.max(1e-6, p) / Math.max(1e-6, 1 - p)); v = 1 / (1 + Math.exp(-((1 - O.vmix) * lg(v) + O.vmix * lg(v2)))) }
-      if (L2 && L2[m] && L2[m].length) { const A = (meNext ? cMe : cOp) + 10, D = (meNext ? cOp : cMe) + 10; if (forced(L2[m], A, D)) { const tgt = meNext ? Math.max(v, O.look2) : Math.min(v, 1 - O.look2), w = O.look2w === undefined ? 1 : O.look2w; v = v + (tgt - v) * w } }
+      if (L2 && L2[m] && L2[m].length) { const A = (meNext ? cMe : cOp + (O.look2m || 0)) + 10, D = (meNext ? cOp : cMe) + 10; /* look2m: 상대가 공격자일 때 상대 칩을 이만큼 더 있다고 봄(칩 모아 둔 사람을 낮게 짐작하는 경우 대비, 12/13) */ if (forced(L2[m], A, D)) { const tgt = meNext ? Math.max(v, O.look2) : Math.min(v, 1 - O.look2), w = O.look2w === undefined ? 1 : O.look2w; v = v + (tgt - v) * w } }
       cache.set(k, v) } return v };
     let bb = [1, 1, 1], be = -Infinity; const top = [];
     for (const a of cand[0]) for (const b of cand[1]) for (const c of cand[2]) {
@@ -3740,7 +3740,7 @@ function mk(TOOL, seed, col, opt) {
   };
 }
 
-const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_E7.json","guard":0.25,"proj":1,"hum":24,"safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_E7.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"hbm":"hbm_E7.json","atkFix":1,"build":6,"look2":0.95,"look2w":0.4,"ver":"v2.4"}};
+const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_E7.json","guard":0.1,"proj":1,"hum":24,"safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_E7.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"hbm":"hbm_E7.json","atkFix":1,"build":6,"look2":0.95,"look2w":1,"ver":"v2.5"}};
 const LIGHT = { 2: { np: 8, ns: 2, cand: 6 }, 3: { np: 4, cand: 6 }, 4: { nU: 8, ns: 2, n2: 2, n3: 1, v3np: 4, cand: 6 } };
 const tune = (k, depth) => { const o = Object.assign({}, VOPT[k] || {}); delete o.boost; delete o.full; delete o.hum; delete o.hoard; return o };
 function V(k, depth = 0) {
@@ -3769,7 +3769,7 @@ function V(k, depth = 0) {
   return (T, s, c) => mk(T, s, c, opt);
 }
 
-return{LEVEL:9,VER:'v2.4',make:(seed,col)=>V(9)(null,seed,col)};
+return{LEVEL:9,VER:'v2.5',make:(seed,col)=>V(9)(null,seed,col)};
 })();
 // ===== CLAUDE AI END =====
 
