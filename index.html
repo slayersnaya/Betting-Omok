@@ -2050,7 +2050,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.123';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.124';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2907,7 +2907,7 @@ function aiSim(seed,lvA,lvB,maxT){const bd=emptyBoard(),lv={A:lvA,B:lvB},col={A:
 // ===== CLAUDE AI START (vs Claude · 2026-12-02 밤샘 자기 대국으로 만든 V9. 전용 일꾼(CLW)에서만 돌림) =====
 // 상대(사람)의 칩·베팅은 받지 않음. 입력은 판·지정 칸·턴·내 칩·내 베팅·칸별 승패(공개 정보)뿐.
 // 상대 예측: '그림자'(Ultimate형·V2~V8형 봇을 임의 씨앗으로 돌린 것)들이 결과와 맞는 정도로 살아남음(입자 필터)
-// 심안 v2.5 — 사람 상대 강화: 2턴 앞보기 100%·안전장치 약하게(12/13) + 2턴 앞보기(12/4) + 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
+// 심안 v2.6 — 사 전략: 사 가치 실전 맞춤·칩 계산형 상대 모델·2·3칸 공격 벌점(12/24) + 2턴 앞보기(12/4) + 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
 // 판단: 베팅 후보마다 '예측한 상대 베팅 → 결과 → 그 상태의 승률(학습한 승률 모델)' 평균이 가장 높은 것
 // 원본: eval/vsme/clbot.js · vnet.js · versions.js (tools/claude_port.js로 옮김)
 const CLAI=(()=>{
@@ -3378,7 +3378,7 @@ function mk(TOOL, seed, col, opt) {
     const sd = (rnd() * 4294967296) >>> 0, w = MIX ? 1 / n : 1;
     if (O.mkS && O.mkS[type]) P.push({ type, bot: O.mkS[type](TOOL, sd, oc), pts: 0, w }); // 일반 그림자(V5 이후: 버전 공장에서 받음)
     else if (type === 'ult') P.push({ type, mem: aiNewMem(sd), pts: 0, w });
-    else if (type === 'hum' || type === 'hoard') P.push(Object.assign({ type, pts: 0, w }, type === 'hum' && O.hsc ? { sc: O.hsc[i % O.hsc.length] } : {}));
+    else if (type === 'hum' || type === 'hoard' || type === 'gk') P.push(Object.assign({ type, pts: 0, w }, type === 'hum' && O.hsc ? { sc: O.hsc[i % O.hsc.length] } : {}));
     else if (type === 'v2') P.push({ type, bot: mk(TOOL, sd, oc), pts: 0, w });
     else P.push({ type, bot: mk(TOOL, sd, oc, { model: 'v2', np: O.v3np || 8, eps: 0.1, cand: O.v3cand || 8 }), pts: 0, w });
   }
@@ -3390,6 +3390,8 @@ function mk(TOOL, seed, col, opt) {
   // 수비(다음 턴 후)는 지정을 본 뒤 겁니다. 공격자(선)가 오목에 필요한 칸 묶음 S를 모두 가져가려면 칸마다 수비보다 1 더 + 나머지 칸 1 → 합 = Σ_S d + 3
   // → 수비가 안전하려면 모든 S에 대해 Σ_S d ≥ C-2 (C=공격자 칩). 가장 싼 수비 총액을 세 칸 완전 탐색으로 구함
   const mcC = new Map(), DR4 = [[0, 1], [1, 0], [1, 1], [1, -1]];
+  // 사 세기(12/23 성민: '2·3개로 무식하게 오목 말고 빌드업해서 4개를 만들고, 상대가 4개 되려 하면 막아라'): 놓으면 바로 오목인 빈칸 수
+  const cnt4 = (bd, a) => { let n = 0; for (let r = 0; r < 19; r++) for (let c = 0; c < 19; c++) if (!bd[r][c]) { bd[r][c] = a; if (aiIsFive(bd, r, c, a)) n++; bd[r][c] = 0 } return n };
   function minCost(sig, C) {
     const key = sig + '|' + C; let v = mcC.get(key); if (v !== undefined) return v;
     const S = sig.split(',').map(Number), need = C - 2, L = Math.max(1, need); let best = Infinity;
@@ -3435,7 +3437,8 @@ function mk(TOOL, seed, col, opt) {
     let acc = 0, q = srt.length ? srt[srt.length - 1][0] : 10; for (const [v, w] of srt) { acc += w; if (acc >= O.safe) { q = v; break } }
     const S = lose.map(m => [0, 1, 2].filter(i => !((m >> i) & 1)));
     const need = x => x + (sun ? 0 : 1); // 상대가 이 칸을 가져가는 데 드는 칩(내가 선이면 같아도 상대 승, 후면 하나 더)
-    const ok = (b, C) => S.every(st => st.reduce((a, i) => a + need(b[i]), 0) + (3 - st.length) > C);
+    // kill(12/24): 내가 선이고 1칩만 건 칸은 상대가 '질 수 없음'(최소 1칩, 같으면 후 승) → 그 칸을 내가 이겨야 하는 패배 결과는 일어날 수 없음(6목 이상으로 죽이는 수비의 근거)
+    const ok = (b, C) => S.every(st => (O.kill && sun && [0, 1, 2].some(i => !st.includes(i) && b[i] < 2)) || st.reduce((a, i) => a + need(b[i]), 0) + (3 - st.length) > C);
     const cheapest = C => { let best = null, bs = 1e9; const H = Math.min(pts, C + 1);
       for (let a = 1; a <= H; a++) for (let b = 1; b <= H && a + b < bs && a + b <= pts; b++) for (let c = 1; c <= H && a + b + c < bs && a + b + c <= pts; c++) if (ok([a, b, c], C)) { bs = a + b + c; best = [a, b, c] }
       return best };
@@ -3473,10 +3476,13 @@ function mk(TOOL, seed, col, opt) {
         if (O.atkFix >= 2) { // 그 칸을 잃으면 내 판이 얼마나 나빠지나(다 가진 결과 대비) → 아픈 칸일수록 상대가 거기 몰 확률 ↑
           const cl = v => Math.max(-6e4, Math.min(6e4, v)), full = need.reduce((m, i) => m | (1 << i), 0), dmg = need.map(i => cl(V[full]) - cl(V[full & ~(1 << i)]));
           const mx = Math.max(...dmg), sc = Math.max(1, (mx - Math.min(...dmg)) / 3 || 1); wf = dmg.map(d => Math.exp((d - mx) / sc)) }
-        for (const c of C) need.forEach((i, j) => { const b = [1, 1, 1]; b[i] = Math.max(1, c - 2); G.push({ b, op: c, wf: wf[j] }) }) }
+        for (const c of C) need.forEach((i, j) => { const b = [1, 1, 1]; b[i] = Math.max(1, c - 2); G.push({ b, op: c, wf: wf[j], d3: winS.every(m => pc(m) >= 2) }) }) }
       else for (const c of C) { const b = split(need, c, 0); if (b) G.push({ b, op: c }) } }
     if (!G.length) return smp;
     const WF = G.reduce((a, x) => a + (x.wf || 1), 0), gw = O.guard * W0 / (1 - O.guard) / WF;
+    // guard3(12/24): 두 칸 이상 다 이겨야 오목인 공격은 상대가 한 칸 몰빵으로 막는 게 보통(실전 122번 중 116번) → 그 경우의 비중을 따로 크게
+    if (O.guard3 && G.some(x => x.d3)) { const D3 = G.filter(x => x.d3), R = G.filter(x => !x.d3), WD = D3.reduce((a, x) => a + (x.wf || 1), 0), WR = R.reduce((a, x) => a + (x.wf || 1), 0) || 1, g3 = O.guard3 * W0 / (1 - O.guard3) / WD, gr = O.guard * W0 / (1 - O.guard) / WR;
+      return smp.concat(G.map(x => ({ b: x.b, w: (x.d3 ? g3 : gr) * (x.wf || 1), op: x.op, guard: 1 }))) }
     return smp.concat(G.map(x => ({ b: x.b, w: gw * (x.wf || 1), op: x.op, guard: 1 })));
   }
   const myMem = aiNewMem(seed ^ 0x5bd1e995);
@@ -3511,9 +3517,28 @@ function mk(TOOL, seed, col, opt) {
     while (b[0] + b[1] + b[2] > pts) { const j = b.indexOf(Math.max(...b)); if (b[j] <= 1) break; b[j]-- }
     return b;
   };
-  const stochBid = (p, g, cells) => p.type === 'hoard' ? hoardBid(p, g, cells) : humBid(p, g, cells);
+  // gk(12/23, '칩 계산형 사람' — 가타나 대국 105판에서 뽑은 버릇): 결정적인 턴만 규칙으로, 나머지는 사람 모델(humBid) 그대로
+  //  · 공격(사람이 선, 한 칸만 이기면 오목): 칩 차(사람-심안)가 클수록 전부(칩-2), 아니면 미끼(그 칸 1, 나머지 2·2)
+  //  · 수비(심안이 오목을 노림): 필요한 칸 하나에 몰빵(칩-2~-7), 나머지 1. 칸 위치 버릇 O.gkPos(첫·가운데·끝)
+  const gkBid = (p, g, cells) => {
+    const sun = g.sun === oc, k = g.t + ':' + cells.join(';');
+    let I = impC[k]; if (!I) { const V = aiOutcomes2(g.bd.map(r => r.slice()), cells, oc, sun, !sun, LV), cl = v => Math.max(-1e5, Math.min(1e5, v));
+      I = impC[k] = { V, crit: V.some(v => Math.abs(v) >= AI_WIN), ord: [0, 1, 2].map(i => { let t = 0; for (let m = 0; m < 8; m++) if (!((m >> i) & 1)) t += cl(V[m | 1 << i]) - cl(V[m]); return [t, i] }).sort((a, b) => b[0] - a[0]).map(x => x[1]) } }
+    const V = I.V; if (!V || !I.crit) return humBid(p, g, cells);
+    const A = Math.max(3, p.pts), D = g.pts && typeof g.pts[col] === 'number' ? g.pts[col] : A, b = [1, 1, 1];
+    if (sun) { const one = [0, 1, 2].filter(i => V[1 << i] >= AI_WIN);
+      if (one.length) { const i = one[Math.floor(rnd() * one.length)], pa = Math.max(0.04, 1 / (1 + Math.exp(-((A - D) - (O.gkMid || 4)) / 1.6)));
+        if (rnd() < pa) b[i] = A - 2; else { for (let j = 0; j < 3; j++) if (j !== i) b[j] = rnd() < 0.8 ? 2 : 1 + Math.floor(rnd() * 3) }
+        while (b[0] + b[1] + b[2] > A) { const j = b.indexOf(Math.max(...b)); if (b[j] <= 1) break; b[j]-- } return b } }
+    else { const lose = []; for (let m = 0; m < 8; m++) if (V[m] <= -AI_WIN) lose.push(m);
+      if (lose.length) { const need = [0, 1, 2].filter(i => lose.some(m => !((m >> i) & 1))); // 심안이 가져가야 하는 칸 = 사람이 하나만 이기면 막히는 칸 후보
+        const pos = O.gkPos || [0.34, 0.16, 0.5], ws = need.map(i => pos[i]), tw = ws.reduce((a, x) => a + x, 0); let u = rnd() * tw, j = 0; while (j < need.length - 1 && u > ws[j]) { u -= ws[j]; j++ }
+        const KS = [2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7], kk = KS[Math.floor(rnd() * KS.length)]; b[need[j]] = Math.max(1, A - kk); return b } }
+    return humBid(p, g, cells);
+  };
+  const stochBid = (p, g, cells) => p.type === 'hoard' ? hoardBid(p, g, cells) : p.type === 'gk' ? gkBid(p, g, cells) : humBid(p, g, cells);
   const shadowBid = (p, g, cells, mutate) => {
-    if (p.type === 'hum' || p.type === 'hoard') return stochBid(p, g, cells);
+    if (p.type === 'hum' || p.type === 'hoard' || p.type === 'gk') return stochBid(p, g, cells);
     if (p.type !== 'ult') { try { const b = mutate ? p.bot.bid(gp(p, g, cells), cells) : p.bot.peek(gp(p, g, cells), cells); return b.map(x => Math.max(1, x | 0)) } catch (e) { return [1, 1, 1] } }
     const mem = mutate ? p.mem : clone(p.mem);
     if (!mutate) mem.s = (rnd() * 4294967296) >>> 0;
@@ -3527,7 +3552,7 @@ function mk(TOOL, seed, col, opt) {
     for (const p of P) {
       if (p.dead) { if (keep) own.push(null); continue }
       const b0 = shadowBid(p, g, cells, !!keep); if (keep) own.push(b0);
-      if (p.type === 'ult' || p.type === 'hum' || p.type === 'hoard') { const ww = p.w / O.ns; out.push({ b: b0, w: ww, op: p.pts }); for (let k = 1; k < O.ns; k++) out.push({ b: shadowBid(p, g, cells, false), w: ww, op: p.pts }) }
+      if (p.type === 'ult' || p.type === 'hum' || p.type === 'hoard' || p.type === 'gk') { const ww = p.w / O.ns; out.push({ b: b0, w: ww, op: p.pts }); for (let k = 1; k < O.ns; k++) out.push({ b: shadowBid(p, g, cells, false), w: ww, op: p.pts }) }
       else out.push({ b: b0, w: p.w, op: p.pts });
     }
     return { out, own };
@@ -3593,18 +3618,22 @@ function mk(TOOL, seed, col, opt) {
   // 학습한 승률 모델로 고르기(V5부터): 베팅 후보마다 '표본 상대 베팅 → 결과 → 그 상태의 승률'의 평균이 가장 높은 것
   function bestNet(g, cells, smp, V, sun, pts, W, cand, win, SF) {
     const MIX = O.vshape && O.vmix !== undefined, NM = O.vshape && !MIX ? SH() : VN, net = NM.load(O.vshape && !MIX ? O.vshape : O.vnet), bd = g.bd.map(r => r.slice()), H = []; let L2 = null;
-    const net2 = MIX ? SH().load(O.vshape) : null, H2 = [];
+    const net2 = MIX ? SH().load(O.vshape) : null, H2 = [], F4 = [];
     for (let m = 0; m < 8; m++) {
       if (Math.abs(V[m]) >= AI_WIN) { H.push(null); continue }
       for (let i = 0; i < 3; i++) { const [r, c] = cells[i]; bd[r][c] = (m >> i) & 1 ? col : oc }
       H.push(NM.pre(net, NM.boardFeat(bd, col)));
       if (MIX) H2[m] = SH().pre(net2, SH().boardFeat(bd, col));
       if (O.look2) (L2 || (L2 = []))[m] = attackSigs(bd, sun ? oc : col); // 다음 턴 선 = 지금 후
+      if (O.f4v) { const q = O.f4v, me4 = cnt4(bd, col), op4 = cnt4(bd, oc), mn = !sun; /* 12/24 실전 기록 맞춤: 사가 '있다'가 핵심이고 다음 턴 선인 쪽의 사가 훨씬 큼. q=[내 사(내가 다음 선), 내 사(후), 내 사 2개+, 상대 사(상대 다음 선), 상대 사(후), 상대 사 3개+] */
+        F4[m] = (me4 >= 1 ? (mn ? q[0] : q[1]) : 0) + (me4 >= 2 ? q[2] : 0) - (op4 >= 1 ? (mn ? q[4] : q[3]) : 0) - (op4 >= 3 ? q[5] : 0) }
+      else if (O.f4) F4[m] = Math.max(-3, Math.min(3, cnt4(bd, col) * (O.f4me || 1) - cnt4(bd, oc) * (O.f4op || 1))); // 사는 '미끼·올인' 무기 → 내 사는 자산, 상대 사는 빚
       for (const [r, c] of cells) bd[r][c] = 0;
     }
     const meNext = !sun, cache = new Map();
     const val = (m, cMe, cOp) => { if (V[m] >= AI_WIN) return 1; if (V[m] <= -AI_WIN) return 0; const k = m * 1e6 + (cMe + 500) * 1000 + (cOp + 500); let v = cache.get(k); if (v === undefined) { v = NM.out(net, H[m], NM.chipFeat(cMe, cOp, meNext));
       if (MIX) { const v2 = SH().out(net2, H2[m], SH().chipFeat(cMe, cOp, meNext)), lg = p => Math.log(Math.max(1e-6, p) / Math.max(1e-6, 1 - p)); v = 1 / (1 + Math.exp(-((1 - O.vmix) * lg(v) + O.vmix * lg(v2)))) }
+      if ((O.f4 || O.f4v) && F4[m]) { const z = Math.log(Math.max(1e-6, v) / Math.max(1e-6, 1 - v)) + (O.f4v ? 1 : O.f4) * F4[m]; v = 1 / (1 + Math.exp(-z)) }
       if (L2 && L2[m] && L2[m].length) { const A = (meNext ? cMe : cOp + (O.look2m || 0)) + 10, D = (meNext ? cOp : cMe) + 10; /* look2m: 상대가 공격자일 때 상대 칩을 이만큼 더 있다고 봄(칩 모아 둔 사람을 낮게 짐작하는 경우 대비, 12/13) */ if (forced(L2[m], A, D)) { const tgt = meNext ? Math.max(v, O.look2) : Math.min(v, 1 - O.look2), w = O.look2w === undefined ? 1 : O.look2w; v = v + (tgt - v) * w } }
       cache.set(k, v) } return v };
     let bb = [1, 1, 1], be = -Infinity; const top = [];
@@ -3647,14 +3676,21 @@ function mk(TOOL, seed, col, opt) {
         const bd = g.bd.map(r => r.slice()), base = attackSigs(bd, col), sc0 = S => S.reduce((a, sg) => a + (sg.split(',').some(m => pc(+m) === 1) ? 3 : sg.split(',').some(m => pc(+m) === 2) ? 1 : 0), 0), b0 = sc0(base);
         const bs = sc.filter(x => !x.lose && !top.includes(x.t)).map(x => { let tot = 0, n = 0; for (const m of [7, 3, 5, 6]) { for (let i = 0; i < 3; i++) if ((m >> i) & 1) bd[x.t[i][0]][x.t[i][1]] = col; tot += sc0(attackSigs(bd, col)) - b0; n++; for (const [r, c] of x.t) bd[r][c] = 0 } return { t: x.t, v: tot / n } }).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, O.build);
         for (const x of bs) top.push(x.t) }
+      if (O.kill) { // 상대 사 죽이기(성민 12/24 '7목 만들어서 막기'): 상대의 사 칸을 포함하고, 세 칸을 상대가 다 가져가면 6목 이상(무효)이 되는 지정 → 내가 선이라 1·1·1이면 상대는 다 가져갈 수밖에 없음
+        const bd = g.bd.map(r => r.slice()), E = new Set(); for (let r = 0; r < 19; r++) for (let c = 0; c < 19; c++) if (!bd[r][c]) { bd[r][c] = oc; if (aiIsFive(bd, r, c, oc)) E.add(r * 19 + c); bd[r][c] = 0 }
+        if (E.size) { const K = []; for (const t of L) { const hit = t.filter(([r, c]) => E.has(r * 19 + c)).length; if (!hit) continue; for (const [r, c] of t) bd[r][c] = oc; const five = t.some(([r, c]) => aiIsFive(bd, r, c, oc)); let left = 0; if (!five) for (const e of E) { const r = Math.floor(e / 19), c = e % 19; if (!bd[r][c]) { bd[r][c] = oc; if (aiIsFive(bd, r, c, oc)) left++; bd[r][c] = 0 } } for (const [r, c] of t) bd[r][c] = 0; if (!five) K.push({ t, left }) }
+          K.sort((a, b) => a.left - b.left); var KILL = K.slice(0, O.kill).map(x => x.t) } }
       const info = new Map(sc.map(x => [x.t, x]));
       const mc = validTriple(g.bd, mine); if (mc) { const k = mc.join(";"); if (!top.some(t => t.join(";") === k)) top.unshift(mc) } // Ultimate식 후보를 먼저 봄(마감 대비)
+      if (typeof KILL !== "undefined") for (const t of KILL.slice().reverse()) { const i = top.indexOf(t); if (i >= 0) top.splice(i, 1); top.unshift(t) } /* 죽이는 지정은 맨 먼저 평가(시간 제한에 안 잘리게) */
       let bt = top[0], be = -Infinity;
       const gs = Object.assign({}, g, { sun: col });
       let nEv = 0;
       for (const t of top) { if (O.tb && nEv >= 3 && Date.now() - t0 > O.tb) break; nEv++; const { out } = samples(gs, t, false); const r = best(gs, t, out); let e = r.e;
         // 상대가 오목을 만들 수 있는 칸인데 확실히 막을 수 없으면 벌점
         if (O.dsafe) { const x = info.get(t); if (x && x.lose && !safeInfo(gs, x.V, true, g.pts[col], true)) e -= O.dsafe }
+        if (O.no3) { const x = info.get(t), V = x ? x.V : aiOutcomes2(g.bd.map(r => r.slice()), t, col, true, false, LV); let k = 9; for (let m = 1; m < 8; m++) if (V[m] >= AI_WIN) k = Math.min(k, pc(m));
+          if (k >= 2 && k <= 3) { const U = oppMax(g); if (k * Math.max(1, U - 1) + (3 - k) > g.pts[col]) e -= O.no3 } } // 두·세 칸을 다 이겨야 오목인 지정(돌 2·3개짜리)은 확실히 뚫을 칩이 없으면 벌점
         if (typeof global !== 'undefined' && global.__DDBG) { const x = info.get(t); console.log('  후보', JSON.stringify(t), '상대오목', x ? x.lose : '?', 'EV', (100 * r.e).toFixed(1), '→', (100 * e).toFixed(1)) }
         if (e > be) { be = e; bt = t } }
       return bt;
@@ -3662,7 +3698,7 @@ function mk(TOOL, seed, col, opt) {
     bid(g, cells, light) { // light: 상대 짐작만 갱신(복기에서 앞 턴 다시 넣을 때, 베팅 계산 생략 — rnd 사용이 같아 짐작 상태는 동일)
       tick(g);
       const { out, own } = samples(g, cells, true);
-      const humS = P.map((p, i) => (p.type === 'hum' || p.type === 'hoard') && !p.dead ? [own[i]].concat(Array.from({ length: (O.humK || 6) - 1 }, () => stochBid(p, g, cells))) : null);
+      const humS = P.map((p, i) => (p.type === 'hum' || p.type === 'hoard' || p.type === 'gk') && !p.dead ? [own[i]].concat(Array.from({ length: (O.humK || 6) - 1 }, () => stochBid(p, g, cells))) : null);
       pend = { own, sun: g.sun === col, humS };
       const r = O.noBest || light ? { b: [1, 1, 1], info: {} } : best(g, cells, out); if (light) { pend.my = r.b; return r.b } // noBest: 승률 점검용(베팅 계산 생략)
       pend.my = r.b; const cvp = r.cv ? r.cv.map(v => Math.round(v * 1000) / 10) : null;
@@ -3681,13 +3717,13 @@ function mk(TOOL, seed, col, opt) {
         if (p.dead) return;
         let b = pend.own[i];
         let ok = [0, 1, 2].every(k => winMe(bids[k], b[k]) === won[k]);
-        if ((p.type === 'hum' || p.type === 'hoard') && pend.humS && pend.humS[i]) { const S = pend.humS[i], fit = S.filter(x => [0, 1, 2].every(k => winMe(bids[k], x[k]) === won[k])); p.w *= Math.max(O.eps, fit.length / S.length); if (fit.length) { b = fit[Math.floor(rnd() * fit.length)]; ok = true } else ok = false }
+        if ((p.type === 'hum' || p.type === 'hoard' || p.type === 'gk') && pend.humS && pend.humS[i]) { const S = pend.humS[i], fit = S.filter(x => [0, 1, 2].every(k => winMe(bids[k], x[k]) === won[k])); p.w *= Math.max(O.eps, fit.length / S.length); if (fit.length) { b = fit[Math.floor(rnd() * fit.length)]; ok = true } else ok = false }
         else p.w *= ok ? 1 : O.eps;
         // proj: 결과로 확정된 상대 베팅 범위(선: 이겼으면 ≤내것-1, 졌으면 ≥내것 / 후: 이겼으면 ≤내것, 졌으면 ≥내것+1)에 맞춤
         if (p.type === 'hoard' && O.hoardMax) b = [0, 1, 2].map(k => won[k] ? 1 : (sun ? bids[k] : bids[k] + 1));
         else if (O.proj && !ok) b = b.map((x, k) => { const m = bids[k], lo = won[k] ? 1 : (sun ? m : m + 1), hi = won[k] ? (sun ? m - 1 : m) : 1e9; return Math.max(lo, Math.min(hi, x)) });
         p.pts -= b[0] + b[1] + b[2]; if (O.proj && p.pts < 0) p.pts = 0;
-        if (p.type === 'hum' || p.type === 'hoard') { }
+        if (p.type === 'hum' || p.type === 'hoard' || p.type === 'gk') { }
         else if (p.type !== 'ult') p.bot.observe(gp(p, g, g.cells), b, won.map(x => !x));
         else aiObserve(p.mem, g.t, !sun, b, won.map(x => !x));
       });
@@ -3700,7 +3736,7 @@ function mk(TOOL, seed, col, opt) {
           for (let i = 0; i < U.length; i++) { const u = (i + rnd()) / U.length; let j = cum.findIndex(c => c >= u); if (j < 0) j = U.length - 1; const q = { type: 'ult', mem: clone(U[j].mem), pts: U[j].pts, w: W / U.length }; q.mem.s = (rnd() * 4294967296) >>> 0; np.push(q) }
           let k = 0; for (let i = 0; i < P.length; i++) if (P[i].type === 'ult' && !P[i].dead) P[i] = np[k++];
         } }
-      for (const ty of ['hum', 'hoard']) { const U2 = P.filter(p => p.type === ty && !p.dead);
+      for (const ty of ['hum', 'hoard', 'gk']) { const U2 = P.filter(p => p.type === ty && !p.dead);
         if (U2.length) { const W = U2.reduce((a, p) => a + p.w, 0), ess = W * W / U2.reduce((a, p) => a + p.w * p.w, 0);
           if (W > 0 && ess < U2.length / 2) { const cum = []; let acc = 0; for (const p of U2) { acc += p.w / W; cum.push(acc) }
             const np = U2.map((_, i) => { const u = (i + rnd()) / U2.length; let j = cum.findIndex(c => c >= u); if (j < 0) j = U2.length - 1; return [U2[j].pts, U2[j].per, U2[j].sc] });
@@ -3740,9 +3776,9 @@ function mk(TOOL, seed, col, opt) {
   };
 }
 
-const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_E7.json","guard":0.1,"proj":1,"hum":24,"safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_E7.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"hbm":"hbm_E7.json","atkFix":1,"build":6,"look2":0.95,"look2w":1,"ver":"v2.5"}};
+const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_E7.json","guard":0.1,"proj":1,"hum":24,"safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_E7.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"hbm":"hbm_E7.json","atkFix":1,"build":6,"look2":0.95,"look2w":1,"gk":12,"f4v":[1.1,0.22,0.45,1.1,0.22,0.6],"no3":0.05,"ver":"v2.6"}};
 const LIGHT = { 2: { np: 8, ns: 2, cand: 6 }, 3: { np: 4, cand: 6 }, 4: { nU: 8, ns: 2, n2: 2, n3: 1, v3np: 4, cand: 6 } };
-const tune = (k, depth) => { const o = Object.assign({}, VOPT[k] || {}); delete o.boost; delete o.full; delete o.hum; delete o.hoard; return o };
+const tune = (k, depth) => { const o = Object.assign({}, VOPT[k] || {}); delete o.boost; delete o.full; delete o.hum; delete o.hoard; delete o.gk; return o };
 function V(k, depth = 0) {
   const light = depth > 0, X = VOPT[k] || {};
   if (depth >= 3 || k <= 2) return (T, s, c) => mk(T, s, c, Object.assign({}, light ? LIGHT[2] : {}, tune(2)));
@@ -3764,12 +3800,13 @@ function V(k, depth = 0) {
   if (!light && X.boost && X.boost.type === 'ult') types[0][1] = X.boost.n;
   if (!light && X.hum) types.push(['hum', X.hum]);
   if (!light && X.hoard) types.push(['hoard', X.hoard]);
+  if (!light && X.gk) types.push(['gk', X.gk]); // 12/23 칩 계산형 사람(가타나 버릇)
   // V5부터: 버전마다 학습한 승률 모델(data/vnet_k.json)로 판단(알파고식). 그림자 속 같은 버전도 같은 모델을 씀
   const opt = Object.assign({ model: 'mix', eps: 0.05, termFree: 1, cand: light ? 6 : 8, ns: light ? 2 : 3, types, mkS, vnet: X.vnet || `vnet_${k}.json` }, tune(k));
   return (T, s, c) => mk(T, s, c, opt);
 }
 
-return{LEVEL:9,VER:'v2.5',make:(seed,col)=>V(9)(null,seed,col)};
+return{LEVEL:9,VER:'v2.6',make:(seed,col)=>V(9)(null,seed,col)};
 })();
 // ===== CLAUDE AI END =====
 
