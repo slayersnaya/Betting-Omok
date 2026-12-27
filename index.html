@@ -2050,7 +2050,7 @@ img.simg{object-fit:contain;display:inline-block;width:1.4em;height:1.4em;vertic
 <div id="dlg" class="hide"></div>
 <div id="toast" role="status"></div>
 
-<script>window.BO_VER='1.125';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
+<script>window.BO_VER='1.126';window.BO_FIREBASE_CONFIG={"apiKey": "AIzaSyDvsab_8P_Bf_Sr4OZrvFQDF7TPfKoTQck", "authDomain": "betting-omok-5e0c2.firebaseapp.com", "projectId": "betting-omok-5e0c2", "storageBucket": "betting-omok-5e0c2.firebasestorage.app", "messagingSenderId": "1058641815494", "appId": "1:1058641815494:web:c32dccf8188df54b69b4c7"};(()=>{let res;const p=new Promise(r=>res=r);window.__BO_FB={resolve:res};window.claude={use:n=>p.then(x=>x[n]||null)}})();</script>
 <script>// 베팅 오목 — Firebase 연결 어댑터(웹·어플 버전 전용, claude.ai 아티팩트에는 넣지 않음)
 // window.claude.use('db'|'user'|'room')를 같은 모양으로 Firebase(익명 로그인 + Firestore)에 연결한다.
 (async()=>{
@@ -2907,7 +2907,7 @@ function aiSim(seed,lvA,lvB,maxT){const bd=emptyBoard(),lv={A:lvA,B:lvB},col={A:
 // ===== CLAUDE AI START (vs Claude · 2026-12-02 밤샘 자기 대국으로 만든 V9. 전용 일꾼(CLW)에서만 돌림) =====
 // 상대(사람)의 칩·베팅은 받지 않음. 입력은 판·지정 칸·턴·내 칩·내 베팅·칸별 승패(공개 정보)뿐.
 // 상대 예측: '그림자'(Ultimate형·V2~V8형 봇을 임의 씨앗으로 돌린 것)들이 결과와 맞는 정도로 살아남음(입자 필터)
-// 심안 v3.0 — v3.0 사 전략 완성: 7목 수비·2·3칸 공격 몰빵 수비 가정(12/25) + 사 가치·칩 계산형 상대 모델(12/24) + 2턴 앞보기(12/4) + 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
+// 심안 v3.1 — 2턴 앞보기(12/4) + 사람 상대 보강(12/2): 사람형 그림자(실제 사람 베팅 습관) · 칸별 결과 범위 맞춤 · 오목이 걸린 턴엔 '전부 거는 상대'도 계산 · 막을 수 있으면 반드시 막기
 // 판단: 베팅 후보마다 '예측한 상대 베팅 → 결과 → 그 상태의 승률(학습한 승률 모델)' 평균이 가장 높은 것
 // 원본: eval/vsme/clbot.js · vnet.js · versions.js (tools/claude_port.js로 옮김)
 const CLAI=(()=>{
@@ -3429,6 +3429,9 @@ function mk(TOOL, seed, col, opt) {
   }
   // 공격자 칩 A로 '확실한 오목'이 되는지: 어떤 지정이든 가장 싼 수비 총액이 수비 칩 D보다 크면 막을 수 없음
   const forced = (sigs, A, D) => { for (const sg of sigs) if (minCost(sg, A) > D) return true; return false };
+  // forcedX(12/27): '진짜 무조건'. 베팅은 동시에 봉인되므로 공격자는 수비가 어느 칸에 몰지 모름 → 필요한 칸마다 수비의 한 칸 최대(D-2)보다 많이(D-1) 걸어야 확실.
+  //  위 forced는 '수비가 확실히 막을 방법이 없다'일 뿐이라, 두·세 칸 공격을 무조건 승리로 과대평가했음(실전: 세 칸 공격 성공 17/122)
+  const forcedX = (sigs, A, D) => { for (const sg of sigs) for (const m of sg.split(',')) { const k = pc(+m); if (k * Math.max(1, D - 1) + (3 - k) <= A) return true } return false };
   function safeInfo(g, V, sun, pts, strict) {
     if (!O.safe) return null;
     const lose = []; for (let m = 0; m < 8; m++) if (V[m] <= -AI_WIN) lose.push(m);
@@ -3455,6 +3458,11 @@ function mk(TOOL, seed, col, opt) {
     if (!O.guard) return smp;
     const lose = [], winS = [];
     for (let m = 0; m < 8; m++) { if (V[m] <= -AI_WIN) lose.push(m); else if (V[m] >= AI_WIN) winS.push(m) }
+    if (O.guard4 && !sun && !lose.length && !winS.length) { // guard4(12/27 실전 26장면): 상대(선)가 '다 가져가면 사가 생기는' 세 칸을 지정하면 사람은 칩 대부분을 고르게(또는 두 칸에 나눠) 검 — 입자가 '조금 건다'로 쏠려 1·1·1로 다 내주던 것 방지
+      const bd = g.bd.map(r => r.slice()), f0 = cnt4(bd, oc); for (const [r, c] of cells) bd[r][c] = oc; const f1 = cnt4(bd, oc);
+      if (f1 > f0) { const W0 = smp.reduce((a, x) => a + x.w, 0) || 1, LP = live(), WL = LP.reduce((a, p) => a + p.w, 0) || 1, est = Math.max(3, Math.round(LP.reduce((a, p) => a + p.w * p.pts, 0) / WL)), G = [];
+        for (const f of [0.7, 1]) { const tot = Math.max(3, Math.round(est * f)), e = Math.floor(tot / 3); G.push([e + (tot % 3 > 0 ? 1 : 0), e + (tot % 3 > 1 ? 1 : 0), e]); if (tot >= 5) for (let i = 0; i < 3; i++) { const b = [0, 0, 0]; b[i] = 1; const r = tot - 1, [j, k] = [0, 1, 2].filter(x => x !== i); b[j] = Math.ceil(r / 2); b[k] = Math.floor(r / 2); G.push(b) } }
+        const gw = O.guard4 * W0 / (1 - O.guard4) / G.length; return smp.concat(G.map(b => ({ b, w: gw, op: est, guard: 1 }))) } }
     if (!lose.length && !winS.length) return smp;
     const W0 = smp.reduce((a, x) => a + x.w, 0) || 1, U = oppMax(g), LP = live(), WL = LP.reduce((a, p) => a + p.w, 0) || 1;
     const est = Math.round(LP.reduce((a, p) => a + p.w * p.pts, 0) / WL);
@@ -3626,15 +3634,16 @@ function mk(TOOL, seed, col, opt) {
       if (MIX) H2[m] = SH().pre(net2, SH().boardFeat(bd, col));
       if (O.look2) (L2 || (L2 = []))[m] = attackSigs(bd, sun ? oc : col); // 다음 턴 선 = 지금 후
       if (O.f4v) { const q = O.f4v, me4 = cnt4(bd, col), op4 = cnt4(bd, oc), mn = !sun; /* 12/24 실전 기록 맞춤: 사가 '있다'가 핵심이고 다음 턴 선인 쪽의 사가 훨씬 큼. q=[내 사(내가 다음 선), 내 사(후), 내 사 2개+, 상대 사(상대 다음 선), 상대 사(후), 상대 사 3개+] */
-        F4[m] = (me4 >= 1 ? (mn ? q[0] : q[1]) : 0) + (me4 >= 2 ? q[2] : 0) - (op4 >= 1 ? (mn ? q[4] : q[3]) : 0) - (op4 >= 3 ? q[5] : 0) }
+        F4[m] = (me4 >= 1 ? (mn ? q[0] : q[1]) : 0) + (me4 >= 2 ? q[2] : 0) - (op4 >= 1 ? (mn ? q[4] : q[3]) : 0) - (op4 >= 3 ? q[5] : 0) + (q[6] || 0) * (Math.min(4, me4) - Math.min(4, op4)) } // q[6](12/25): 사 칸 하나하나의 값 — 열린 사(2칸)를 막힌 사(1칸)보다 먼저 죽이게
       else if (O.f4) F4[m] = Math.max(-3, Math.min(3, cnt4(bd, col) * (O.f4me || 1) - cnt4(bd, oc) * (O.f4op || 1))); // 사는 '미끼·올인' 무기 → 내 사는 자산, 상대 사는 빚
+      if (O.stv && g.t <= (O.stT || 4)) F4[m] = (F4[m] || 0) + O.stv * (pc(m) - 1.5); // 초반 돌 값(성민 12/25: 초반에 칩 아끼다 세 칸 다 뺏기면 안 됨 — 돌을 모아야 사가 됨)
       for (const [r, c] of cells) bd[r][c] = 0;
     }
     const meNext = !sun, cache = new Map();
     const val = (m, cMe, cOp) => { if (V[m] >= AI_WIN) return 1; if (V[m] <= -AI_WIN) return 0; const k = m * 1e6 + (cMe + 500) * 1000 + (cOp + 500); let v = cache.get(k); if (v === undefined) { v = NM.out(net, H[m], NM.chipFeat(cMe, cOp, meNext));
       if (MIX) { const v2 = SH().out(net2, H2[m], SH().chipFeat(cMe, cOp, meNext)), lg = p => Math.log(Math.max(1e-6, p) / Math.max(1e-6, 1 - p)); v = 1 / (1 + Math.exp(-((1 - O.vmix) * lg(v) + O.vmix * lg(v2)))) }
-      if ((O.f4 || O.f4v) && F4[m]) { const z = Math.log(Math.max(1e-6, v) / Math.max(1e-6, 1 - v)) + (O.f4v ? 1 : O.f4) * F4[m]; v = 1 / (1 + Math.exp(-z)) }
-      if (L2 && L2[m] && L2[m].length) { const A = (meNext ? cMe : cOp + (O.look2m || 0)) + 10, D = (meNext ? cOp : cMe) + 10; /* look2m: 상대가 공격자일 때 상대 칩을 이만큼 더 있다고 봄(칩 모아 둔 사람을 낮게 짐작하는 경우 대비, 12/13) */ if (forced(L2[m], A, D)) { const tgt = meNext ? Math.max(v, O.look2) : Math.min(v, 1 - O.look2), w = O.look2w === undefined ? 1 : O.look2w; v = v + (tgt - v) * w } }
+      if ((O.f4 || O.f4v || O.stv) && F4[m]) { const z = Math.log(Math.max(1e-6, v) / Math.max(1e-6, 1 - v)) + (O.f4v ? 1 : O.f4) * F4[m]; v = 1 / (1 + Math.exp(-z)) }
+      if (L2 && L2[m] && L2[m].length) { const A = (meNext ? cMe : cOp + (O.look2m || 0)) + 10, D = (meNext ? cOp : cMe) + 10; /* look2m: 상대가 공격자일 때 상대 칩을 이만큼 더 있다고 봄(칩 모아 둔 사람을 낮게 짐작하는 경우 대비, 12/13) */ if (O.l2x && (meNext || O.l2x >= 2) ? forcedX(L2[m], A, D) : forced(L2[m], A, D)) { const tgt = meNext ? Math.max(v, O.look2) : Math.min(v, 1 - O.look2), w = O.look2w === undefined ? 1 : O.look2w; v = v + (tgt - v) * w } else if (O.l2p && O.l2x && meNext && forced(L2[m], A, D)) v = Math.max(v, O.l2p) } // l2p: 확실하진 않지만 수비도 확실히는 못 막는 두·세 칸 공격(찍기 싸움)의 값
       cache.set(k, v) } return v };
     let bb = [1, 1, 1], be = -Infinity; const top = [];
     for (const a of cand[0]) for (const b of cand[1]) for (const c of cand[2]) {
@@ -3679,7 +3688,7 @@ function mk(TOOL, seed, col, opt) {
       if (O.kill) { // 상대 사 죽이기(성민 12/24 '7목 만들어서 막기'): 상대의 사 칸을 포함하고, 세 칸을 상대가 다 가져가면 6목 이상(무효)이 되는 지정 → 내가 선이라 1·1·1이면 상대는 다 가져갈 수밖에 없음
         const bd = g.bd.map(r => r.slice()), E = new Set(); for (let r = 0; r < 19; r++) for (let c = 0; c < 19; c++) if (!bd[r][c]) { bd[r][c] = oc; if (aiIsFive(bd, r, c, oc)) E.add(r * 19 + c); bd[r][c] = 0 }
         if (E.size) { const K = []; for (const t of L) { const hit = t.filter(([r, c]) => E.has(r * 19 + c)).length; if (!hit) continue; for (const [r, c] of t) bd[r][c] = oc; const five = t.some(([r, c]) => aiIsFive(bd, r, c, oc)); let left = 0; if (!five) for (const e of E) { const r = Math.floor(e / 19), c = e % 19; if (!bd[r][c]) { bd[r][c] = oc; if (aiIsFive(bd, r, c, oc)) left++; bd[r][c] = 0 } } for (const [r, c] of t) bd[r][c] = 0; if (!five) K.push({ t, left }) }
-          K.sort((a, b) => a.left - b.left); var KILL = K.slice(0, O.kill).map(x => x.t) } }
+          K.sort((a, b) => a.left - b.left); var KILL = K.slice(0, O.kill).map(x => x.t), KREM = new Map(K.slice(0, O.kill).map(x => [x.t, E.size - x.left])), OP4N = E.size } else var OP4N = 0 }
       const info = new Map(sc.map(x => [x.t, x]));
       const mc = validTriple(g.bd, mine); if (mc) { const k = mc.join(";"); if (!top.some(t => t.join(";") === k)) top.unshift(mc) } // Ultimate식 후보를 먼저 봄(마감 대비)
       if (typeof KILL !== "undefined") for (const t of KILL.slice().reverse()) { const i = top.indexOf(t); if (i >= 0) top.splice(i, 1); top.unshift(t) } /* 죽이는 지정은 맨 먼저 평가(시간 제한에 안 잘리게) */
@@ -3690,7 +3699,14 @@ function mk(TOOL, seed, col, opt) {
         // 상대가 오목을 만들 수 있는 칸인데 확실히 막을 수 없으면 벌점
         if (O.dsafe) { const x = info.get(t); if (x && x.lose && !safeInfo(gs, x.V, true, g.pts[col], true)) e -= O.dsafe }
         if (O.no3) { const x = info.get(t), V = x ? x.V : aiOutcomes2(g.bd.map(r => r.slice()), t, col, true, false, LV); let k = 9; for (let m = 1; m < 8; m++) if (V[m] >= AI_WIN) k = Math.min(k, pc(m));
-          if (k >= 2 && k <= 3) { const U = oppMax(g); if (k * Math.max(1, U - 1) + (3 - k) > g.pts[col]) e -= O.no3 } } // 두·세 칸을 다 이겨야 오목인 지정(돌 2·3개짜리)은 확실히 뚫을 칩이 없으면 벌점
+          if (k >= 2 && k <= 3) { const U = oppMax(g); if (k * Math.max(1, U - 1) + (3 - k) > g.pts[col]) e -= O.no3 + (O.no3f || 0) + (O.no3x && typeof OP4N !== 'undefined' && OP4N > 0 ? O.no3x : 0) } // no3x(12/27): 상대가 사를 쥐고 있을 때의 2·3칸 공격은 더 큰 벌점(막히면 칩이 빠져 다음 턴 몰빵을 못 막음)
+          if (O.killb && typeof KREM !== 'undefined' && KREM.has(t)) e += O.killb * Math.min(2, KREM.get(t)); // killb(12/27): 상대 사를 죽이는 지정 가산(죽는 사 칸 수만큼)
+          if (O.drain && k === 1) { // drain(성민 12/27): 내 사 칸 + 나머지 두 칸. 사 칸은 상대가 몰빵으로 막게 두고(칩 빼기) 나머지 칸으로 '또 다른 사'가 생기는 지정 가산
+            const bd = g.bd.map(r => r.slice()), W1 = [0, 1, 2].filter(i => V[1 << i] >= AI_WIN);
+            if (W1.length === 1) { const wi = W1[0], rest = [0, 1, 2].filter(i => i !== wi); bd[t[wi][0]][t[wi][1]] = oc; let mx = 0;
+              for (const S of [rest, [rest[0]], [rest[1]]]) { for (const i of S) bd[t[i][0]][t[i][1]] = col; mx = Math.max(mx, cnt4(bd, col) * (S.length === 1 ? 1.5 : 1)); for (const i of S) bd[t[i][0]][t[i][1]] = 0 }
+              if (mx > 0) e += O.drain * Math.min(2, mx) } }
+          if (O.b4 && k === 9) { const bd = g.bd.map(r => r.slice()), f0 = cnt4(bd, col); let mx = 0; for (const m of [7, 3, 5, 6]) { for (let i = 0; i < 3; i++) if ((m >> i) & 1) bd[t[i][0]][t[i][1]] = col; mx = Math.max(mx, (cnt4(bd, col) - f0) * (m === 7 ? 1 : 1.5)); for (const [r, c] of t) bd[r][c] = 0 } if (mx > 0) e += O.b4 * Math.min(2, mx) } } // b4: 이기면 내 사가 생기는 쌓기 지정 가산(두 칸만 이겨도 생기면 더) // 두·세 칸을 다 이겨야 오목인 지정(돌 2·3개짜리)은 확실히 뚫을 칩이 없으면 벌점
         if (typeof global !== 'undefined' && global.__DDBG) { const x = info.get(t); console.log('  후보', JSON.stringify(t), '상대오목', x ? x.lose : '?', 'EV', (100 * r.e).toFixed(1), '→', (100 * e).toFixed(1)) }
         if (e > be) { be = e; bt = t } }
       return bt;
@@ -3776,7 +3792,7 @@ function mk(TOOL, seed, col, opt) {
   };
 }
 
-const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_E7.json","guard":0.1,"proj":1,"hum":24,"safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_E7.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"hbm":"hbm_E7.json","atkFix":1,"build":6,"look2":0.95,"look2w":1,"gk":12,"f4v":[1.1,0.22,0.45,1.1,0.22,0.6],"no3":0.05,"kill":6,"guard3":0.7,"ver":"v3.0"}};
+const VOPT={"5":{"vnet":"vnet_5b.json"},"6":{},"7":{},"8":{},"9":{"vnet":"vnet_E7.json","guard":0.1,"proj":1,"hum":24,"safe":0.8,"safeMax":0.02,"gq":1,"vshape":"vshape_w.json","vmix":0.5,"humpat":"humpat_E7.json","cand":14,"ns":4,"boost":{"type":"ult","n":24},"tb":8000,"hbm":"hbm_E7.json","atkFix":1,"build":6,"look2":0.95,"look2w":1,"gk":12,"f4v":[1.1,0.22,0.45,1.1,0.8,0.6,0.15],"no3":0.05,"kill":6,"guard3":0.7,"l2x":1,"guard4":0.5,"no3x":0.15,"killb":0.08,"no3f":0.06,"b4":0.04,"drain":0.05,"ver":"v3.1"}};
 const LIGHT = { 2: { np: 8, ns: 2, cand: 6 }, 3: { np: 4, cand: 6 }, 4: { nU: 8, ns: 2, n2: 2, n3: 1, v3np: 4, cand: 6 } };
 const tune = (k, depth) => { const o = Object.assign({}, VOPT[k] || {}); delete o.boost; delete o.full; delete o.hum; delete o.hoard; delete o.gk; return o };
 function V(k, depth = 0) {
@@ -3806,7 +3822,7 @@ function V(k, depth = 0) {
   return (T, s, c) => mk(T, s, c, opt);
 }
 
-return{LEVEL:9,VER:'v3.0',make:(seed,col)=>V(9)(null,seed,col)};
+return{LEVEL:9,VER:'v3.1',make:(seed,col)=>V(9)(null,seed,col)};
 })();
 // ===== CLAUDE AI END =====
 
